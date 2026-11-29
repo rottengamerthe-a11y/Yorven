@@ -1,0 +1,307 @@
+/* HowItWorksPath.css
+   Scroll-driven winding curved path for the 4-step How It Works section
+   Harmonized with Yorven's deep forest emerald (#082D2C), emerald (#0AD2A0), and lime (#D7ED83) theme
+*/
+
+.how-path-section {
+  position: relative;
+  padding-top: clamp(96px, 12vh, 132px);
+  padding-bottom: clamp(72px, 10vh, 110px);
+  overflow-x: clip;
+  --how-ink: #082D2C;
+  --how-emerald: #0AD2A0;
+  --how-emerald-deep: #0B5E4F;
+  --how-lime: #D7ED83;
+}
+
+.how-path-head {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+/* Desktop Winding Stage */
+.how-path-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  aspect-ratio: 1000 / 900;
+  min-height: 760px;
+}
+
+.how-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.how-path-svg--mobile {
+  display: none;
+}
+
+.how-path-track {
+  fill: none;
+  stroke: rgba(8, 45, 44, 0.13);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.how-path-active {
+  fill: none;
+  stroke: url(#how-path-grad);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--path-offset, 0);
+  will-change: stroke-dashoffset;
+}
+
+.how-path-active--mobile {
+  stroke: url(#how-path-grad-mobile);
+}
+
+/* Step Nodes positioned along the curve */
+.how-path-nodes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  z-index: 2;
+}
+
+.how-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: min(360px, 42vw);
+  transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.how-node--1 { left: 60%; top: 11%; }
+.how-node--2 { left: 29%; top: 34.5%; }
+.how-node--3 { left: 53%; top: 57.5%; }
+.how-node--4 { left: 69%; top: 81%; }
+
+/* Split Headline sitting directly over the path */
+.how-node-headline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.8vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--how-ink);
+  white-space: nowrap;
+  text-shadow:
+    0 2px 10px rgba(244, 240, 230, 0.96),
+    0 0 18px rgba(244, 240, 230, 0.96);
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+.how-node:not(.is-reached) .how-node-headline {
+  color: rgba(20, 32, 28, 0.24);
+}
+
+/* Icon Badge seated on the path */
+.how-node-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid var(--how-ink);
+  color: var(--how-ink);
+  box-shadow: 0 6px 16px rgba(8, 45, 44, 0.14);
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.how-node.is-reached .how-node-badge {
+  background: var(--how-ink);
+  border-color: var(--how-ink);
+  color: var(--how-lime);
+  box-shadow: 0 8px 22px rgba(8, 45, 44, 0.24), 0 0 0 3px rgba(10, 210, 160, 0.22);
+  transform: scale(1.06);
+}
+
+.how-node:not(.is-reached) .how-node-badge {
+  background: #F4F0E6;
+  border-color: rgba(20, 32, 28, 0.16);
+  color: rgba(20, 32, 28, 0.28);
+  box-shadow: none;
+  transform: scale(0.92);
+}
+
+/* Floating Description Card */
+.how-node-card {
+  margin-top: 10px;
+  padding: 15px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(8, 45, 44, 0.11);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(8, 45, 44, 0.08);
+  max-width: 305px;
+  text-align: left;
+  transition: background-color 0.45s ease, border-color 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, filter 0.45s ease;
+}
+
+.how-node--1 .how-node-card { transform: translateX(18px); }
+.how-node--2 .how-node-card { transform: translateX(24px); }
+.how-node--3 .how-node-card { transform: translateX(18px); }
+.how-node--4 .how-node-card { transform: translateX(-28px); }
+
+.how-node:not(.is-reached) .how-node-card {
+  background: #F7F4EC;
+  border-color: rgba(20, 32, 28, 0.06);
+  box-shadow: none;
+  filter: grayscale(1);
+}
+
+.how-node:not(.is-reached) .how-node-meta,
+.how-node:not(.is-reached) .how-node-text {
+  opacity: 0.34;
+}
+
+.how-node:not(.is-reached) .how-node-tag {
+  background: rgba(20, 32, 28, 0.06);
+  color: rgba(20, 32, 28, 0.6);
+}
+
+.how-node:not(.is-reached) .how-node-num {
+  color: rgba(20, 32, 28, 0.55);
+}
+
+.how-node-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.how-node-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--how-emerald-deep);
+}
+
+.how-node-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 210, 160, 0.14);
+  color: var(--how-emerald-deep);
+}
+
+.how-node-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-body, rgba(20, 32, 28, 0.84));
+}
+
+/* Reassurance pills spacing */
+.how-path-section .lp-reassure {
+  justify-content: center;
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+/* Mobile & Tablet: keep a genuine curved winding SVG path */
+@media (max-width: 860px) {
+  .how-path-stage {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 8px 0 12px;
+  }
+
+  .how-path-svg--desktop {
+    display: none;
+  }
+
+  .how-path-svg--mobile {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .how-path-nodes {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-left: 44px;
+  }
+
+  .how-node {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .how-node:nth-child(even) {
+    padding-left: 16px;
+  }
+
+  .how-node-headline {
+    flex-wrap: wrap;
+    white-space: normal;
+    font-size: 17px;
+  }
+
+  .how-node-badge {
+    position: absolute;
+    left: -40px;
+    top: -2px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .how-node:nth-child(even) .how-node-badge {
+    left: -28px;
+  }
+
+  .how-node-card {
+    transform: none !important;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .how-path-section .lp-reassure {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-path-active {
+    stroke-dashoffset: 0 !important;
+  }
+  .how-node:not(.is-reached) .how-node-headline,
+  .how-node:not(.is-reached) .how-node-meta,
+  .how-node:not(.is-reached) .how-node-text {
+    opacity: 1;
+  }
+}
