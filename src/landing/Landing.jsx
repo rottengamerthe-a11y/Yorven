@@ -24,6 +24,10 @@ import { ReelFluxCarousel } from '../components/ReelFluxCarousel'
 export { ReelFluxCarousel }
 import WakeSlider from '../components/WakeSlider'
 import SlidingNumber from '../components/ui/SlidingNumber'
+import ProcessRibbon from '../components/ProcessRibbon'
+export { ProcessRibbon }
+import HowItWorksPath from '../components/HowItWorksPath'
+import PainWall from '../components/PainWall'
 import './landing.css'
 
 /* ---------- helpers ---------- */
@@ -715,131 +719,59 @@ export function Problem() {
         <div><p className="eyebrow">{PROBLEM.eyebrow}</p><Heading lines={PROBLEM.title} /></div>
         <p className="section-intro">{PROBLEM.intro}</p>
       </div>
-      <div className="lp-grid lp-pain-grid">
-        {PROBLEM.pains.map((pain, i) => <article className="lp-card lp-pain stagger-reveal" style={{ '--i': i }} key={pain.quote}>
-          <p className="lp-pain-quote">{pain.quote}</p>
-          <p className="lp-pain-cost"><b>The cost</b>{pain.cost}</p>
-        </article>)}
-      </div>
+    </div>
+    <PainWall pains={PROBLEM.pains} />
+    <div className="container">
       <CostOfDelay />
     </div>
   </section>
 }
 
-/* ---------- 4. SOLUTION ---------- */
-
-function Visual({ name }) {
-  const t = (x, y, s) => <text x={x} y={y} className="v-text">{s}</text>
-  switch (name) {
-    case 'quote':
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        <rect x="42" y="14" width="176" height="122" rx="3" className="v-panel" />
-        <rect x="58" y="30" width="64" height="6" className="v-dim" /><rect x="168" y="30" width="34" height="6" className="v-line v-anim" style={{ '--d': '0s' }} />
-        <rect x="58" y="50" width="86" height="6" className="v-dim" /><rect x="168" y="50" width="34" height="6" className="v-line v-anim" style={{ '--d': '.15s' }} />
-        <rect x="58" y="70" width="52" height="6" className="v-dim" /><rect x="168" y="70" width="34" height="6" className="v-line v-anim" style={{ '--d': '.3s' }} />
-        <line x1="58" y1="92" x2="202" y2="92" className="v-rule" />
-        {t(58, 116, 'FIXED TOTAL')}
-        <rect x="156" y="104" width="46" height="16" className="v-total v-anim" style={{ '--d': '.5s' }} />
-        <path d="M193 22 v-5 a5 5 0 0 1 10 0 v5 M190 22 h16 v11 h-16 z" className="v-stroke v-lock" transform="translate(-4 -8)" />
-      </svg>
-    case 'weekly':
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        {[0, 1, 2, 3].map((i) => <g key={i}>
-          <rect x={42 + i * 48} y="24" width="32" height="88" className="v-panel" />
-          <rect x={42 + i * 48} y={112 - (28 + i * 20)} width="32" height={28 + i * 20} className="v-line v-grow v-anim" style={{ '--d': `${i * 0.18}s` }} />
-          {t(48 + i * 48, 132, `WK ${i + 1}`)}
-        </g>)}
-        <path d="M54 14 l5 5 l9 -10" pathLength="1" className="v-stroke v-draw v-anim" style={{ '--d': '.9s' }} transform="translate(144 -2)" />
-      </svg>
-    case 'team':
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        {[[44, 30], [216, 30], [44, 120], [216, 120]].map(([x, y], i) => <g key={i}>
-          <line x1={x} y1={y} x2="130" y2="75" pathLength="1" className="v-stroke v-draw v-anim" style={{ '--d': `${i * 0.15}s` }} />
-          <circle cx={x} cy={y} r="7" className="v-dot" />
-        </g>)}
-        <circle cx="130" cy="75" r="22" className="v-ring v-pulse" />
-        <circle cx="130" cy="75" r="14" className="v-core" />
-        {t(30, 14, 'STRATEGY')}{t(196, 14, 'DESIGN')}{t(34, 144, 'BUILD')}{t(204, 144, 'TEST')}
-      </svg>
-    case 'design':
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        <rect x="16" y="26" width="92" height="98" rx="3" className="v-panel" />
-        <rect x="26" y="36" width="72" height="12" className="v-dim" />
-        <rect x="26" y="56" width="32" height="56" className="v-dim" /><rect x="64" y="56" width="34" height="24" className="v-dim" /><rect x="64" y="86" width="34" height="26" className="v-dim" />
-        <path d="M120 75 H146" className="v-stroke v-flow" />
-        <path d="M140 68 l8 7 l-8 7" className="v-stroke" />
-        <rect x="156" y="26" width="88" height="98" rx="3" className="v-panel" />
-        <text x="200" y="86" textAnchor="middle" className="v-code">{'</>'}</text>
-      </svg>
-    case 'own':
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        <circle cx="86" cy="75" r="30" className="v-ring v-spin" />
-        <circle cx="86" cy="75" r="20" className="v-stroke" />
-        <path d="M78 75 l6 6 l11 -13" pathLength="1" className="v-stroke v-draw v-anim" style={{ '--d': '.3s' }} />
-        <path d="M116 75 H206 M184 75 v16 M200 75 v11" className="v-stroke" />
-        {t(124, 62, 'YOURS')}
-      </svg>
-    default:
-      return <svg viewBox="0 0 260 150" aria-hidden="true" className="lp-vis">
-        <g className="v-rule">{[40, 75, 110].map((y) => <line key={y} x1="16" y1={y} x2="244" y2={y} />)}</g>
-        <path d="M16 96 H84 L98 48 L114 124 L128 96 H244" className="v-stroke v-beat" />
-        {t(16, 22, 'STEADY UNDER LOAD')}
-      </svg>
-  }
-}
+/* ---------- 4. SOLUTION (Process Ribbon + Services) ---------- */
 
 export function Solution({ servicesSlot }) {
-  return <section id="solution" className="section lp-section lp-dark scroll-reveal" data-theme="teal">
-    <div className="container">
-      <div className="section-heading">
-        <div><p className="eyebrow">{SOLUTION.eyebrow}</p><Heading lines={SOLUTION.title} /></div>
-        <p className="section-intro">{SOLUTION.intro}</p>
-      </div>
-      <div className="lp-grid lp-feature-grid">
-        {SOLUTION.features.map((f, i) => <article className="lp-card lp-feature stagger-reveal" style={{ '--i': i }} key={f.title}>
-          <div className="lp-vis-wrap"><Visual name={f.visual} /></div>
-          <div className="lp-feature-body">
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-            <p className="lp-benefit"><b>You get</b>{f.benefit}</p>
+  const headingText = Array.isArray(SOLUTION.title) ? SOLUTION.title.join(' ') : SOLUTION.title
+
+  return (
+    <>
+      <ProcessRibbon
+        id="solution"
+        eyebrow={SOLUTION.eyebrow}
+        title={headingText}
+      />
+      {servicesSlot && (
+        <section id="services" className="section lp-section lp-dark scroll-reveal" data-theme="teal">
+          <div className="container">
+            <div className="lp-services" style={{ marginTop: 0 }}>
+              <p className="eyebrow">{SOLUTION.servicesEyebrow}</p>
+              {servicesSlot}
+              <div className="lp-section-cta" style={{ marginTop: '32px', textAlign: 'center' }}>
+                <ButtonRounded variant="accent" size="md" to="/services" arrow="up-right">
+                  Explore all services &amp; capabilities
+                </ButtonRounded>
+                <Link to="/services" className="sr-only" tabIndex="-1" aria-hidden="true">
+                  Explore all services &amp; capabilities
+                </Link>
+              </div>
+            </div>
           </div>
-        </article>)}
-      </div>
-      {servicesSlot && <div id="services" className="lp-services">
-        <p className="eyebrow">{SOLUTION.servicesEyebrow}</p>
-        {servicesSlot}
-        <div className="lp-section-cta" style={{ marginTop: '32px', textAlign: 'center' }}>
-          <ButtonRounded variant="accent" size="md" to="/services" arrow="up-right">
-            Explore all services &amp; capabilities
-          </ButtonRounded>
-          <Link to="/services" className="sr-only" tabIndex="-1" aria-hidden="true">
-            Explore all services &amp; capabilities
-          </Link>
-        </div>
-      </div>}
-    </div>
-  </section>
+        </section>
+      )}
+    </>
+  )
 }
 
 /* ---------- 5. HOW IT WORKS ---------- */
 
 export function HowItWorks() {
-  return <section id="how" className="section lp-section lp-light surface-light scroll-reveal" data-theme="light">
-    <div className="container">
-      <div className="section-heading">
-        <div><p className="eyebrow">{HOW.eyebrow}</p><Heading lines={HOW.title} /></div>
-      </div>
-      <ol className="lp-grid lp-steps">
-        {HOW.steps.map((s, i) => <li className="lp-card lp-step stagger-reveal" style={{ '--i': i }} key={s.n}>
-          <span className="lp-step-num">{s.n}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
-          <span className="lp-step-tag">{s.tag}</span>
-        </li>)}
-      </ol>
-      <ul className="lp-reassure">{HOW.reassure.map((r) => <li key={r}><Check size={16} strokeWidth={2.5} />{r}</li>)}</ul>
-    </div>
-  </section>
+  return (
+    <HowItWorksPath
+      eyebrow={HOW.eyebrow}
+      title={HOW.title}
+      steps={HOW.steps}
+      reassure={HOW.reassure}
+    />
+  )
 }
 
 /* ---------- 6. FAQ ---------- */

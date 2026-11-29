@@ -1,0 +1,660 @@
+/* ProcessRibbon.css
+   Scroll-driven twisting ribbon stage with 6 riding glass cards
+   Ported directly from tested prototype (ribbon.html).
+*/
+
+.ribbon {
+  --bg: var(--bg-dark, #0A1210);
+  --fg: var(--text-strong, #F4F7F6);
+  --muted: var(--text-muted, rgba(244, 247, 246, 0.76));
+  --lime: #D7ED83;
+  --mint: #7FE3C6;
+  --card: rgba(8, 22, 20, 0.88);
+  --rim: rgba(244, 247, 246, 0.14);
+  --panel: radial-gradient(circle at 50% 10%, rgba(215, 237, 131, 0.12), transparent 75%), linear-gradient(180deg, rgba(14, 46, 42, 0.6) 0%, rgba(8, 26, 24, 0.4) 100%);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font: var(--sans, "Manrope", system-ui, sans-serif);
+  color-scheme: dark;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ribbon *,
+.ribbon *::before,
+.ribbon *::after {
+  box-sizing: border-box;
+}
+
+.ribbon .eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.ribbon h2 {
+  margin: 6px 0 0;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+  color: var(--fg);
+}
+
+/* ---- Fallback grid (no JS) ---- */
+.ribbon {
+  padding: 64px max(16px, env(safe-area-inset-left, 0px));
+}
+
+.ribbon .rb-head {
+  max-width: 1200px;
+  margin: 0 auto 28px;
+}
+
+.ribbon .rb-track {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.ribbon .rb-canvas,
+.ribbon .rb-hud,
+.ribbon .rb-big {
+  display: none;
+}
+
+.ribbon .card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rim);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.ribbon .card .art {
+  height: 150px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rim);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ribbon .card .art svg {
+  width: 86%;
+  height: 86%;
+  display: block;
+}
+
+.ribbon .card .body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ribbon .card h3 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.ribbon .card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.ribbon .card .get {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ribbon .card .get span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--lime);
+}
+
+.ribbon .card .get strong {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+/* ---- Feature visuals & bespoke illustrations ---- */
+.ribbon .lp-vis {
+  width: 100%;
+  max-width: 260px;
+  height: 100%;
+  max-height: 130px;
+  overflow: visible;
+  display: block;
+}
+
+.ribbon .v-panel {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(127, 227, 198, 0.35);
+  stroke-width: 1.2;
+}
+
+.ribbon .v-dim {
+  fill: rgba(127, 227, 198, 0.28);
+}
+
+.ribbon .v-line {
+  fill: var(--lime);
+}
+
+.ribbon .v-total {
+  fill: var(--lime);
+}
+
+.ribbon .v-rule {
+  stroke: rgba(127, 227, 198, 0.3);
+  stroke-width: 1;
+  fill: none;
+}
+
+.ribbon .v-stroke {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ribbon .v-ring {
+  fill: none;
+  stroke: rgba(127, 227, 198, 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.ribbon .v-dot {
+  fill: var(--mint);
+}
+
+.ribbon .v-core {
+  fill: var(--lime);
+}
+
+.ribbon .v-text {
+  fill: rgba(215, 237, 131, 0.85);
+  font: 700 9px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+}
+
+.ribbon .v-code {
+  fill: var(--lime);
+  font: 700 24px monospace;
+}
+
+.ribbon .v-flow {
+  stroke-dasharray: 4 5;
+}
+
+.ribbon .v-lock {
+  stroke-width: 1.8;
+}
+
+/* Animations */
+@keyframes v-slide {
+  from { transform: translateX(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes v-grow {
+  from { transform: scaleY(0.08); opacity: 0.3; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes v-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes v-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.3); opacity: 0.3; }
+}
+
+@keyframes v-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes v-flow {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes v-beat {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ribbon .v-anim {
+  animation: v-slide 0.8s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+
+.ribbon .v-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: v-grow 0.7s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+
+.ribbon .v-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: v-draw 0.9s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+
+.ribbon .v-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-pulse 2.6s ease-in-out infinite;
+}
+
+.ribbon .v-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-spin 14s linear infinite;
+}
+
+.ribbon .v-flow {
+  animation: v-flow 1.2s linear infinite;
+}
+
+.ribbon .v-beat {
+  stroke-dasharray: 520;
+  animation: v-beat 3.2s ease-in-out infinite;
+}
+
+/* Pause animations when card is not active */
+.ribbon .card:not(.is-active) .v-anim,
+.ribbon .card:not(.is-active) .v-grow,
+.ribbon .card:not(.is-active) .v-draw,
+.ribbon .card:not(.is-active) .v-pulse,
+.ribbon .card:not(.is-active) .v-spin,
+.ribbon .card:not(.is-active) .v-flow,
+.ribbon .card:not(.is-active) .v-beat {
+  animation-play-state: paused;
+}
+
+.ribbon .card.is-active .v-anim,
+.ribbon .card.is-active .v-grow,
+.ribbon .card.is-active .v-draw,
+.ribbon .card.is-active .v-pulse,
+.ribbon .card.is-active .v-spin,
+.ribbon .card.is-active .v-flow,
+.ribbon .card.is-active .v-beat {
+  animation-play-state: running;
+}
+
+/* ---- Scroll-driven mode ---- */
+.js .ribbon,
+.ribbon.is-js {
+  --cw: min(360px, 78vw);
+  padding: 0;
+  height: calc(100vh + (var(--n) - 1) * 82vh);
+}
+
+.js .ribbon .stage,
+.ribbon.is-js .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.js .ribbon .stage::before,
+.ribbon.is-js .stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% 56%, rgba(127, 227, 198, 0.11), transparent 70%);
+  pointer-events: none;
+}
+
+.js .ribbon .rb-canvas,
+.ribbon.is-js .rb-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.js .ribbon .rb-head,
+.ribbon.is-js .rb-head {
+  position: absolute;
+  left: max(20px, env(safe-area-inset-left, 0px));
+  right: 20px;
+  top: clamp(74px, 8.8vh, 94px);
+  margin: 0;
+  max-width: 600px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.js .ribbon .rb-big,
+.ribbon.is-js .rb-big {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  bottom: 7vh;
+  height: 1em;
+  overflow: hidden;
+  font-size: clamp(110px, 24vw, 340px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ribbon .rb-big-in {
+  display: block;
+  transition: transform 1s var(--ease);
+}
+
+.ribbon .rb-big-in span {
+  display: block;
+  height: 1em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 247, 246, 0.13);
+}
+
+.js .ribbon .rb-track,
+.ribbon.is-js .rb-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  max-width: none;
+  margin: 0;
+  perspective: 1400px;
+  z-index: 2;
+}
+
+.js .ribbon .card,
+.ribbon.is-js .card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  will-change: transform, opacity;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+              linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.05) 38%, rgba(127, 227, 198, 0.32)) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.js .ribbon .card::before,
+.ribbon.is-js .card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%, rgba(255, 255, 255, 0.03) 100%);
+}
+
+.js .ribbon .card::after,
+.ribbon.is-js .card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.13), transparent 60%);
+  opacity: var(--go, 0);
+  transition: opacity .3s;
+}
+
+.js .ribbon .card .art svg,
+.ribbon.is-js .card .art svg {
+  transform: translateZ(0);
+}
+
+.js .ribbon .card .body > *,
+.ribbon.is-js .card .body > * {
+  transition: opacity .6s ease, transform .7s var(--ease);
+}
+
+.js .ribbon .card:not(.is-active) .body > *,
+.ribbon.is-js .card:not(.is-active) .body > * {
+  opacity: 0.62;
+  transform: translateY(5px);
+}
+
+.js .ribbon .card.is-active .body > h3,
+.ribbon.is-js .card.is-active .body > h3 {
+  transition-delay: .05s;
+}
+
+.js .ribbon .card.is-active .body > p,
+.ribbon.is-js .card.is-active .body > p {
+  transition-delay: .12s;
+}
+
+.js .ribbon .card.is-active .body > .get,
+.ribbon.is-js .card.is-active .body > .get {
+  transition-delay: .2s;
+}
+
+.js .ribbon .rb-hud,
+.ribbon.is-js .rb-hud {
+  display: flex;
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(10, 18, 16, 0.78);
+  border: 1px solid var(--rim);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  max-width: calc(100% - 32px);
+}
+
+.ribbon .rb-count {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--lime);
+  line-height: 1.35;
+}
+
+.ribbon .rb-count-win {
+  display: inline-block;
+  height: 1.35em;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.ribbon .rb-count-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s var(--ease);
+  will-change: transform;
+}
+
+.ribbon .rb-count-track span {
+  height: 1.35em;
+  display: flex;
+  align-items: center;
+}
+
+.ribbon .rb-now {
+  display: inline-block;
+  height: 1.35em;
+  line-height: 1.35;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  width: min(215px, 38vw);
+  color: var(--fg);
+}
+
+.ribbon .rb-now-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s var(--ease);
+  will-change: transform;
+}
+
+.ribbon .rb-now-track span {
+  height: 1.35em;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ribbon .rb-dots {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ribbon .rb-dots::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgba(244, 247, 246, 0.16);
+  border-radius: 999px;
+  z-index: 0;
+}
+
+.ribbon .rb-dot-slider {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(215, 237, 131, 0.45);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+.ribbon .rb-dots button {
+  position: relative;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: #233330;
+  box-shadow: 0 0 0 2px rgba(10, 18, 16, 0.9);
+  cursor: pointer;
+  transition: transform .3s var(--ease), background-color .3s ease, box-shadow .3s ease;
+}
+
+.ribbon .rb-dots button[aria-current="true"] {
+  background: var(--lime);
+  transform: scale(1.35);
+  box-shadow: 0 0 0 2px rgba(10, 18, 16, 0.95), 0 0 10px rgba(215, 237, 131, 0.55);
+}
+
+.ribbon .rb-dots button:hover {
+  background: rgba(244, 247, 246, 0.7);
+}
+
+.ribbon .rb-dots button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .ribbon .rb-now {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .ribbon .card .draw,
+  .ribbon.is-js .card .draw {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .js .ribbon .card .pop,
+  .ribbon.is-js .card .pop,
+  .js .ribbon .card .zoom,
+  .ribbon.is-js .card .zoom,
+  .js .ribbon .card .fade,
+  .ribbon.is-js .card .fade {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .js .ribbon .card .lock,
+  .ribbon.is-js .card .lock,
+  .js .ribbon .card .c1,
+  .ribbon.is-js .card .c1,
+  .js .ribbon .card .c2,
+  .ribbon.is-js .card .c2,
+  .js .ribbon .card .c3,
+  .ribbon.is-js .card .c3 {
+    transform: none;
+    transition: none;
+  }
+  .js .ribbon .card .body > *,
+  .ribbon.is-js .card .body > * {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .ribbon .rb-big-in,
+  .ribbon .rb-dots button {
+    transition: none;
+  }
+}
