@@ -1367,8 +1367,14 @@
 .lp-calc { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0; margin-top: 28px; background: #082d2c; color: var(--text-strong); border-radius: 2px 2px 2px 28px; overflow: hidden; }
 .lp-calc-inputs { padding: 40px; background: #082d2c; }
 .lp-calc-inputs .eyebrow { color: var(--accent-text); margin-bottom: 30px; }
-.lp-calc label { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-bottom: 12px; color: #e2ede5; font-size: 14px; line-height: 1.45; }
-.lp-calc output { flex: none; color: var(--lime); font: 700 14px/1.2 var(--sans); font-variant-numeric: tabular-nums; display: inline-block; min-width: 110px; text-align: right; }
+.lp-calc label { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; color: #e2ede5; font-size: 14px; line-height: 1.45; }
+.lp-calc label > span { flex: 1; min-width: 0; }
+.lp-calc output { flex: none; color: var(--lime); font: 700 14px/1.15 var(--sans); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 126px; white-space: pre; }
+
+@media (max-width: 680px) {
+  .lp-calc label { flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .lp-calc output { min-width: 0; justify-content: flex-start; font-size: 15px; }
+}
 .lp-range { display: block; width: 100%; margin: 0 0 34px; accent-color: var(--lime); }
 .lp-range:last-child { margin-bottom: 0; }
 

@@ -5,7 +5,7 @@
 .pain-wall {
   position: relative;
   width: 100%;
-  margin: 16px 0 -24px;
+  margin: 16px 0 clamp(44px, 5.5vw, 76px);
   padding: clamp(108px, 10vw, 156px) 0;
   background: transparent;
   overflow: visible;

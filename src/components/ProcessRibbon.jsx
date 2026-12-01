@@ -121,7 +121,6 @@ export function ProcessRibbon({
 }) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
-  const countRef = useRef(null);
   const nowRef = useRef(null);
   const dotsRef = useRef(null);
   const dotSliderRef = useRef(null);
@@ -143,7 +142,6 @@ export function ProcessRibbon({
     if (!ctx) return;
 
     const cardEls = Array.prototype.slice.call(section.querySelectorAll('.card'));
-    const elCount = countRef.current;
     const elNow = nowRef.current;
     const elDots = dotsRef.current;
     const elDotSlider = dotSliderRef.current;
@@ -429,9 +427,6 @@ export function ProcessRibbon({
       if (idx !== current) {
         current = idx;
         const pct = (-idx * 100) / N;
-        if (elCount) {
-          elCount.style.transform = `translate3d(0, ${pct}%, 0)`;
-        }
         if (elNow) {
           elNow.style.transform = `translate3d(0, ${pct}%, 0)`;
         }
@@ -599,18 +594,8 @@ export function ProcessRibbon({
           ))}
         </ol>
 
-        {/* Heads-up display with smooth sliding count, active title, and continuous dot indicator */}
+        {/* Heads-up display with smooth sliding active title and continuous dot indicator */}
         <div className="rb-hud" role="group" aria-label="Ribbon progress">
-          <span className="rb-count" id="rb-count">
-            <span className="rb-count-win" aria-hidden="true">
-              <span className="rb-count-track" ref={countRef}>
-                {cards.map((_, i) => (
-                  <span key={i}>{String(i + 1).padStart(2, '0')}</span>
-                ))}
-              </span>
-            </span>
-            <span> / {String(N).padStart(2, '0')}</span>
-          </span>
           <span className="rb-now" id="rb-now">
             <span className="rb-now-track" ref={nowRef}>
               {cards.map((c) => (

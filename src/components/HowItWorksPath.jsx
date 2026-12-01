@@ -5,15 +5,15 @@ import './HowItWorksPath.css';
 const WINDING_PATH_DESKTOP_D =
   'M 830 0 C 780 42, 725 85, 745 142 C 765 198, 835 168, 815 118 C 795 72, 705 78, 600 100 C 430 135, 250 185, 290 310 C 330 435, 495 435, 530 518 C 565 602, 735 615, 690 730 C 655 820, 520 845, 470 900';
 
-// Responsive curved S-path for mobile/narrow viewports so it never falls back to a straight line
+// Responsive curved S-path with top loop flourish matching desktop aesthetic
 const WINDING_PATH_MOBILE_D =
-  'M 34 0 C 56 50, 10 95, 22 150 C 38 220, 62 280, 36 370 C 10 460, 58 530, 26 620 C -2 710, 52 780, 30 900';
+  'M 305 0 C 280 28, 250 56, 266 86 C 282 114, 322 92, 306 66 C 288 42, 232 62, 180 108 C 110 170, 62 240, 115 305 C 145 342, 165 342, 180 355 C 245 412, 298 480, 235 552 C 205 585, 190 582, 180 595 C 110 660, 68 725, 125 795 C 155 832, 168 832, 180 845 C 205 875, 185 910, 165 950';
 
 const STEP_META = [
-  { left: 'Tell us', right: 'what you need', threshold: 0.288, Icon: MessageSquare },
-  { left: 'Get a', right: 'clear plan', threshold: 0.514, Icon: FileText },
-  { left: 'Approve, then', right: 'we build', threshold: 0.692, Icon: Layers },
-  { left: 'Launch and keep', right: 'everything', threshold: 0.846, Icon: KeyRound },
+  { left: 'Tell us', right: 'what you need', threshold: 0.288, mobileThreshold: 0.234, Icon: MessageSquare },
+  { left: 'Get a', right: 'clear plan', threshold: 0.514, mobileThreshold: 0.466, Icon: FileText },
+  { left: 'Approve, then', right: 'we build', threshold: 0.692, mobileThreshold: 0.69, Icon: Layers },
+  { left: 'Launch and keep', right: 'everything', threshold: 0.846, mobileThreshold: 0.916, Icon: KeyRound },
 ];
 
 export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
@@ -45,6 +45,7 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
     let stageTop = 0;
     let stageHeight = 1;
     let vh = window.innerHeight || 900;
+    let isMobile = window.innerWidth <= 860;
     let raf = 0;
     let lastTime = 0;
     let currentProgress = 0.03;
@@ -52,6 +53,7 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
 
     function measure() {
       vh = window.innerHeight || 900;
+      isMobile = window.innerWidth <= 860;
       const rect = stage.getBoundingClientRect();
       stageTop = rect.top + (window.scrollY || window.pageYOffset || 0);
       stageHeight = Math.max(1, rect.height);
@@ -59,9 +61,9 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
 
     function computeTarget() {
       const scrolled = window.scrollY || window.pageYOffset || 0;
-      // Balanced scroll span so the line draws smoothly just ahead of center
-      const start = stageTop - vh * 0.62;
-      const end = stageTop + stageHeight - vh * 0.46;
+      // On mobile, match the user's slower finger scroll pace directly at viewport center
+      const start = isMobile ? stageTop - vh * 0.45 : stageTop - vh * 0.62;
+      const end = isMobile ? stageTop + stageHeight - vh * 0.20 : stageTop + stageHeight - vh * 0.46;
       const raw = (scrolled - start) / Math.max(1, end - start);
       targetProgress = Math.max(0.03, Math.min(1, raw));
     }
@@ -84,7 +86,8 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
       setReached((prev) => {
         let changed = false;
         const next = STEP_META.map((m, idx) => {
-          const r = currentProgress >= m.threshold;
+          const th = isMobile ? m.mobileThreshold : m.threshold;
+          const r = currentProgress >= th;
           if (r !== prev[idx]) changed = true;
           return r;
         });
@@ -109,7 +112,7 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
     computeTarget();
     currentProgress = targetProgress;
     applyOffset((1 - currentProgress).toFixed(4));
-    setReached(STEP_META.map((m) => currentProgress >= m.threshold));
+    setReached(STEP_META.map((m) => currentProgress >= (isMobile ? m.mobileThreshold : m.threshold)));
 
     let ro = null;
     if ('ResizeObserver' in window) {
@@ -177,7 +180,7 @@ export function HowItWorksPath({ eyebrow, title, steps = [], reassure = [] }) {
 
           <svg
             className="how-path-svg how-path-svg--mobile"
-            viewBox="0 0 360 900"
+            viewBox="0 0 360 960"
             preserveAspectRatio="none"
             aria-hidden="true"
           >

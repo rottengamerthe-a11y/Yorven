@@ -223,12 +223,13 @@
   margin-top: clamp(24px, 4vw, 44px);
 }
 
-/* Mobile & Tablet: keep a genuine curved winding SVG path */
+/* Mobile & Tablet: keep the exact same winding S-curve & inline badge aesthetic as desktop */
 @media (max-width: 860px) {
   .how-path-stage {
     aspect-ratio: auto;
-    min-height: 0;
-    padding: 8px 0 12px;
+    height: 920px;
+    min-height: 920px;
+    max-width: 440px;
   }
 
   .how-path-svg--desktop {
@@ -238,56 +239,39 @@
   .how-path-svg--mobile {
     display: block;
     position: absolute;
-    left: 0;
-    top: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     z-index: 1;
   }
 
-  .how-path-nodes {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding-left: 44px;
-  }
-
   .how-node {
-    position: relative;
-    left: auto !important;
-    top: auto !important;
-    transform: none !important;
-    align-items: flex-start;
-    width: 100%;
-    max-width: 100%;
+    max-width: calc(100vw - 40px);
+    width: max-content;
   }
 
-  .how-node:nth-child(even) {
-    padding-left: 16px;
+  .how-node--1 { left: 50%; top: 11.25%; }
+  .how-node--2 { left: 50%; top: 37%; }
+  .how-node--3 { left: 50%; top: 62%; }
+  .how-node--4 { left: 50%; top: 88%; }
+
+  .how-node--1 .how-node-card,
+  .how-node--2 .how-node-card,
+  .how-node--3 .how-node-card,
+  .how-node--4 .how-node-card {
+    transform: none;
+    max-width: min(310px, calc(100vw - 48px));
+    width: 100%;
   }
 
   .how-node-headline {
-    flex-wrap: wrap;
-    white-space: normal;
-    font-size: 17px;
+    font-size: clamp(14px, 4vw, 18px);
+    gap: 8px;
   }
 
   .how-node-badge {
-    position: absolute;
-    left: -40px;
-    top: -2px;
     width: 32px;
     height: 32px;
-  }
-
-  .how-node:nth-child(even) .how-node-badge {
-    left: -28px;
-  }
-
-  .how-node-card {
-    transform: none !important;
-    max-width: 100%;
-    width: 100%;
   }
 
   .how-path-section .lp-reassure {
