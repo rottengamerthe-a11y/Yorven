@@ -82,7 +82,7 @@ export const work = [
   {
     slug: 'payper-ai',
     label: 'Web Application',
-    title: 'Proofpay AI',
+    title: 'PayperAI',
     subtitle: 'Receivables intelligence and automated cash flow operating system',
     type: 'Receivables AI · SaaS & Fintech',
     tagline: 'Eliminate overdue receivables with predictive default risk scoring and automated recovery',

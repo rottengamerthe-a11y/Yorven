@@ -55,7 +55,7 @@ export const PROJECTS = [
   {
     id: 'proofpay-ai',
     slug: 'payper-ai',
-    title: 'ProofPay AI',
+    title: 'PayperAI',
     tagline: 'Eliminate overdue receivables with predictive default risk scoring and automated recovery.',
     description: 'Eliminate overdue receivables with predictive default risk scoring and automated recovery.',
     client: 'Fintech & B2B SaaS',
@@ -69,7 +69,7 @@ export const PROJECTS = [
     aspect: 16 / 9,
     fit: 'contain',
     focal: [0.5, 0.5],
-    alt: 'ProofPay AI poster showing automated receivables intelligence dashboard, cash flow metrics, and predictive default risk scoring',
+    alt: 'PayperAI poster showing automated receivables intelligence dashboard, cash flow metrics, and predictive default risk scoring',
     accentColor: '#10b981',
     accentGlow: 'rgba(16, 185, 129, 0.28)',
     href: '/work/payper-ai',

@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/work/proofpay-ai", "destination": "/work/payper-ai", "permanent": true }
   ],

@@ -114,19 +114,140 @@ async function runPrerender() {
       targetFile = path.join(distDir, 'index.html')
       fs.writeFileSync(targetFile, pageHtml, 'utf8')
     } else {
-      const targetDir = path.join(distDir, route.slice(1))
-      fs.mkdirSync(targetDir, { recursive: true })
-      targetFile = path.join(targetDir, 'index.html')
+      // Generate only flat route.html (e.g. dist/work.html) for cleanUrls + trailingSlash: false
+      targetFile = path.join(distDir, `${route.slice(1)}.html`)
+      fs.mkdirSync(path.dirname(targetFile), { recursive: true })
       fs.writeFileSync(targetFile, pageHtml, 'utf8')
-
-      // Also generate flat route.html (e.g. dist/work.html) for hosting environments using cleanUrls
-      const flatFile = path.join(distDir, `${route.slice(1)}.html`)
-      fs.mkdirSync(path.dirname(flatFile), { recursive: true })
-      fs.writeFileSync(flatFile, pageHtml, 'utf8')
     }
     const sizeKb = (Buffer.byteLength(pageHtml, 'utf8') / 1024).toFixed(1)
     console.log(`  ✓ ${route.padEnd(22)} -> ${path.relative(distDir, targetFile)} (${sizeKb} kB)`)
   }
+
+  // Generate and validate sitemap.xml from prerendered indexable routes
+  const SITE_ORIGIN = 'https://yorven.in'
+  const LASTMOD_DATES = {
+    '/': '2026-12-01',
+    '/services': '2026-11-08',
+    '/services/websites': '2026-11-08',
+    '/services/digital-products': '2026-12-06',
+    '/services/systems': '2026-11-08',
+    '/work': '2026-12-06',
+    '/work/payper-ai': '2026-12-06',
+    '/work/racers-vault': '2026-11-06',
+    '/work/modern-classes': '2026-11-08',
+    '/work/aurix': '2026-11-06',
+    '/insights': '2026-11-08',
+    '/about': '2026-11-06',
+    '/contact': '2026-11-06',
+    '/privacy': '2026-11-06',
+    '/terms': '2026-11-06',
+    '/cookies': '2026-11-10',
+  }
+  const ROUTE_META = {
+    '/': { changefreq: 'weekly', priority: '1.0' },
+    '/services': { changefreq: 'weekly', priority: '0.9' },
+    '/work': { changefreq: 'weekly', priority: '0.9' },
+    '/insights': { changefreq: 'weekly', priority: '0.8' },
+    '/about': { changefreq: 'monthly', priority: '0.8' },
+    '/contact': { changefreq: 'monthly', priority: '0.9' },
+    '/privacy': { changefreq: 'yearly', priority: '0.3' },
+    '/terms': { changefreq: 'yearly', priority: '0.3' },
+    '/cookies': { changefreq: 'yearly', priority: '0.3' },
+  }
+
+  function collectHtmlFiles(dir) {
+    const results = []
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        if (entry.name === 'server' || entry.name === 'assets') continue
+        results.push(...collectHtmlFiles(fullPath))
+      } else if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== '404.html') {
+        results.push(fullPath)
+      }
+    }
+    return results
+  }
+
+  const htmlFiles = collectHtmlFiles(distDir)
+  const seenLocs = new Set()
+  const sitemapEntries = []
+
+  for (const filePath of htmlFiles) {
+    const rel = path.relative(distDir, filePath).replace(/\\/g, '/')
+    const route = rel === 'index.html' ? '/' : `/${rel.replace(/\.html$/, '')}`
+    const html = fs.readFileSync(filePath, 'utf8')
+    const robotsMatch = html.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)
+    const robots = robotsMatch ? robotsMatch[1].toLowerCase() : ''
+    if (robots.includes('noindex')) {
+      continue
+    }
+
+    const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)
+    const canonical = canonicalMatch ? canonicalMatch[1] : `${SITE_ORIGIN}${route}`
+    const expectedLoc = route === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route}`
+
+    if (canonical !== expectedLoc) {
+      throw new Error(`[Sitemap] Canonical mismatch for ${route}: expected ${expectedLoc}, got ${canonical}`)
+    }
+    if (route !== '/' && expectedLoc.endsWith('/')) {
+      throw new Error(`[Sitemap] Trailing slash detected in sitemap URL: ${expectedLoc}`)
+    }
+    if (seenLocs.has(expectedLoc)) {
+      throw new Error(`[Sitemap] Duplicate URL detected: ${expectedLoc}`)
+    }
+    seenLocs.add(expectedLoc)
+
+    const meta = ROUTE_META[route] || {
+      changefreq: 'monthly',
+      priority: route.startsWith('/services/') || route.startsWith('/work/') ? '0.8' : '0.7',
+    }
+    const lastmod = LASTMOD_DATES[route]
+    sitemapEntries.push({ route, loc: expectedLoc, lastmod, ...meta })
+  }
+
+  const routeOrder = Object.keys(LASTMOD_DATES)
+  sitemapEntries.sort((a, b) => {
+    const ia = routeOrder.indexOf(a.route)
+    const ib = routeOrder.indexOf(b.route)
+    if (ia !== -1 && ib !== -1) return ia - ib
+    if (ia !== -1) return -1
+    if (ib !== -1) return 1
+    return a.route.localeCompare(b.route)
+  })
+
+  const urlBlocks = sitemapEntries.map((entry) => {
+    const lines = [
+      '  <url>',
+      `    <loc>${entry.loc}</loc>`,
+    ]
+    if (entry.lastmod) {
+      lines.push(`    <lastmod>${entry.lastmod}</lastmod>`)
+    }
+    lines.push(`    <changefreq>${entry.changefreq}</changefreq>`)
+    lines.push(`    <priority>${entry.priority}</priority>`)
+    lines.push('  </url>')
+    return lines.join('\n')
+  })
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urlBlocks,
+    '</urlset>',
+    '',
+  ].join('\n')
+
+  if (!sitemapXml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">') || !sitemapXml.includes('</urlset>')) {
+    throw new Error('[Sitemap] Invalid XML wrapper generated')
+  }
+
+  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8')
+  const publicSitemapPath = path.resolve(distDir, '..', 'public', 'sitemap.xml')
+  if (fs.existsSync(path.dirname(publicSitemapPath))) {
+    fs.writeFileSync(publicSitemapPath, sitemapXml, 'utf8')
+  }
+  console.log(`[Sitemap] Generated and validated sitemap.xml (${sitemapEntries.length} canonical URLs).`)
 
   // Remove temporary server bundle directory
   const serverDir = path.join(distDir, 'server')

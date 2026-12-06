@@ -1129,7 +1129,7 @@ function WorkVisualContent({ item }) {
         <div className="mockup-header">
           <div className="mockup-brand">
             <span className="mockup-cmd-icon">⌘</span>
-            <strong>proofpay<span className="brand-accent">.ai</span></strong>
+            <strong>payper<span className="brand-accent">.ai</span></strong>
           </div>
           <span className="mockup-badge ai-badge">
             <Sparkles size={11} /> Receivables AI
@@ -1328,7 +1328,7 @@ function WorkCard({ item }) {
 
 function Work() { 
   return (
-    <PageShell eyebrow="Selected work" title={<>Featured Products &amp;<br /><span>Platforms</span></>}>
+    <PageShell eyebrow="Selected work" title={<>Featured Products &amp;{' '}<br /><span>Platforms</span></>}>
       <p className="page-intro">Real-world applications, mobile software, and high-scale systems engineered by our studio.</p>
       <div className="work-grid work-page-grid">{allProjects.map((item) => <WorkCard key={item.slug} item={item} />)}</div>
     </PageShell>
@@ -1579,8 +1579,8 @@ function AurixShowcase({ item }) {
   )
 }
 
-/* --- High-Fidelity Product Showcase: ProofpayAI SaaS Platform --- */
-function ProofpayAIShowcase({ item }) {
+/* --- High-Fidelity Product Showcase: PayperAI SaaS Platform --- */
+function PayperAIShowcase({ item }) {
   return (
     <div className="cs-showcase-container payper-showcase-container">
       {/* Sleek Browser Window Frame */}
@@ -1592,7 +1592,7 @@ function ProofpayAIShowcase({ item }) {
             <span className="dot-green" />
           </div>
           <div className="browser-url-bar">
-            <span className="url-lock">🔒</span> proofpay.ai/receivables
+            <span className="url-lock">🔒</span> payper.ai/receivables
           </div>
           <a
             href="http://localhost:5174/"
@@ -1608,7 +1608,7 @@ function ProofpayAIShowcase({ item }) {
         <div className="browser-screenshot-viewport">
           <SafeImage
             src="/projects/payper-ai-live.png"
-            alt="ProofPay Live Application (proofpay.ai)"
+            alt="PayperAI Live Application (payper.ai)"
             className="cs-browser-live-img"
             width="1440"
             height="900"
@@ -1941,7 +1941,7 @@ function CaseStudy() {
   const item = (allProjects || work).find((project) => project.slug === slug); 
   if (!item) {
     return (
-      <PageShell eyebrow="404" title={<>Product not<br /><span>found</span></>}>
+      <PageShell eyebrow="404" title={<>Product not{' '}<br /><span>found</span></>}>
         <Link className="button button-lime" to="/work">Back to all work <ArrowUpRight size={17} /></Link>
       </PageShell>
     );
@@ -1994,7 +1994,7 @@ function CaseStudy() {
 
         {/* 2. Primary Focal Showcase */}
         <section className="cs-primary-showcase" aria-label="Product Showcase">
-          {item.slug === 'payper-ai' && <ProofpayAIShowcase item={item} />}
+          {item.slug === 'payper-ai' && <PayperAIShowcase item={item} />}
           {item.slug === 'racers-vault' && <RacersVaultShowcase item={item} />}
           {item.slug === 'aurix' && <AurixShowcase item={item} />}
           {item.slug === 'modern-classes' && <ModernClassesShowcase item={item} />}
@@ -2057,7 +2057,7 @@ function ServicesHub() {
       <header className="services-hub-header">
         <span className="eyebrow">Studio Capabilities</span>
         <h1 className="services-hub-h1">
-          Thoughtful digital services,<br /><span>engineered with clarity and craft</span>
+          Thoughtful digital services,{' '}<br /><span>engineered with clarity and craft</span>
         </h1>
         <p className="page-intro">
           We partner with founders and product teams to design, engineer, and scale modern software.
@@ -2172,7 +2172,7 @@ function ServiceLandingPage() {
 
   if (!service) {
     return (
-      <PageShell eyebrow="404" title={<>Service not<br /><span>found</span></>}>
+      <PageShell eyebrow="404" title={<>Service not{' '}<br /><span>found</span></>}>
         <p className="body-copy">The requested service discipline could not be found.</p>
         <Link className="button button-lime" to="/services">
           View all services <ArrowUpRight size={16} />
@@ -2347,7 +2347,7 @@ function InsightsListing() {
       <header className="insights-header">
         <span className="eyebrow">Studio Perspectives &amp; Writing</span>
         <h1 className="insights-h1">
-          Perspectives on software craft,<br /><span>systems, and product momentum</span>
+          Perspectives on software craft,{' '}<br /><span>systems, and product momentum</span>
         </h1>
         <p className="page-intro">
           Notes, architecture teardowns, and engineering disciplines from our independent product studio.
@@ -2468,7 +2468,7 @@ function InsightArticle() {
 
   if (!article) {
     return (
-      <PageShell eyebrow="404" title={<>Article not<br /><span>found</span></>}>
+      <PageShell eyebrow="404" title={<>Article not{' '}<br /><span>found</span></>}>
         <p className="body-copy">The requested insight does not exist or has not been published yet.</p>
         <Link className="button button-lime" to="/insights">
           Back to all insights <ArrowUpRight size={16} />
@@ -2577,7 +2577,7 @@ function InsightArticle() {
   )
 }
 
-function About() { return <PageShell eyebrow="A little about us" title={<>Good work starts<br /><span>with good questions</span></>}><div className="about-layout"><div><p className="page-intro">Yorven is an independent digital product studio for businesses with something meaningful to build.</p><p className="body-copy">We believe technology should make things clearer, not more complicated. That means asking the right questions early, sweating the details and building with enough care that the product can keep up with the people using it.</p></div><div className="principles">{[['01','Clarity over theatre'],['02','Craft in every layer'],['03','Progress, together']].map(([n, t]) => <div key={n}><span>{n}</span><h3>{t}</h3><p>Thoughtful decisions, made visible and shared along the way.</p></div>)}</div></div><section className="trust-todo"><p className="eyebrow">Trust</p><h2>Proof points — <em>TODO.</em></h2><p>We’ll add approved client, partner or delivery facts here when provided.</p></section></PageShell> }
+function About() { return <PageShell eyebrow="A little about us" title={<>Good work starts{' '}<br /><span>with good questions</span></>}><div className="about-layout"><div><p className="page-intro">Yorven is an independent digital product studio for businesses with something meaningful to build.</p><p className="body-copy">We believe technology should make things clearer, not more complicated. That means asking the right questions early, sweating the details and building with enough care that the product can keep up with the people using it.</p></div><div className="principles">{[['01','Clarity over theatre'],['02','Craft in every layer'],['03','Progress, together']].map(([n, t]) => <div key={n}><span>{n}</span><h3>{t}</h3><p>Thoughtful decisions, made visible and shared along the way.</p></div>)}</div></div><section className="trust-todo"><p className="eyebrow">Trust</p><h2>Proof points — <em>TODO.</em></h2><p>We’ll add approved client, partner or delivery facts here when provided.</p></section></PageShell> }
 function PageShell({ eyebrow, title, children }) { return <section className="page-shell container"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{children}</section> }
 
 function Contact() {
@@ -2705,7 +2705,7 @@ function Contact() {
   }
 
   return (
-    <PageShell eyebrow="Start a conversation" title={<>Let's build<br /><span>what's next</span></>}>
+    <PageShell eyebrow="Start a conversation" title={<>Let's build{' '}<br /><span>what's next</span></>}>
       <div className="contact-layout uiverse-3d-form">
         <div>
           <p className="page-intro">Tell us the shape of the idea and we’ll take it from there.</p>
@@ -3083,7 +3083,7 @@ export function AppRoutes() {
             element={
               <PageShell
                 eyebrow="404"
-                title={<>That page went<br /><span>somewhere else</span></>}
+                title={<>That page went{' '}<br /><span>somewhere else</span></>}
               >
                 <Link className="button button-lime" to="/">
                   Back home <ArrowUpRight size={17} />

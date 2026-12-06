@@ -99,10 +99,10 @@ export const seoRoutes = {
   },
   '/services/digital-products': {
     title: 'Web & Mobile App Development — Yorven',
-    description: 'Web, SaaS, and mobile app engineering with weekly demos, backed by ProofPay, Racers Vault, and Modern Classes.',
+    description: 'Web, SaaS, and mobile app engineering with weekly demos, backed by PayperAI, Racers Vault, and Modern Classes.',
     canonical: `${SITE_URL}/services/digital-products`,
     ogType: 'article',
-    ogImage: `${SITE_URL}/projects/payper-ai-live.png`,
+    ogImage: `${SITE_URL}/projects/proofpay-ai.webp`,
     robots: 'index, follow',
     schema: [
       {
@@ -178,7 +178,7 @@ export const seoRoutes = {
     description: 'How Yorven architected a full-stack receivables intelligence platform and automated invoicing ledger to eliminate overdue cash flow delays.',
     canonical: `${SITE_URL}/work/payper-ai`,
     ogType: 'article',
-    ogImage: `${SITE_URL}/projects/payper-ai-live.png`,
+    ogImage: `${SITE_URL}/projects/proofpay-ai.webp`,
     robots: 'index, follow',
     schema: [
       {
@@ -188,7 +188,7 @@ export const seoRoutes = {
         headline: 'PayperAI — Receivables Intelligence & Automated Cash Flow',
         description: 'Receivables intelligence and automated invoice tracking that helps businesses eliminate overdue payments and optimize cash flow.',
         url: `${SITE_URL}/work/payper-ai`,
-        image: `${SITE_URL}/projects/payper-ai-live.png`,
+        image: `${SITE_URL}/projects/proofpay-ai.webp`,
         creator: {
           '@type': 'Organization',
           name: 'Yorven',
