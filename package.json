@@ -8,7 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server && node scripts/prerender.js",
     "preview": "vite preview",
     "api:local": "node scratch/local_api_server.mjs",
-    "dev:local": "vite --config vite.config.local.js"
+    "dev:local": "vite --config vite.config.local.js",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
