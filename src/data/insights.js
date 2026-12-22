@@ -245,7 +245,302 @@ export function extractTableOfContents(article) {
 // Initial Production Collection: Zero Published Articles
 // As mandated by user instruction, no example or fabricated articles are published.
 // ----------------------------------------------------------------------------
-export const insights = []
+export const insights = [
+  {
+    slug: 'saas-mvp-what-to-build-first',
+    title: 'SaaS MVP Development: What Should Be Built First?',
+    excerpt: 'How to scope a SaaS MVP around one end-to-end user workflow, choose a maintainable modular architecture, and avoid premature complexity before launch.',
+    category: 'Product Thinking',
+    tags: ['SaaS MVP', 'Scoping', 'Architecture', 'PostgreSQL'],
+    published: true,
+    publishedAt: '2026-12-22',
+    featured: true,
+    author: { name: 'Yorven Engineering' },
+    relatedServiceSlugs: ['digital-products', 'systems'],
+    relatedCaseStudySlugs: ['payper-ai'],
+    sections: [
+      {
+        id: 'the-mvp-scoping-trap',
+        heading: 'The Two Mistakes That Stall Most SaaS MVPs',
+        content: [
+          'Most SaaS MVPs fail to ship on schedule for one of two reasons: over-scoping the first release until it resembles a v3 enterprise suite, or hacking together a fragile prototype that has to be rewritten as soon as paying customers sign up.',
+          'An effective MVP is not a throwaway demo. It is the smallest production-grade version of your product that solves one concrete problem end to end, lets real users complete a core workflow, and sits on a codebase your team can keep evolving after launch.'
+        ]
+      },
+      {
+        id: 'one-workflow-first',
+        heading: 'Start With One End-to-End Workflow',
+        content: [
+          {
+            type: 'paragraph',
+            tokens: [
+              'Instead of building five half-finished modules for four user personas, define the single primary job a customer hires your product to do. For example, when we architected ',
+              { type: 'link', text: 'PayperAI', href: '/work/payper-ai', internal: true },
+              ', the core workflow centered on ingesting invoices, flagging overdue risk, and triggering follow-up actions rather than building generalized accounting features.'
+            ]
+          },
+          {
+            type: 'h3',
+            id: 'what-belongs-in-v1',
+            text: 'What Belongs in Version 1'
+          },
+          {
+            type: 'list',
+            ordered: false,
+            items: [
+              'The single core workflow from entry point to measurable outcome (create, act, verify, resolve).',
+              'Authentication and session handling using a proven provider rather than custom crypto.',
+              'Workspace or tenant separation in the database schema from day one so customer data stays isolated.',
+              'One payment or billing integration if validating willingness to pay is part of the launch goal.',
+              'Basic error tracking and structured logging so production issues are visible immediately.'
+            ]
+          },
+          {
+            type: 'h3',
+            id: 'what-to-defer-until-after-launch',
+            text: 'What Should Wait Until After Launch'
+          },
+          {
+            type: 'list',
+            ordered: false,
+            items: [
+              'Granular custom role-and-permission builders beyond Admin and Member.',
+              'Multi-tier usage metering or complex enterprise billing rules when a flat plan works for validation.',
+              'Native mobile apps when a responsive web application validates the workflow faster.',
+              'Custom reporting builders and export pipelines before customers ask for specific reports.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'architecture-without-rewrites',
+        heading: 'Architecture Choices That Prevent Early Rewrites',
+        content: [
+          'Scoping down features does not mean skipping structural foundations. A modular monolith paired with a relational database such as PostgreSQL gives an early product predictable deployment, straightforward transactions, and clean boundaries without the operational overhead of premature microservices.',
+          {
+            type: 'callout',
+            tone: 'note',
+            title: 'Design tenant isolation early',
+            text: 'Even if your first workspace has one user, include explicit workspace or organization ownership on domain tables and enforce row-level security (RLS) or strict server-side scoping. Retrofitting multi-tenancy after launch is far riskier than designing it into the first migration.'
+          },
+          {
+            type: 'paragraph',
+            tokens: [
+              'Equally important is idempotent webhook handling for billing and asynchronous background jobs for emails or external syncs. Our ',
+              { type: 'link', text: 'web and mobile product engineering practice', href: '/services/digital-products', internal: true },
+              ' pairs these foundations with weekly working demos so founders see real software running in staging before each milestone closes.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'practical-build-sequence',
+        heading: 'A Practical Milestone Sequence',
+        content: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Schema, auth, and deployment pipeline: lock the data model, workspace isolation, and staging URL.',
+              'Core domain workflow: build the primary user journey end to end with real validation and error states.',
+              'External integrations and billing: wire payments or the one essential third-party API with idempotency.',
+              'Hardening and launch readiness: verify responsive layouts, security headers, backups, and onboarding edge cases.'
+            ]
+          },
+          {
+            type: 'paragraph',
+            tokens: [
+              'If you are scoping an upcoming MVP and want a fixed-scope technical plan before writing code, explore our ',
+              { type: 'link', text: 'digital products discipline', href: '/services/digital-products', internal: true },
+              ' or ',
+              { type: 'link', text: 'start a project conversation', href: '/contact?type=Web%20Application%20%2F%20SaaS%20MVP', internal: true },
+              '.'
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'custom-software-vs-off-the-shelf',
+    title: 'Custom Software vs. Off-the-Shelf: When Does Building Make Sense?',
+    seoTitle: 'Custom Software vs. Off-the-Shelf Guide — Yorven Insights',
+    excerpt: 'A practical five-dimension framework for deciding when to buy commercial SaaS, when to commission custom software, and when a hybrid API approach wins.',
+    category: 'Architecture',
+    tags: ['Build vs Buy', 'Custom Software', 'Systems Architecture', 'TCO'],
+    published: true,
+    publishedAt: '2026-12-22',
+    featured: false,
+    author: { name: 'Yorven Engineering' },
+    relatedServiceSlugs: ['systems', 'digital-products'],
+    relatedCaseStudySlugs: ['aurix', 'payper-ai'],
+    sections: [
+      {
+        id: 'not-a-binary-choice',
+        heading: 'Why Build vs. Buy Is Rarely Purely Technical',
+        content: [
+          'Teams often frame the build-versus-buy question as a software preference rather than an operational and financial decision. Off-the-shelf tools let you deploy standard capabilities in hours, while custom software gives you exact workflow control and full ownership of the codebase.',
+          'The mistake is picking either side reflexively. Building commodity tools burns engineering budget without creating differentiation, while forcing a core competitive workflow into rigid SaaS software creates manual workarounds and brittle spreadsheet glue.'
+        ]
+      },
+      {
+        id: 'five-dimensions-to-evaluate',
+        heading: 'Five Dimensions That Clarify the Decision',
+        content: [
+          {
+            type: 'h3',
+            id: 'strategic-differentiation',
+            text: '1. Strategic Differentiation'
+          },
+          'If a capability is standard back-office operations—such as payroll, general email marketing, or basic accounting—buying commercial software is almost always the right move. Building makes sense when the workflow itself is how your business delivers its product, prices risk, or serves customers better than alternatives.',
+          {
+            type: 'h3',
+            id: 'workflow-fit-and-workarounds',
+            text: '2. Workflow Fit and Operational Friction'
+          },
+          'Commercial tools encode assumptions about how teams operate. When an off-the-shelf platform covers most of your process and encourages healthy standardization, adapt to the tool. When staff spend hours exporting CSVs, reconciling disconnected tools, or compensating for missing domain rules, software friction is already costing you money.',
+          {
+            type: 'h3',
+            id: 'total-cost-over-time',
+            text: '3. Three-Year Total Cost of Ownership'
+          },
+          'SaaS pricing looks inexpensive on day one but scales with seats, usage tiers, and add-on integrations. Custom software reverses that curve: higher upfront engineering investment, followed by predictable hosting and maintenance costs with zero per-seat vendor lock-in.',
+          {
+            type: 'h3',
+            id: 'speed-to-value',
+            text: '4. Speed to Value'
+          },
+          'If an immediate operational bottleneck needs relief this week, configuring an existing SaaS product gets you moving right away. Custom builds are justified when you can invest a focused multi-week milestone plan to own the exact system long term.',
+          {
+            type: 'h3',
+            id: 'integration-and-latency',
+            text: '5. Integration Depth and Performance Constraints'
+          },
+          {
+            type: 'paragraph',
+            tokens: [
+              'When systems must coordinate real-time events, custom state machines, or strict latency budgets—like the sharded event loops and Redis state layers we built for ',
+              { type: 'link', text: 'Aurix', href: '/work/aurix', internal: true },
+              '—generic no-code connectors break under load. Custom ',
+              { type: 'link', text: 'systems and API engineering', href: '/services/systems', internal: true },
+              ' becomes essential once reliability and throughput matter.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'the-hybrid-middle-ground',
+        heading: 'The Hybrid Approach: Buy Commodity, Build Differentiation',
+        content: [
+          'Most resilient software teams combine both approaches. Use proven commercial platforms for authentication, billing, transactional email, and commodity storage, then build custom web applications, APIs, and automation layers only around your proprietary business logic.',
+          {
+            type: 'callout',
+            tone: 'success',
+            title: 'A simple rule of thumb',
+            text: 'Buy standard infrastructure with clean APIs, and commission custom engineering where workflow control, customer experience, or system integration directly creates business leverage.'
+          },
+          {
+            type: 'paragraph',
+            tokens: [
+              'You can see how this applies across our ',
+              { type: 'link', text: 'PayperAI receivables platform', href: '/work/payper-ai', internal: true },
+              ' and our ',
+              { type: 'link', text: 'custom infrastructure services', href: '/services/systems', internal: true },
+              '.'
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'what-to-consider-before-commissioning-a-web-application',
+    title: 'What Businesses Should Consider Before Commissioning a Web Application',
+    seoTitle: 'Commissioning a Web Application Checklist — Yorven Insights',
+    excerpt: 'A pre-build checklist covering user roles, data ownership, integrations, non-functional requirements, and delivery governance before hiring an engineering partner.',
+    category: 'Engineering',
+    tags: ['Web Applications', 'Requirements', 'Technical Scoping', 'IP Ownership'],
+    published: true,
+    publishedAt: '2026-12-22',
+    featured: false,
+    author: { name: 'Yorven Engineering' },
+    relatedServiceSlugs: ['digital-products', 'websites'],
+    relatedCaseStudySlugs: ['payper-ai', 'racers-vault'],
+    sections: [
+      {
+        id: 'clarity-before-code',
+        heading: 'Why Preparation Determines Project Predictability',
+        content: [
+          'Budget overruns and missed launch dates rarely happen because engineers cannot write code. They happen when core questions about user roles, edge-case workflows, third-party integrations, and hosting ownership are left unanswered until mid-build.',
+          'You do not need a fifty-page specification before speaking with an engineering studio, but clarifying seven core areas upfront makes estimates accurate and prevents expensive mid-project pivots.'
+        ]
+      },
+      {
+        id: 'functional-and-data-boundaries',
+        heading: '1. User Roles, Core Workflows, and Data Ownership',
+        content: [
+          {
+            type: 'list',
+            ordered: false,
+            items: [
+              'Roles and permissions: list who logs into the application (customers, operators, admins) and what each role is allowed to read or mutate.',
+              'State transitions and edge cases: clarify what happens when a payment fails, a record is cancelled, or an external webhook arrives twice.',
+              'Data migration: if replacing spreadsheets or a legacy system, identify where existing records live and how clean they are.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'non-functional-requirements',
+        heading: '2. Performance, Security, and Integration Constraints',
+        content: [
+          {
+            type: 'paragraph',
+            tokens: [
+              'Every web application carries non-functional requirements that shape architecture choices. For interactive consumer products like ',
+              { type: 'link', text: "Racer's Vault", href: '/work/racers-vault', internal: true },
+              ', media handling, anti-spoof validation, and fast response times dictated the backend design from the first sprint.'
+            ]
+          },
+          {
+            type: 'list',
+            ordered: false,
+            items: [
+              'Expected concurrency and payload sizes (dashboards, file uploads, background processing).',
+              'Authentication and privacy obligations (MFA, role-based access, data deletion workflows).',
+              'Mandatory third-party APIs (payments, ERP/CRM syncs, email/SMS providers) and whether those vendors expose clean webhooks.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ownership-and-delivery-model',
+        heading: '3. Code Ownership, Milestones, and Maintainability',
+        content: [
+          {
+            type: 'callout',
+            tone: 'warning',
+            title: 'Verify repository and cloud ownership early',
+            text: 'Before work starts, confirm that source repositories, design files, domains, and cloud accounts sit under your company’s ownership rather than an agency-controlled account.'
+          },
+          'Ask how progress will be verified during the build. Weekly working demos in a real staging environment let you catch UX mismatches early—when changes are inexpensive—instead of discovering them during a final handover week.',
+          {
+            type: 'paragraph',
+            tokens: [
+              'Whether you need a marketing site built through our ',
+              { type: 'link', text: 'websites engineering service', href: '/services/websites', internal: true },
+              ' or a full-stack SaaS build via ',
+              { type: 'link', text: 'digital products', href: '/services/digital-products', internal: true },
+              ', every engagement starts with a clear written scope. ',
+              { type: 'link', text: 'Book a discovery call', href: '/contact', internal: true },
+              ' when you are ready to map your build.'
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
 
 // Validate initial collection on module load
 validateArticles(insights)

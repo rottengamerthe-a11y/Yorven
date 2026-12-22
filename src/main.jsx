@@ -1909,8 +1909,26 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         </div>
       </section>
 
-      {/* 9. Section 4: Next Project & Contact CTA (Requirement 9) */}
+      {/* 9. Section 4: Related Service, Next Project & Contact CTA */}
       <footer className="cs-editorial-footer">
+        {item.serviceSlug && (
+          <div className="cs-clean-caps" style={{ marginBottom: '28px' }}>
+            <span className="caps-label">Related Service &amp; Engineering Notes</span>
+            <div className="caps-row">
+              <Link to={`/services/${item.serviceSlug}`} className="caps-pill glass-pill">
+                <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
+              </Link>
+              {getPublishedInsights()
+                .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
+                .map((a) => (
+                  <Link key={a.slug} to={`/insights/${a.slug}`} className="caps-pill glass-pill">
+                    <span>{a.title}</span> <ArrowUpRight size={14} />
+                  </Link>
+                ))}
+            </div>
+          </div>
+        )}
+
         <div className="cs-next-row">
           <span className="next-label">Next Project</span>
           <Link to={'/work/' + nextItem.slug} className="next-project-link">
@@ -2027,8 +2045,28 @@ function CaseStudy() {
           </div>
         </section>
 
-        {/* 4. Next Project & Footer CTA */}
+        {/* 4. Related Discipline & Next Project CTA */}
         <footer className="cs-editorial-footer">
+          {(item.serviceSlug || (item.relatedInsightSlugs && item.relatedInsightSlugs.length > 0)) && (
+            <div className="cs-clean-caps" style={{ marginBottom: '28px' }}>
+              <span className="caps-label">Related Service &amp; Engineering Notes</span>
+              <div className="caps-row">
+                {item.serviceSlug && (
+                  <Link to={`/services/${item.serviceSlug}`} className="caps-pill glass-pill">
+                    <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
+                  </Link>
+                )}
+                {getPublishedInsights()
+                  .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
+                  .map((a) => (
+                    <Link key={a.slug} to={`/insights/${a.slug}`} className="caps-pill glass-pill">
+                      <span>{a.title}</span> <ArrowUpRight size={14} />
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          )}
+
           <div className="cs-next-row">
             <span className="next-label">Next Project</span>
             <Link to={'/work/' + nextItem.slug} className="next-project-link">
@@ -2183,7 +2221,8 @@ function ServiceLandingPage() {
 
   const currentIndex = services.findIndex((s) => s.slug === slug)
   const nextService = services[(currentIndex + 1) % services.length]
-  const relatedCaseStudies = work.filter((w) => (service.caseStudySlugs || []).includes(w.slug))
+  const relatedCaseStudies = allProjects.filter((w) => (service.caseStudySlugs || []).includes(w.slug))
+  const relatedInsights = getPublishedInsights().filter((a) => (service.relatedInsightSlugs || []).includes(a.slug))
 
   return (
     <article className="service-page container">
@@ -2219,8 +2258,14 @@ function ServiceLandingPage() {
         </div>
       </section>
 
-      {/* 3. Editorial Story: The Problem & Our Engineering Approach */}
+      {/* 3. Editorial Story: Who It's For, The Problem & Our Engineering Approach */}
       <section className="service-editorial-story">
+        {service.whoItsFor && (
+          <div className="service-who-block" style={{ marginBottom: '28px' }}>
+            <span className="cs-story-num">WHO IT IS FOR</span>
+            <p className="body-copy">{service.whoItsFor}</p>
+          </div>
+        )}
         <div className="cs-story-grid">
           <div className="cs-story-col">
             <span className="cs-story-num">01 / THE CHALLENGE</span>
@@ -2234,6 +2279,42 @@ function ServiceLandingPage() {
           </div>
         </div>
       </section>
+
+      {/* 3b. Problems Solved & Delivery Process */}
+      {(service.problemsSolved?.length > 0 || service.process?.length > 0) && (
+        <section className="service-editorial-story" aria-label="Problems Solved and Delivery Process">
+          <div className="cs-story-grid">
+            {service.problemsSolved?.length > 0 && (
+              <div className="cs-story-col">
+                <span className="cs-story-num">PROBLEMS WE SOLVE</span>
+                <h2 className="cs-story-h2">Common bottlenecks addressed</h2>
+                <ul className="sh-deliv-list">
+                  {service.problemsSolved.map((prob, idx) => (
+                    <li key={idx}>
+                      <Check size={14} className="sh-check" />
+                      <span>{prob}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {service.process?.length > 0 && (
+              <div className="cs-story-col">
+                <span className="cs-story-num">ENGINEERING &amp; DELIVERY</span>
+                <h2 className="cs-story-h2">How milestones progress</h2>
+                <ul className="sh-deliv-list">
+                  {service.process.map((step, idx) => (
+                    <li key={idx}>
+                      <span className="sd-num">0{idx + 1}</span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* 4. What We Ship: Detailed Deliverables Checklist */}
       <section className="service-deliverables-block" aria-label="Deliverables & Specifications">
@@ -2299,6 +2380,46 @@ function ServiceLandingPage() {
           </div>
         )}
       </section>
+
+      {/* 5b. Related Engineering Insights */}
+      {relatedInsights.length > 0 && (
+        <section className="service-evidence-block" aria-label="Related Engineering Insights">
+          <span className="eyebrow">Insights</span>
+          <h2 className="service-section-h2">Further technical reading</h2>
+          <div className="service-evidence-grid">
+            {relatedInsights.map((art) => (
+              <Link key={art.slug} to={`/insights/${art.slug}`} className="service-evidence-card">
+                <div className="sec-top">
+                  <span className="cs-meta-pill">{art.category}</span>
+                  <span className="cs-meta-pill">{calculateReadingTime(art.sections)}</span>
+                </div>
+                <h3 className="sec-title">{art.title}</h3>
+                <p className="sec-desc">{art.excerpt}</p>
+                <div className="sec-meta-row">
+                  <span><b>Published:</b> {art.publishedAt}</span>
+                  <span className="sec-cta">Read article <ArrowUpRight size={14} /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 5c. Service FAQs */}
+      {service.faqs?.length > 0 && (
+        <section className="service-deliverables-block" aria-label={`${service.title} Frequently Asked Questions`}>
+          <span className="eyebrow">FAQ</span>
+          <h2 className="service-section-h2">Common questions before starting</h2>
+          <div className="service-deliverables-grid">
+            {service.faqs.map((faq, idx) => (
+              <div key={idx} className="service-deliv-card">
+                <h3 className="sec-title" style={{ fontSize: '1.05rem', marginBottom: '8px' }}>{faq.q}</h3>
+                <p className="sd-text">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 6. Footer Navigation & Contact CTA */}
       <footer className="service-page-footer">
@@ -2614,7 +2735,19 @@ function Contact() {
           'Systems & Custom Infrastructure',
           'Something else'
         ]
-        const matched = validOptions.find(o => o.toLowerCase() === requestedType.toLowerCase()) || ''
+        const paramAliases = {
+          web: 'Web Application / SaaS MVP',
+          saas: 'Web Application / SaaS MVP',
+          mvp: 'Web Application / SaaS MVP',
+          website: 'Website / Marketing Platform',
+          websites: 'Website / Marketing Platform',
+          mobile: 'Mobile Application (iOS & Android)',
+          systems: 'Systems & Custom Infrastructure',
+          system: 'Systems & Custom Infrastructure',
+          api: 'Systems & Custom Infrastructure'
+        }
+        const normalized = requestedType.trim().toLowerCase()
+        const matched = validOptions.find(o => o.toLowerCase() === normalized) || paramAliases[normalized] || ''
         setFormData(prev => ({ ...prev, type: matched }))
       }
     }

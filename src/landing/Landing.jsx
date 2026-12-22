@@ -744,13 +744,23 @@ export function Solution({ servicesSlot }) {
           <div className="container">
             <div className="lp-services" style={{ marginTop: 0 }}>
               <p className="eyebrow">{SOLUTION.servicesEyebrow}</p>
+              <p className="body-copy" style={{ maxWidth: '64ch', marginBottom: '24px' }}>
+                Yorven is an independent software engineering studio for founders and growing businesses. We build{' '}
+                <Link to="/services/websites">custom marketing websites</Link>,{' '}
+                <Link to="/services/digital-products">SaaS MVPs, web applications, and mobile apps</Link>, and{' '}
+                <Link to="/services/systems">custom backend and API infrastructure</Link>{' '}
+                with fixed scope, weekly demos, and full code ownership.
+              </p>
               {servicesSlot}
-              <div className="lp-section-cta" style={{ marginTop: '32px', textAlign: 'center' }}>
+              <div className="lp-section-cta" style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center', alignItems: 'center' }}>
                 <ButtonRounded variant="accent" size="md" to="/services" arrow="up-right">
                   Explore all services &amp; capabilities
                 </ButtonRounded>
                 <Link to="/services" className="sr-only" tabIndex="-1" aria-hidden="true">
                   Explore all services &amp; capabilities
+                </Link>
+                <Link to="/insights" className="text-link">
+                  Read engineering insights <ArrowUpRight size={15} />
                 </Link>
               </div>
             </div>

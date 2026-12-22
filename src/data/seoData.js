@@ -4,6 +4,24 @@
  */
 
 import { getPublishedInsights } from './insights.js'
+import { services } from './site.js'
+
+function buildServiceFaqSchema(slug) {
+  const svc = services.find((s) => s.slug === slug)
+  if (!svc || !Array.isArray(svc.faqs) || svc.faqs.length === 0) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: svc.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  }
+}
 
 export const SITE_URL = 'https://yorven.in'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`
@@ -31,8 +49,8 @@ export const websiteSchema = {
 
 export const seoRoutes = {
   '/': {
-    title: 'Yorven — Digital Product Studio | Web, Mobile & SaaS Engineering',
-    description: 'Yorven is an independent digital product studio. We engineer custom websites, SaaS platforms, and mobile apps with fixed-scope delivery and client code ownership.',
+    title: 'Yorven — Custom Software, Web & SaaS Product Engineering Studio',
+    description: 'Yorven designs and engineers custom websites, SaaS MVPs, mobile apps, and backend systems with fixed scopes, weekly working demos, and full client code ownership.',
     canonical: `${SITE_URL}/`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
@@ -69,8 +87,8 @@ export const seoRoutes = {
     ]
   },
   '/services/websites': {
-    title: 'Custom Website Design & Front-End Engineering — Yorven',
-    description: 'We design and build fast, expressive marketing websites and design systems with React and Vite. Focused on responsiveness, semantic accessibility, and clean code.',
+    title: 'Custom Website Design & Front-End Development Agency — Yorven',
+    description: 'Custom marketing websites, product launch sites, and React design systems engineered for fast loading, clean HTML, and full client code ownership.',
     canonical: `${SITE_URL}/services/websites`,
     ogType: 'article',
     ogImage: DEFAULT_OG_IMAGE,
@@ -79,10 +97,10 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Website Design & Front-End Engineering',
-        serviceType: 'Web Development',
+        name: 'Custom Website Design & Front-End Development',
+        serviceType: 'Website Design and Development',
         provider: organizationSchema,
-        description: 'Custom marketing sites, interactive brand experiences, and accessible design systems built with React and Vite.',
+        description: 'Custom marketing websites, product launch sites, and accessible design systems built with React and Vite.',
         url: `${SITE_URL}/services/websites`,
         termsOfService: `${SITE_URL}/terms`
       },
@@ -94,12 +112,13 @@ export const seoRoutes = {
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
           { '@type': 'ListItem', position: 3, name: 'Websites', item: `${SITE_URL}/services/websites` }
         ]
-      }
-    ]
+      },
+      buildServiceFaqSchema('websites')
+    ].filter(Boolean)
   },
   '/services/digital-products': {
-    title: 'Web & Mobile App Development — Yorven',
-    description: 'Web, SaaS, and mobile app engineering with weekly demos, backed by PayperAI, Racers Vault, and Modern Classes.',
+    title: 'SaaS MVP, Web App & Mobile Application Development — Yorven',
+    description: 'Full-stack SaaS MVP development, custom web apps, and Flutter mobile apps with weekly milestones. Backed by PayperAI, Modern Classes & Racer’s Vault.',
     canonical: `${SITE_URL}/services/digital-products`,
     ogType: 'article',
     ogImage: `${SITE_URL}/projects/proofpay-ai.webp`,
@@ -108,10 +127,10 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Web & Mobile Application Engineering',
-        serviceType: 'Software Engineering',
+        name: 'SaaS MVP, Web & Mobile Application Engineering',
+        serviceType: 'Custom Software and SaaS Development',
         provider: organizationSchema,
-        description: 'Full-stack software engineering for SaaS platforms, web applications, and mobile products on iOS and Android.',
+        description: 'Full-stack software engineering for SaaS MVPs, custom web applications, and iOS & Android mobile apps.',
         url: `${SITE_URL}/services/digital-products`,
         termsOfService: `${SITE_URL}/terms`
       },
@@ -123,12 +142,13 @@ export const seoRoutes = {
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
           { '@type': 'ListItem', position: 3, name: 'Digital Products', item: `${SITE_URL}/services/digital-products` }
         ]
-      }
-    ]
+      },
+      buildServiceFaqSchema('digital-products')
+    ].filter(Boolean)
   },
   '/services/systems': {
-    title: 'Systems Architecture, Custom Infrastructure & Automation — Yorven',
-    description: 'Quiet, dependable infrastructure for scale: high-throughput bot platforms, Redis event loops, API integrations, and database architecture. Proven by Aurix.',
+    title: 'Custom Backend, API Engineering & Systems Architecture — Yorven',
+    description: 'Custom backend engineering, API integrations, Redis state layers, and event-driven systems architecture built for reliability. Proven by Aurix and PayperAI.',
     canonical: `${SITE_URL}/services/systems`,
     ogType: 'article',
     ogImage: `${SITE_URL}/projects/aurix/aurix-spin-complete.png`,
@@ -137,10 +157,10 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Systems Architecture, Custom Infrastructure & Automation',
-        serviceType: 'Cloud & Systems Infrastructure',
+        name: 'Custom Backend Engineering, APIs & Systems Architecture',
+        serviceType: 'Backend and API Engineering',
         provider: organizationSchema,
-        description: 'High-throughput backend architectures, real-time event engines, bot platforms, and automated cloud workflows.',
+        description: 'High-throughput backend architectures, custom API integrations, event-driven engines, and database optimization.',
         url: `${SITE_URL}/services/systems`,
         termsOfService: `${SITE_URL}/terms`
       },
@@ -152,8 +172,9 @@ export const seoRoutes = {
           { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
           { '@type': 'ListItem', position: 3, name: 'Systems & Scale', item: `${SITE_URL}/services/systems` }
         ]
-      }
-    ]
+      },
+      buildServiceFaqSchema('systems')
+    ].filter(Boolean)
   },
   '/work': {
     title: 'Selected Work & Engineering Case Studies — Yorven',
@@ -409,7 +430,7 @@ export const seoRoutes = {
 try {
   getPublishedInsights().forEach(article => {
     seoRoutes[`/insights/${article.slug}`] = {
-      title: `${article.title} — Yorven Insights`,
+      title: article.seoTitle || `${article.title} — Yorven Insights`,
       description: article.excerpt,
       canonical: `${SITE_URL}/insights/${article.slug}`,
       ogType: 'article',

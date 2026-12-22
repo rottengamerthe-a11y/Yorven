@@ -7,24 +7,52 @@ export const services = [
     number: '01',
     title: 'Websites',
     contactType: 'Website / Marketing Platform',
-    heroTitle: 'Websites engineered for clarity, speed, and lasting impression',
-    heroSub: 'Fast, expressive sites that make a sharp first impression and turn attention into momentum. Built with accessible component systems and dependable foundations.',
+    heroTitle: 'Custom website design and front-end development built for speed',
+    heroSub: 'We design and engineer expressive marketing websites, product launch sites, and accessible design systems with React and Vite—structured for fast page loads, clear messaging, and long-term code ownership.',
     text: 'Fast, expressive sites that make a sharp first impression and turn attention into momentum.',
     deliverables: 'Strategy, content structure, design system, responsive build',
-    timeline: '4–8 weeks',
-    tech: 'React, Vite, CMS-ready components',
-    tags: ['Strategy', 'Design systems', 'Development'],
-    challenge: 'Many marketing websites suffer from bloated dependencies, slow initial load times, and fragile templates that become difficult to maintain after launch. Updates turn into negotiations, and site speed degrades over time.',
-    approach: 'We build websites using clean, modern front-end engineering with React and Vite. Design and code are developed together without handoff friction, ensuring responsive layouts, semantic accessibility, and clean component systems that your team can confidently own and evolve.',
+    timeline: '2–6 weeks',
+    tech: 'React, Vite, semantic HTML, modern CSS',
+    tags: ['Website design', 'Design systems', 'Front-end engineering'],
+    whoItsFor: 'Founders, B2B software companies, and growing businesses replacing slow template sites or launching a new product presence.',
+    challenge: 'Many marketing websites suffer from bloated dependencies, slow initial load times, and fragile templates that become difficult to maintain after launch. Updates turn into negotiations, and search visibility suffers when content is hidden behind client-only scripts.',
+    approach: 'We design and engineer websites together in React and Vite with prerendered HTML routes, semantic landmarks, responsive layouts, and modular UI components so your team gets fast first paint and full ownership of clean source code.',
+    problemsSolved: [
+      'Slow template builds with heavy scripts and layout shifts on mobile devices',
+      'Client-only single-page sites where key product messaging is missing from initial HTML',
+      'Inconsistent typography, spacing, and UI components across product and marketing pages',
+      'Vendor or CMS lock-in that makes routine copy or landing-page updates slow'
+    ],
+    process: [
+      'Information architecture & copy hierarchy mapped to buyer questions',
+      'Design system tokens, responsive layouts, and interactive prototyping',
+      'Semantic React & Vite implementation with prerendered routes and metadata',
+      'Cross-device QA, reduced-motion checks, and clean repository handover'
+    ],
     deliverableList: [
       'Information architecture, sitemap, and content structure',
       'Custom responsive design system and typography tokens',
       'Semantic, accessible React components with clean code structure',
+      'Prerendered HTML output, canonical metadata, and structured data setup',
       'Asset, font, and media optimization for fast page loads',
-      'Interactive motion and scroll animations with reduced-motion support',
-      'Clean production build, metadata headers, and deployment setup'
+      'Interactive motion and scroll animations with reduced-motion support'
     ],
-    caseStudySlugs: []
+    faqs: [
+      {
+        q: 'How is a custom website different from a WordPress or Webflow template?',
+        a: 'Templates often ship unused scripts, rigid layout constraints, and plugin maintenance overhead. We build a tailored React and Vite codebase with only the components your site needs, prerendered HTML for crawlers, and full source-code ownership in your repository.'
+      },
+      {
+        q: 'Will we be able to update pages and publish content after launch?',
+        a: 'Yes. We structure content into clean, documented data modules or CMS-ready sections so text, case studies, and landing-page updates stay straightforward without breaking layout tokens.'
+      },
+      {
+        q: 'Do you handle responsive mobile design and technical SEO setup?',
+        a: 'Yes. Every website build includes mobile-first layout verification, semantic heading hierarchy, canonical tags, sitemap generation, and Open Graph metadata.'
+      }
+    ],
+    caseStudySlugs: [],
+    relatedInsightSlugs: ['what-to-consider-before-commissioning-a-web-application']
   },
   {
     slug: 'digital-products',
@@ -32,24 +60,55 @@ export const services = [
     number: '02',
     title: 'Digital products',
     contactType: 'Web Application / SaaS MVP',
-    heroTitle: 'Web and mobile applications shaped around real users',
-    heroSub: 'Full-stack software engineering for SaaS platforms, web applications, and mobile products. Designed for intuitive workflows, responsive performance, and dependable scale.',
+    heroTitle: 'Custom web applications, SaaS MVPs, and mobile apps engineered end to end',
+    heroSub: 'Full-stack product engineering for SaaS platforms, web applications, and iOS & Android mobile apps. Shipped in weekly working milestones with fixed scope and 100% client code ownership.',
     text: 'Web and mobile applications shaped around the people who use them and the business behind them.',
-    deliverables: 'Product framing, UX flows, interface design, front-end engineering',
-    timeline: '8–16 weeks',
-    tech: 'React, APIs, accessible component systems',
-    tags: ['Product thinking', 'UX/UI', 'Engineering'],
-    challenge: 'Product teams often struggle with fragmented handoffs between UI design and backend implementation. Early-stage products end up with fragile state management, insecure session lifecycles, and technical debt that slows down iteration after launch.',
-    approach: 'We engineer digital products from foundational user flows through full-stack implementation. We build with clean API contracts, secure authentication, reactive state, and verified weekly milestones—bringing software to life through working builds rather than static mockups.',
+    deliverables: 'Product framing, UX flows, interface design, full-stack engineering',
+    timeline: '4–12 weeks',
+    tech: 'React, Node.js, PostgreSQL, Supabase, Flutter',
+    tags: ['SaaS & MVP', 'Web apps', 'Mobile apps'],
+    whoItsFor: 'Startups building a v1 SaaS MVP, founders turning internal workflows into customer-facing software, and teams modernizing legacy web or mobile products.',
+    challenge: 'Product teams often struggle with fragmented handoffs between UI design and backend engineering. Early-stage apps end up with tangled state management, weak tenant boundaries, and technical debt that forces a costly rewrite soon after launch.',
+    approach: 'We engineer web and mobile products from user-journey framing through full-stack production code. Design and engineering work side by side with clean API contracts, relational schemas, secure authentication, and weekly staging demos.',
+    problemsSolved: [
+      'Over-scoped MVP roadmaps that delay launch for months without validating core user value',
+      'Disconnected design mockups that break down when wired to real backend states and edge cases',
+      'Spreadsheet-heavy operational workflows that need a custom multi-user web application',
+      'Mobile products requiring reliable offline handling, media pipelines, or store deployment'
+    ],
+    process: [
+      'Rapid product framing around one primary end-to-end user workflow and milestone plan',
+      'Relational data modeling, authentication setup, and UI system implementation',
+      'Weekly working builds in staging so you review real software before approving the next sprint',
+      'Production deployment, error monitoring, and full repository + infrastructure handover'
+    ],
     deliverableList: [
       'Product framing, user journey mapping, and core workflow specifications',
-      'Full-stack web application development (React, Node.js, relational databases)',
-      'Native and cross-platform mobile application development (iOS & Android)',
+      'Full-stack web application and SaaS MVP development (React, Node.js, PostgreSQL / Supabase)',
+      'Cross-platform mobile application engineering (Flutter for Android & iOS)',
       'Secure authentication, session handling, and role-based permissions',
-      'Reactive user interfaces, API integration, and telemetry instrumentation',
-      'Automated testing, continuous deployment, and app store release workflows'
+      'Payment integration, API webhooks, and telemetry instrumentation',
+      'Automated testing, continuous deployment, and app store release support'
     ],
-    caseStudySlugs: ['payper-ai', 'racers-vault']
+    faqs: [
+      {
+        q: 'What should be included in a first SaaS MVP release?',
+        a: 'Focus on the single end-to-end workflow that delivers core value for your primary user—backed by clean authentication, workspace isolation, and billing if needed—while deferring secondary admin tools until real users validate demand.'
+      },
+      {
+        q: 'Do you build both web applications and mobile apps?',
+        a: 'Yes. We engineer full-stack React/Node.js web applications as well as mobile applications using Flutter (as shipped on Google Play for Modern Classes Patna and built for Racer’s Vault).'
+      },
+      {
+        q: 'Who owns the code, database, and design files after launch?',
+        a: 'You retain 100% ownership of the Git repository, Figma files, cloud accounts, and production assets with no ongoing licensing or agency lock-in.'
+      }
+    ],
+    caseStudySlugs: ['payper-ai', 'racers-vault', 'modern-classes'],
+    relatedInsightSlugs: [
+      'saas-mvp-what-to-build-first',
+      'what-to-consider-before-commissioning-a-web-application'
+    ]
   },
   {
     slug: 'systems',
@@ -57,24 +116,55 @@ export const services = [
     number: '03',
     title: 'Systems & scale',
     contactType: 'Systems & Custom Infrastructure',
-    heroTitle: 'Quiet, dependable infrastructure that connects teams and tools',
-    heroSub: 'High-throughput backend architectures, real-time event engines, bot platforms, and automated cloud workflows built to operate smoothly under load.',
+    heroTitle: 'Custom backend engineering, APIs, and automation architecture',
+    heroSub: 'High-throughput backend services, API integrations, distributed event loops, and database architecture designed for predictable latency, data integrity, and operational reliability.',
     text: 'The quiet, dependable infrastructure that connects teams, tools and ambitious ideas.',
-    deliverables: 'Technical direction, automation, integrations, platform foundations',
-    timeline: '6–12 weeks',
-    tech: 'TypeScript, APIs, cloud services',
-    tags: ['SaaS', 'Automation', 'APIs'],
-    challenge: 'As user volume and transactional frequency grow, monolithic backends and uncoordinated background jobs cause latency spikes, database lockups, and unrecoverable state desynchronization.',
-    approach: 'We design resilient, event-driven infrastructure with clear bounded contexts. From distributed sharded event loops and atomic queue processing to hardened database migrations and telemetry pipelines, our systems maintain integrity, sub-second response times, and high uptime.',
-    deliverableList: [
-      'Systems architecture, data modeling, and distributed event-loop design',
-      'High-throughput bot platforms and real-time interaction engines',
-      'Redis caching layers, distributed locks, and atomic state synchronization',
-      'Database schema design, index optimization, and row-level security policies',
-      'Background job runners, rate limiting, and failure-compensation state machines',
-      'API integration, automated monitoring, and production deployment'
+    deliverables: 'Technical direction, automation, APIs, platform foundations',
+    timeline: '4–10 weeks',
+    tech: 'Node.js, TypeScript, Redis, PostgreSQL, REST & Webhook APIs',
+    tags: ['Backend & APIs', 'Automation', 'Systems architecture'],
+    whoItsFor: 'Engineering-led businesses outgrowing brittle no-code zaps, monolithic bottlenecks, or unreliable third-party integrations.',
+    challenge: 'As transaction volume and concurrent users grow, ad-hoc background scripts and uncoordinated queues cause latency spikes, duplicate webhook side effects, database lockups, and silent state desynchronization.',
+    approach: 'We design resilient, event-driven backend systems with explicit state boundaries. From sharded Node.js event loops and Redis state layers to idempotent webhook processors and row-level database security, our systems stay predictable under load.',
+    problemsSolved: [
+      'Brittle automation scripts and webhooks that drop events or duplicate writes on retries',
+      'Database bottlenecks, slow queries, and missing tenant-level access boundaries',
+      'High-concurrency interactive platforms requiring sub-second state synchronization',
+      'Disconnected internal tools or legacy APIs that need a unified, reliable integration layer'
     ],
-    caseStudySlugs: ['aurix']
+    process: [
+      'Architecture audit of bottlenecks, failure modes, and data-consistency requirements',
+      'Schema, queue, and API contract design with idempotency and rate-limit safeguards',
+      'Incremental backend implementation verified with automated unit and integration tests',
+      'Observability, runbooks, and clean handover to your engineering or operations team'
+    ],
+    deliverableList: [
+      'Systems architecture, relational data modeling, and bounded service design',
+      'Custom REST/webhook APIs and third-party system integrations',
+      'Redis caching layers, distributed locking, and sharded event-loop processing',
+      'Database schema optimization, migrations, and row-level security policies',
+      'Background job runners, retry policies, and failure-compensation workflows',
+      'Automated test coverage, telemetry, and production deployment hardening'
+    ],
+    faqs: [
+      {
+        q: 'When should a business invest in custom backend infrastructure instead of off-the-shelf automation?',
+        a: 'Off-the-shelf connectors work well for low-volume admin tasks, but custom backend engineering becomes essential when you need strict data consistency, low latency, custom rate limiting, or complex state machines across APIs.'
+      },
+      {
+        q: 'Can you integrate with our existing database, ERP, or third-party APIs?',
+        a: 'Yes. We design clean API adapters, idempotent webhook consumers, and data-sync pipelines that connect cleanly to your existing relational databases and external services.'
+      },
+      {
+        q: 'How do you verify backend reliability before production release?',
+        a: 'We pair architectural changes with automated unit and integration tests covering failure paths, invalid inputs, rate limits, and concurrency edge cases.'
+      }
+    ],
+    caseStudySlugs: ['aurix', 'payper-ai'],
+    relatedInsightSlugs: [
+      'custom-software-vs-off-the-shelf',
+      'saas-mvp-what-to-build-first'
+    ]
   }
 ]
 
@@ -109,7 +199,10 @@ export const work = [
       'Debtor risk telemetry matrix'
     ],
     stack: 'React 19 · Node.js · Supabase · Invoicing Engine · Lenis',
-    liveScreenshot: '/projects/payper-ai-live.png'
+    liveScreenshot: '/projects/payper-ai-live.png',
+    serviceSlug: 'digital-products',
+    serviceLabel: 'Web & Mobile Product Engineering',
+    relatedInsightSlugs: ['saas-mvp-what-to-build-first', 'custom-software-vs-off-the-shelf']
   },
   {
     slug: 'racers-vault',
@@ -172,7 +265,10 @@ export const work = [
       'GPS supercar radar map',
       'Spotter XP and collectible garage'
     ],
-    stack: 'Flutter · Dart · Gemini Multimodal Vision · Firebase · Mapbox'
+    stack: 'Flutter · Dart · Gemini Multimodal Vision · Firebase · Mapbox',
+    serviceSlug: 'digital-products',
+    serviceLabel: 'Web & Mobile Product Engineering',
+    relatedInsightSlugs: ['what-to-consider-before-commissioning-a-web-application']
   },
   {
     slug: 'aurix',
@@ -267,7 +363,10 @@ export const work = [
       'Server-wide champion signal events',
       'Arcade game loops & anti-inflation sinks'
     ],
-    stack: 'Discord.js · Node.js · MongoDB · Redis Sharding · EventBus'
+    stack: 'Discord.js · Node.js · MongoDB · Redis Sharding · EventBus',
+    serviceSlug: 'systems',
+    serviceLabel: 'Systems & Custom Infrastructure',
+    relatedInsightSlugs: ['custom-software-vs-off-the-shelf']
   }
 ]
 
@@ -286,6 +385,9 @@ export const modernClasses = {
   timeline: '2025 – 2026',
   client: 'Modern Classes Coaching Institute',
   role: 'Mobile UI/UX Design · Flutter Engineering · Media & Testing Engine',
+  serviceSlug: 'digital-products',
+  serviceLabel: 'Web & Mobile Product Engineering',
+  relatedInsightSlugs: ['saas-mvp-what-to-build-first'],
   className: 'work-modern',
   demoType: 'mobile-app',
   image: '/modern-classes-logo.webp',

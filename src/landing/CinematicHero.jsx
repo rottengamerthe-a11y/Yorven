@@ -120,7 +120,7 @@ export function CinematicHero() {
 
         {/* Subline */}
         <p ref={sublineRef} className="cinematic-subline hero-sub">
-          without guesswork, overruns or delays
+          Custom websites, SaaS MVPs, mobile apps &amp; backend systems — without guesswork, overruns or delays
         </p>
 
         {/* Dual CTA Buttons */}
