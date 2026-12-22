@@ -1,0 +1,38 @@
+# Yorven
+
+> Yorven (Yorven Technologies) is an independent software engineering studio and digital product agency serving startups and B2B businesses globally. We specialize in SaaS MVP development, custom web and mobile app development, custom CRM and internal operations portals, AI automation systems, API integrations, and high-performance product websites—delivered with fixed scope, weekly working demos, and 100% client code ownership.
+
+## Services
+
+- [Services Overview](https://yorven.in/services): End-to-end software agency disciplines spanning high-performance product websites, SaaS and mobile apps, custom CRM portals, and AI backend systems.
+- [Websites](https://yorven.in/services/websites): Custom product and marketing website design and development in React and Vite for founders and businesses replacing slow templates.
+- [Digital Products](https://yorven.in/services/digital-products): Full-stack SaaS development, custom CRM and internal web applications, and Flutter mobile app development (Android & iOS) shipped in weekly milestones.
+- [Systems & Scale](https://yorven.in/services/systems): AI workflow and automation systems, custom backend engineering, REST/webhook API integrations, Redis state layers, and event-driven architecture.
+
+## Case Studies & Shipped Work
+
+- [Selected Work Overview](https://yorven.in/work): Production digital products, mobile experiences, and software systems engineered end to end by Yorven.
+- [PayperAI](https://yorven.in/work/payper-ai): Full-stack receivables intelligence and automated invoicing platform (React, Node.js, Supabase) built to reduce overdue cash flow delays.
+- [Modern Classes](https://yorven.in/work/modern-classes): Android learning app live on Google Play for Modern Classes Patna featuring live classes, timed mock tests, bilingual notes, and a doubts desk.
+- [Racer's Vault](https://yorven.in/work/racers-vault): Camera-first Flutter mobile app using multimodal computer vision and GPS verification to identify supercars into a collectible digital garage.
+- [Aurix](https://yorven.in/work/aurix): Event-driven Discord gaming and server economy platform engineered with Node.js, MongoDB, and 16-shard Redis event loops.
+
+## Insights & Guides
+
+- [Insights Hub](https://yorven.in/insights): Engineering notes, architectural teardowns, and product-scoping guides from Yorven.
+- [SaaS MVP Development: What Should Be Built First?](https://yorven.in/insights/saas-mvp-what-to-build-first): Guide to scoping a SaaS MVP around one end-to-end workflow, relational tenant isolation, and a modular monolith architecture.
+- [Custom Software vs. Off-the-Shelf: When Does Building Make Sense?](https://yorven.in/insights/custom-software-vs-off-the-shelf): Five-dimension build-vs-buy decision framework and hybrid API architecture guide.
+- [What Businesses Should Consider Before Commissioning a Web Application](https://yorven.in/insights/what-to-consider-before-commissioning-a-web-application): Pre-build checklist covering user roles, state machines, non-functional requirements, integrations, and IP ownership.
+
+## Contact & Official Links
+
+- [Start a Project](https://yorven.in/contact): Book a free technical discovery consultation or submit project requirements.
+- [About Yorven](https://yorven.in/about): Studio engineering philosophy, principles, and fixed-scope delivery standards.
+- [Email Yorven](mailto:projects@yorven.in): Direct project inquiries and technical scoping (projects@yorven.in).
+- [X / Twitter](https://x.com/YORVENin): Official studio updates on X.
+- [Instagram](https://www.instagram.com/yorven.in/): Official Yorven Instagram profile.
+- [Modern Classes on Google Play](https://play.google.com/store/apps/details?id=com.modernclasses.patna.modern_classes_patna): Live Android production app engineered by Yorven.
+
+## Optional
+
+- [XML Sitemap](https://yorven.in/sitemap.xml): Complete list of canonical indexable pages on yorven.in.

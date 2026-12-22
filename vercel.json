@@ -33,6 +33,14 @@
       ]
     },
     {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
       "source": "/(og-image.png|yorven-logo.png|yorven-wordmark.svg|favicon.svg)",
       "headers": [
         { "key": "Cross-Origin-Resource-Policy", "value": "cross-origin" },
