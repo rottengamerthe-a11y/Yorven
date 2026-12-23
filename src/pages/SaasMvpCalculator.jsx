@@ -750,21 +750,21 @@ export default function SaasMvpCalculator() {
                   <tbody>
                     <tr>
                       <th scope="row">Yorven (Fixed Price)</th>
-                      <td>{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
-                      <td>Week 1</td>
-                      <td>You own 100% of the code</td>
+                      <td data-label="Est. Cost">{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
+                      <td data-label="First Working Version">Week 1</td>
+                      <td data-label="Ownership & Billing">You own 100% of the code</td>
                     </tr>
                     <tr>
                       <th scope="row">Typical Hourly Agency</th>
-                      <td>{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
-                      <td>Weeks 4–6</td>
-                      <td>Billed by the hour (costs can grow)</td>
+                      <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
+                      <td data-label="First Working Version">Weeks 4–6</td>
+                      <td data-label="Ownership & Billing">Billed by the hour (costs can grow)</td>
                     </tr>
                     <tr>
                       <th scope="row">{productType === 'website' ? 'DIY Templates (Wix / Webflow)' : 'Hiring Full-Time Staff (2 Developers)'}</th>
-                      <td>{productType === 'website' ? 'Ongoing monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
-                      <td>{productType === 'website' ? 'Harder to customize & rank' : 'Weeks 6–10+'}</td>
-                      <td>{productType === 'website' ? 'Template limits & monthly subscriptions' : 'Monthly salaries + weeks spent hiring'}</td>
+                      <td data-label="Est. Cost">{productType === 'website' ? 'Ongoing monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
+                      <td data-label="First Working Version">{productType === 'website' ? 'Harder to customize & rank' : 'Weeks 6–10+'}</td>
+                      <td data-label="Ownership & Billing">{productType === 'website' ? 'Template limits & monthly subscriptions' : 'Monthly salaries + weeks spent hiring'}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -820,23 +820,23 @@ export default function SaasMvpCalculator() {
             <tbody>
               <tr>
                 <th scope="row">Business Website vs. SaaS Web App</th>
-                <td>From $1,000 vs. $4,000+</td>
-                <td>Websites include SEO, forms &amp; analytics; SaaS base builds include logins, Stripe/Razorpay billing &amp; admin.</td>
+                <td data-label="Typical Impact">From $1,000 vs. $4,000+</td>
+                <td data-label="Included vs. Optional">Websites include SEO, forms &amp; analytics; SaaS base builds include logins, Stripe/Razorpay billing &amp; admin.</td>
               </tr>
               <tr>
                 <th scope="row">Web Browser vs. Android &amp; iOS Mobile App</th>
-                <td>+$2,000–$3,200 · +2.0–3.0 wks</td>
-                <td>Mobile apps require compiled Flutter screens, offline caching, device permissions, and store releases.</td>
+                <td data-label="Typical Impact">+$2,000–$3,200 · +2.0–3.0 wks</td>
+                <td data-label="Included vs. Optional">Mobile apps require compiled Flutter screens, offline caching, device permissions, and store releases.</td>
               </tr>
               <tr>
                 <th scope="row">Marketplace &amp; Custom CRM Bases</th>
-                <td>$4,800 vs. $3,500 base</td>
-                <td>Marketplaces include buyer/seller payouts &amp; reviews; CRMs include pipelines, invoicing &amp; CSV/PDF exports.</td>
+                <td data-label="Typical Impact">$4,800 vs. $3,500 base</td>
+                <td data-label="Included vs. Optional">Marketplaces include buyer/seller payouts &amp; reviews; CRMs include pipelines, invoicing &amp; CSV/PDF exports.</td>
               </tr>
               <tr>
                 <th scope="row">Optional AI &amp; Vision Add-Ons</th>
-                <td>+$1,100–$1,200 · +1.0 wk</td>
-                <td>Requires structured schema parsing, prompt/vision guardrails, latency tuning, and deterministic fallbacks.</td>
+                <td data-label="Typical Impact">+$1,100–$1,200 · +1.0 wk</td>
+                <td data-label="Included vs. Optional">Requires structured schema parsing, prompt/vision guardrails, latency tuning, and deterministic fallbacks.</td>
               </tr>
             </tbody>
           </table>

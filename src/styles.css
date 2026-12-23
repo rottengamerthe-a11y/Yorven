@@ -2929,6 +2929,49 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   border-bottom: none;
 }
 
+@media (max-width: 720px) {
+  .service-comparison-wrap {
+    overflow-x: visible;
+  }
+  .service-comparison-table,
+  .service-comparison-table tbody,
+  .service-comparison-table tbody tr,
+  .service-comparison-table tbody th,
+  .service-comparison-table tbody td {
+    display: block;
+    width: 100%;
+  }
+  .service-comparison-table thead {
+    display: none;
+  }
+  .service-comparison-table tbody tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .service-comparison-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .service-comparison-table tbody th {
+    white-space: normal;
+    padding: 0 0 6px;
+    border: none;
+    font-size: 0.95rem;
+    color: var(--mint, #0ad2a0);
+  }
+  .service-comparison-table tbody td {
+    padding: 3px 0;
+    border: none;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    opacity: 0.9;
+  }
+  .service-comparison-table tbody td[data-label]::before {
+    content: attr(data-label) ': ';
+    font-weight: 600;
+    color: rgba(244, 247, 246, 0.62);
+  }
+}
+
 /* SaaS MVP Calculator (/tools/saas-mvp-calculator) */
 .saas-calc-page {
   min-width: 0;
