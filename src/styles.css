@@ -2891,6 +2891,45 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   gap: 24px;
 }
 
+.service-comparison-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.service-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.service-comparison-table th,
+.service-comparison-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: top;
+}
+
+.service-comparison-table thead th {
+  font-weight: 700;
+  color: var(--mint, #0ad2a0);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.service-comparison-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.service-comparison-table tbody tr:last-child th,
+.service-comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 .service-page-footer {
   margin-top: 72px;
 }

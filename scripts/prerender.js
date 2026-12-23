@@ -127,10 +127,14 @@ async function runPrerender() {
   const SITE_ORIGIN = 'https://yorven.in'
   const LASTMOD_DATES = {
     '/': '2026-12-22',
-    '/services': '2026-11-08',
-    '/services/websites': '2026-12-22',
-    '/services/digital-products': '2026-12-22',
-    '/services/systems': '2026-12-22',
+    '/services': '2026-12-23',
+    '/services/websites': '2026-12-23',
+    '/services/saas-development': '2026-12-23',
+    '/services/mobile-app-development': '2026-12-23',
+    '/services/custom-crm-development': '2026-12-23',
+    '/services/ai-automation-systems': '2026-12-23',
+    '/services/digital-products': '2026-12-23',
+    '/services/systems': '2026-12-23',
     '/work': '2026-12-06',
     '/work/payper-ai': '2026-12-22',
     '/work/racers-vault': '2026-12-22',

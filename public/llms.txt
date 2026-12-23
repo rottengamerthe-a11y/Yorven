@@ -5,9 +5,13 @@
 ## Services
 
 - [Services Overview](https://yorven.in/services): End-to-end software agency disciplines spanning high-performance product websites, SaaS and mobile apps, custom CRM portals, and AI backend systems.
-- [Websites](https://yorven.in/services/websites): Custom product and marketing website design and development in React and Vite for founders and businesses replacing slow templates.
-- [Digital Products](https://yorven.in/services/digital-products): Full-stack SaaS development, custom CRM and internal web applications, and Flutter mobile app development (Android & iOS) shipped in weekly milestones.
-- [Systems & Scale](https://yorven.in/services/systems): AI workflow and automation systems, custom backend engineering, REST/webhook API integrations, Redis state layers, and event-driven architecture.
+- [Websites](https://yorven.in/services/websites): Custom product and marketing website design and development in React and Vite for founders and businesses replacing slow DIY builders.
+- [SaaS Development](https://yorven.in/services/saas-development): Fixed-scope SaaS MVP and multi-tenant web application development with weekly working demos, PostgreSQL isolation, and 100% client code ownership.
+- [Mobile App Development](https://yorven.in/services/mobile-app-development): Cross-platform Flutter mobile app development for Android and iOS with camera/vision pipelines, offline sync, and Play Store / App Store delivery.
+- [Custom CRM Development](https://yorven.in/services/custom-crm-development): Bespoke CRM development and internal operations portals with role-based dashboards, ERP/WhatsApp sync, automated invoicing, and zero per-seat SaaS fees.
+- [AI Automation Systems](https://yorven.in/services/ai-automation-systems): Production AI workflow automation, multimodal computer vision, Redis event loops, and custom backend engineering with deterministic reliability.
+- [Digital Products](https://yorven.in/services/digital-products): Umbrella product engineering hub linking to SaaS development, mobile apps, and custom CRM portals.
+- [Systems & Scale](https://yorven.in/services/systems): Umbrella backend hub linking to AI automation systems and custom operations infrastructure.
 
 ## Case Studies & Shipped Work
 

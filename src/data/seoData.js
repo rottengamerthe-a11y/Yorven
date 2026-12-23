@@ -4,10 +4,10 @@
  */
 
 import { getPublishedInsights } from './insights.js'
-import { services } from './site.js'
+import { allServices } from './site.js'
 
 function buildServiceFaqSchema(slug) {
-  const svc = services.find((s) => s.slug === slug)
+  const svc = allServices.find((s) => s.slug === slug)
   if (!svc || !Array.isArray(svc.faqs) || svc.faqs.length === 0) return null
   return {
     '@context': 'https://schema.org',
@@ -89,8 +89,8 @@ export const seoRoutes = {
     ]
   },
   '/services/websites': {
-    title: 'Custom Website Design & Front-End Development Agency — Yorven',
-    description: 'Custom marketing websites, product launch sites, and React design systems engineered for fast loading, clean HTML, and full client code ownership.',
+    title: 'Product Website Design & Development Agency | Yorven',
+    description: 'Custom React and Vite product websites with prerendered technical SEO, sub-second UX, and 100% code ownership—built without slow DIY builders.',
     canonical: `${SITE_URL}/services/websites`,
     ogType: 'article',
     ogImage: DEFAULT_OG_IMAGE,
@@ -99,10 +99,11 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'Custom Website Design & Front-End Development',
+        name: 'Custom Product Website Development & Design Agency',
         serviceType: 'Website Design and Development',
+        areaServed: 'Worldwide',
         provider: organizationSchema,
-        description: 'Custom marketing websites, product launch sites, and accessible design systems built with React and Vite.',
+        description: 'Custom React and Vite product websites with prerendered technical SEO, sub-second UX, and 100% client code ownership.',
         url: `${SITE_URL}/services/websites`,
         termsOfService: `${SITE_URL}/terms`
       },
@@ -116,6 +117,130 @@ export const seoRoutes = {
         ]
       },
       buildServiceFaqSchema('websites')
+    ].filter(Boolean)
+  },
+  '/services/saas-development': {
+    title: 'SaaS MVP & Custom Web Application Development | Yorven',
+    description: 'Fixed-scope SaaS MVP and multi-tenant web application development with weekly working demos, PostgreSQL isolation, and 100% client code ownership.',
+    canonical: `${SITE_URL}/services/saas-development`,
+    ogType: 'article',
+    ogImage: `${SITE_URL}/projects/proofpay-ai.webp`,
+    robots: 'index, follow',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'SaaS MVP & Custom Web Application Development',
+        serviceType: 'SaaS Software Engineering',
+        areaServed: 'Worldwide',
+        provider: organizationSchema,
+        description: 'Multi-tenant SaaS MVP and custom web application engineering with React, Node.js, PostgreSQL/Supabase, fixed scope, and weekly working demos.',
+        url: `${SITE_URL}/services/saas-development`,
+        termsOfService: `${SITE_URL}/terms`
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: 'SaaS Development', item: `${SITE_URL}/services/saas-development` }
+        ]
+      },
+      buildServiceFaqSchema('saas-development')
+    ].filter(Boolean)
+  },
+  '/services/mobile-app-development': {
+    title: 'Mobile App Development Agency (Android & iOS) | Yorven',
+    description: 'Cross-platform Flutter mobile app development for Android and iOS. Shipped with camera, GPS, offline sync, and Play Store / App Store release support.',
+    canonical: `${SITE_URL}/services/mobile-app-development`,
+    ogType: 'article',
+    ogImage: `${SITE_URL}/modern-classes-logo.jpg`,
+    robots: 'index, follow',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Cross-Platform Mobile App Development (Android & iOS)',
+        serviceType: 'Mobile Application Development',
+        areaServed: 'Worldwide',
+        provider: organizationSchema,
+        description: 'Single-codebase Flutter mobile app development for Android and iOS with offline sync, camera/vision pipelines, and app store publishing.',
+        url: `${SITE_URL}/services/mobile-app-development`,
+        termsOfService: `${SITE_URL}/terms`
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: 'Mobile App Development', item: `${SITE_URL}/services/mobile-app-development` }
+        ]
+      },
+      buildServiceFaqSchema('mobile-app-development')
+    ].filter(Boolean)
+  },
+  '/services/custom-crm-development': {
+    title: 'Custom CRM & Operations Portal Development | Yorven',
+    description: 'Bespoke CRM development and internal operations portals with role-based dashboards, ERP/WhatsApp sync, automated invoicing, and zero per-seat SaaS fees.',
+    canonical: `${SITE_URL}/services/custom-crm-development`,
+    ogType: 'article',
+    ogImage: `${SITE_URL}/projects/proofpay-ai.webp`,
+    robots: 'index, follow',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Custom CRM & Internal Operations Portal Development',
+        serviceType: 'Custom CRM Software Development',
+        areaServed: 'Worldwide',
+        provider: organizationSchema,
+        description: 'Bespoke CRM pipelines, role-based internal operations portals, receivables tracking, and ERP/WhatsApp/webhook synchronization.',
+        url: `${SITE_URL}/services/custom-crm-development`,
+        termsOfService: `${SITE_URL}/terms`
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: 'Custom CRM Development', item: `${SITE_URL}/services/custom-crm-development` }
+        ]
+      },
+      buildServiceFaqSchema('custom-crm-development')
+    ].filter(Boolean)
+  },
+  '/services/ai-automation-systems': {
+    title: 'AI Automation Systems & Backend Engineering | Yorven',
+    description: 'Production AI workflow automation, multimodal computer vision, Redis event loops, and custom backend engineering with deterministic reliability.',
+    canonical: `${SITE_URL}/services/ai-automation-systems`,
+    ogType: 'article',
+    ogImage: `${SITE_URL}/projects/aurix/aurix-spin-complete.png`,
+    robots: 'index, follow',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AI Automation Systems & Custom Backend Engineering',
+        serviceType: 'AI & Backend Systems Engineering',
+        areaServed: 'Worldwide',
+        provider: organizationSchema,
+        description: 'Production LLM & vision pipelines, event-driven Redis queues, REST/webhook orchestration, and deterministic backend engineering.',
+        url: `${SITE_URL}/services/ai-automation-systems`,
+        termsOfService: `${SITE_URL}/terms`
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: 'AI Automation Systems', item: `${SITE_URL}/services/ai-automation-systems` }
+        ]
+      },
+      buildServiceFaqSchema('ai-automation-systems')
     ].filter(Boolean)
   },
   '/services/digital-products': {

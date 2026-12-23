@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { work, modernClasses, allProjects, services } from '../../src/data/site.js';
+import { work, modernClasses, allProjects, services, allServices } from '../../src/data/site.js';
 import { seoRoutes } from '../../src/data/seoData.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -148,5 +148,25 @@ describe('Internal Linking & Case Study Route Verification', () => {
       mainJsx.includes('<Route path="/work/proofpay-ai" element={<Navigate to="/work/payper-ai" replace />} />'),
       'main.jsx must define a client-side redirect route from /work/proofpay-ai to /work/payper-ai'
     );
+  });
+
+  test('All 5 commercial money pages are defined in allServices and seoRoutes with canonical URLs', () => {
+    const commercialSlugs = [
+      'websites',
+      'saas-development',
+      'mobile-app-development',
+      'custom-crm-development',
+      'ai-automation-systems'
+    ];
+    for (const slug of commercialSlugs) {
+      const svc = allServices.find((s) => s.slug === slug);
+      assert.ok(svc, `allServices must include "${slug}"`);
+      assert.ok(Array.isArray(svc.faqs) && svc.faqs.length === 5, `${slug} must define 5 FAQs`);
+      const route = `/services/${slug}`;
+      assert.ok(seoRoutes[route], `seoRoutes must define "${route}"`);
+      assert.equal(seoRoutes[route].canonical, `https://yorven.in${route}`);
+      const types = (seoRoutes[route].schema || []).map((s) => s['@type']);
+      assert.ok(types.includes('Service') && types.includes('FAQPage') && types.includes('BreadcrumbList'), `${route} must include Service, FAQPage, and BreadcrumbList schemas`);
+    }
   });
 });

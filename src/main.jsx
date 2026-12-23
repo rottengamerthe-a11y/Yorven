@@ -4,7 +4,7 @@ import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocat
 import { Activity, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Cpu, ExternalLink, FileCheck, FileText, HelpCircle, Layers, LayoutDashboard, List, Lock, Menu, Search, ShieldCheck, Sparkles, Terminal, Tv, X, Zap } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { pageMeta, services, work, allProjects } from './data/site'
+import { pageMeta, services, specialistServices, allServices, work, allProjects } from './data/site'
 import { insights, getPublishedInsights, getInsightBySlug, INSIGHT_CATEGORIES, extractTableOfContents, calculateReadingTime } from './data/insights'
 import { InsightCard } from './components/insights/InsightCard'
 import { ArticleProse } from './components/insights/ArticleProse'
@@ -715,8 +715,12 @@ function Footer() {
           Services Hub
         </Link>
         <Link to="/services/websites">Websites</Link>
+        <Link to="/services/saas-development">SaaS Development</Link>
+        <Link to="/services/mobile-app-development">Mobile Apps</Link>
+        <Link to="/services/custom-crm-development">Custom CRM</Link>
+        <Link to="/services/ai-automation-systems">AI Automation</Link>
         <Link to="/services/digital-products">Digital Products</Link>
-        <Link to="/services/systems">Systems & Scale</Link>
+        <Link to="/services/systems">Systems &amp; Scale</Link>
         <Link to="/work">Work</Link>
         <Link to="/insights">Insights</Link>
         <Link to="/about">About</Link>
@@ -2154,6 +2158,28 @@ function ServicesHub() {
         })}
       </section>
 
+      {/* Specialist Commercial Capabilities */}
+      <section className="service-evidence-block" aria-label="Specialist Engineering Services">
+        <span className="eyebrow">Specialist Practices</span>
+        <h2 className="service-section-h2">Dedicated engineering by product category</h2>
+        <div className="service-evidence-grid">
+          {specialistServices.map((svc) => (
+            <Link key={svc.slug} to={`/services/${svc.slug}`} className="service-evidence-card">
+              <div className="sec-top">
+                <span className="cs-meta-pill">Practice {svc.number}</span>
+                <span className="cs-meta-pill">Typical: {svc.timeline}</span>
+              </div>
+              <h3 className="sec-title">{svc.title}</h3>
+              <p className="sec-desc">{svc.text}</p>
+              <div className="sec-meta-row">
+                <span><b>Stack:</b> {svc.tech}</span>
+                <span className="sec-cta">Explore practice <ArrowUpRight size={14} /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Engineering Process: How We Build Together */}
       <section className="services-process-section" aria-label="How We Build">
         <div className="sp-header">
@@ -2206,7 +2232,7 @@ function ServicesHub() {
 
 function ServiceLandingPage() {
   const { slug } = useParams()
-  const service = services.find((s) => s.slug === slug)
+  const service = allServices.find((s) => s.slug === slug)
 
   if (!service) {
     return (
@@ -2219,8 +2245,9 @@ function ServiceLandingPage() {
     )
   }
 
-  const currentIndex = services.findIndex((s) => s.slug === slug)
-  const nextService = services[(currentIndex + 1) % services.length]
+  const currentIndex = allServices.findIndex((s) => s.slug === slug)
+  const nextService = allServices[(currentIndex + 1) % allServices.length]
+  const visualNumber = service.number === '07' ? '03' : ['04', '05', '06'].includes(service.number) ? '02' : service.number
   const relatedCaseStudies = allProjects.filter((w) => (service.caseStudySlugs || []).includes(w.slug))
   const relatedInsights = getPublishedInsights().filter((a) => (service.relatedInsightSlugs || []).includes(a.slug))
 
@@ -2254,7 +2281,7 @@ function ServiceLandingPage() {
       {/* 2. Visual Capability Showcase */}
       <section className="service-focal-showcase" aria-label={`${service.title} Capability Preview`}>
         <div className="service-visual-stage">
-          <ServiceVisual number={service.number} />
+          <ServiceVisual number={visualNumber} />
         </div>
       </section>
 
@@ -2332,6 +2359,56 @@ function ServiceLandingPage() {
           ))}
         </div>
       </section>
+
+      {/* 4b. Specialist Practice Links (when present on parent disciplines) */}
+      {service.specialistLinks?.length > 0 && (
+        <section className="service-evidence-block" aria-label="Specialist Service Pages">
+          <span className="eyebrow">Specialist Practices</span>
+          <h2 className="service-section-h2">Explore dedicated engagement tracks</h2>
+          <div className="service-evidence-grid">
+            {service.specialistLinks.map((sp) => (
+              <Link key={sp.slug} to={`/services/${sp.slug}`} className="service-evidence-card">
+                <h3 className="sec-title">{sp.title}</h3>
+                <p className="sec-desc">{sp.summary}</p>
+                <div className="sec-meta-row">
+                  <span>Dedicated capability page</span>
+                  <span className="sec-cta">Explore <ArrowUpRight size={14} /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 4c. Comparison Table */}
+      {service.comparison && (
+        <section className="service-deliverables-block" aria-label={service.comparison.heading}>
+          <span className="eyebrow">{service.comparison.eyebrow || 'Comparison'}</span>
+          <h2 className="service-section-h2">{service.comparison.heading}</h2>
+          <div className="service-comparison-wrap">
+            <table className="service-comparison-table">
+              <thead>
+                <tr>
+                  {service.comparison.columns.map((col, idx) => (
+                    <th key={idx} scope="col">{col}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {service.comparison.rows.map((row, rIdx) => (
+                  <tr key={rIdx}>
+                    {row.map((cell, cIdx) => (
+                      cIdx === 0
+                        ? <th key={cIdx} scope="row">{cell}</th>
+                        : <td key={cIdx}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* 5. Production Evidence: Case Studies */}
       <section className="service-evidence-block" aria-label="Related Production Case Studies">
