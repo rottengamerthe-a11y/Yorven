@@ -11,77 +11,78 @@ export const PRODUCT_CONFIGS = {
     label: 'Business or Product Website',
     desc: 'A fast, custom website that builds trust and turns visitors into leads',
     baseCost: 1000,
-    baseWeeks: 1.25,
+    baseWeeks: 1.5,
     defaultStep2: 'business',
     serviceLink: '/services/websites',
     serviceLabel: 'Custom website service',
     contactType: 'Website Design & Development',
     stackSummary: ['React + Vite', 'Responsive Mobile UI', 'Technical SEO & Schema'],
     includedInBase: [
-      'Mobile-friendly custom design',
+      'Custom mobile-friendly design',
       'Contact & lead inquiry form',
-      'Basic Google SEO & speed setup',
+      'Google SEO & speed setup',
+      'Analytics setup',
       'Live launch & 100% code ownership'
     ],
-    step2Heading: '02 / HOW BIG IS YOUR WEBSITE?',
+    step2Heading: '02 / HOW MANY PAGES DO YOU NEED?',
     step2Options: [
       {
         id: 'landing',
         label: 'Single-Page Launch Site',
-        desc: '1 focused page built to explain your offer and capture leads',
+        desc: '1 focused page built to explain your offer and get leads',
         costAdd: 0,
         weeksAdd: 0
       },
       {
         id: 'business',
         label: 'Full Business Website (5–8 Pages)',
-        desc: 'Home, Services, About, Work & Contact pages custom-built for speed',
+        desc: 'Home, Services, About, Work & Contact pages',
         costAdd: 500,
-        weeksAdd: 0.75
+        weeksAdd: 0.5
       },
       {
         id: 'growth',
-        label: 'Growth Website + Blog / CMS (10+ Pages)',
-        desc: 'Multi-page site with an easy editor to publish blogs or case studies',
+        label: 'Multi-Page Site + Blog / CMS (10+ Pages)',
+        desc: 'Includes an easy editor to publish blogs or updates yourself',
         costAdd: 1200,
         weeksAdd: 1.5
       }
     ],
     step3Options: [
       {
-        id: 'checkout',
-        label: 'Online Payments or Booking Checkout',
-        desc: 'Accept direct orders, cards, UPI, or paid bookings',
-        cost: 650,
+        id: 'store',
+        label: 'Online Store / Paid Checkout',
+        desc: 'Sell products or accept direct online orders',
+        cost: 700,
         weeks: 0.75
       },
       {
         id: 'booking',
-        label: 'WhatsApp & Calendar Booking Integration',
-        desc: 'Send inquiries straight to WhatsApp or your booking calendar',
+        label: 'WhatsApp & Calendar Booking',
+        desc: 'Let visitors book calls or message you on WhatsApp',
         cost: 250,
         weeks: 0.25
       },
       {
         id: 'motion',
-        label: 'Custom Animations & Interactive Sections',
-        desc: 'Polished scroll transitions and interactive visuals',
+        label: 'Custom Animations & Interactive Visuals',
+        desc: 'Polished scroll transitions and interactive sections',
         cost: 450,
         weeks: 0.5
       },
       {
         id: 'copy',
-        label: 'Copywriting & Messaging Polish',
-        desc: 'Clear headlines and conversion-focused page copy',
-        cost: 350,
+        label: 'Full Copywriting (We Write All Page Text)',
+        desc: 'Conversion-focused headlines and page copy',
+        cost: 400,
         weeks: 0.5
       },
       {
-        id: 'analytics',
-        label: 'Ad Pixel & Conversion Analytics',
-        desc: 'Google Analytics, Search Console & ad pixel setup',
-        cost: 200,
-        weeks: 0.25
+        id: 'lang',
+        label: 'Multi-Language Support',
+        desc: 'Run your website in 2+ languages',
+        cost: 350,
+        weeks: 0.5
       }
     ]
   },
@@ -89,8 +90,8 @@ export const PRODUCT_CONFIGS = {
     id: 'saas',
     label: 'Customer Software / SaaS App',
     desc: 'An online product customers sign up and pay to use',
-    baseCost: 3500,
-    baseWeeks: 3.5,
+    baseCost: 4000,
+    baseWeeks: 4.0,
     defaultStep2: 'web',
     serviceLink: '/services/saas-development',
     serviceLabel: 'SaaS development service',
@@ -98,8 +99,9 @@ export const PRODUCT_CONFIGS = {
     stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
     includedInBase: [
       'User sign-up, logins & team roles',
+      'Online payments & monthly subscriptions (Stripe / Razorpay)',
       'Your main product workflow',
-      'Admin dashboard to manage users',
+      'Admin dashboard',
       'Weekly working demos & 100% code ownership'
     ],
     step2Heading: '02 / WHERE WILL PEOPLE USE IT?',
@@ -121,37 +123,30 @@ export const PRODUCT_CONFIGS = {
     ],
     step3Options: [
       {
-        id: 'billing',
-        label: 'Online Payments & Subscriptions (Stripe / Razorpay)',
-        desc: 'Accept cards, UPI, or recurring billing automatically',
-        cost: 700,
-        weeks: 0.5
-      },
-      {
-        id: 'apis',
-        label: 'Connect External Tools & APIs',
-        desc: 'Sync with email, WhatsApp, CRM, accounting, or other apps',
-        cost: 800,
-        weeks: 0.5
-      },
-      {
         id: 'ai',
-        label: 'AI Assistant or Smart Automation',
-        desc: 'Auto-read documents, smart replies, or AI-powered workflows',
+        label: 'AI Features (Smart Replies, Summaries or Doc Reading)',
+        desc: 'Add automated summaries, smart replies, or document extraction',
         cost: 1200,
         weeks: 1.0
       },
       {
-        id: 'realtime',
-        label: 'Live Chat or Real-Time Alerts',
-        desc: 'Instant alerts, live messaging, or real-time status updates',
+        id: 'apis',
+        label: 'Connect External Apps (WhatsApp, Accounting, CRM APIs)',
+        desc: 'Sync data cleanly with third-party tools your customers use',
+        cost: 800,
+        weeks: 0.5
+      },
+      {
+        id: 'chat',
+        label: 'Live In-App Chat or Real-Time Tracking',
+        desc: 'Instant messaging, live status feeds, or real-time alerts',
         cost: 850,
         weeks: 0.5
       },
       {
         id: 'site',
-        label: 'Separate Marketing & SEO Website',
-        desc: 'A fast, Google-friendly homepage to bring in sign-ups',
+        label: 'Separate Marketing Website',
+        desc: 'Dedicated SEO homepage to bring in new sign-ups',
         cost: 750,
         weeks: 0.5
       }
@@ -159,19 +154,20 @@ export const PRODUCT_CONFIGS = {
   },
   marketplace: {
     id: 'marketplace',
-    label: 'Marketplace or Mobile App',
+    label: 'Marketplace or Booking Platform',
     desc: 'Connect buyers & sellers, or launch a dedicated Android & iOS app',
-    baseCost: 3800,
-    baseWeeks: 4.0,
+    baseCost: 4800,
+    baseWeeks: 5.0,
     defaultStep2: 'mobile_first',
     serviceLink: '/services/mobile-app-development',
     serviceLabel: 'Mobile app service',
     contactType: 'Mobile Application (iOS & Android)',
     stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
     includedInBase: [
-      'User accounts & profiles',
-      'Listings, search & core booking/order flow',
-      'Buyer, seller & admin controls',
+      'Separate buyer & seller accounts and dashboards',
+      'Listings, search & booking/order flow',
+      'In-app checkout & seller payouts',
+      'Ratings, reviews & admin panel',
       'Weekly demos & 100% code ownership'
     ],
     step2Heading: '02 / WHERE WILL PEOPLE USE IT?',
@@ -179,7 +175,7 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'web',
         label: 'Web Platform Only',
-        desc: 'Mobile-friendly browser platform for buyers & sellers',
+        desc: 'Mobile-friendly browser marketplace for buyers & sellers',
         costAdd: 0,
         weeksAdd: 0
       },
@@ -187,52 +183,52 @@ export const PRODUCT_CONFIGS = {
         id: 'mobile_first',
         label: 'Mobile App (Android & iOS) + Web Admin',
         desc: 'Dedicated Flutter app for Google Play & App Store plus admin panel',
-        costAdd: 2200,
-        weeksAdd: 2.5
+        costAdd: 2000,
+        weeksAdd: 2.0
       },
       {
         id: 'web_mobile',
         label: 'Full Web + Mobile App (Android & iOS)',
         desc: 'Complete web platform alongside Android & iOS apps',
-        costAdd: 3400,
-        weeksAdd: 3.5
+        costAdd: 3200,
+        weeksAdd: 3.0
       }
     ],
     step3Options: [
       {
-        id: 'payouts',
-        label: 'In-App Payments & Seller Payouts',
-        desc: 'Secure checkout, commissions, and automated payouts',
-        cost: 900,
-        weeks: 0.75
+        id: 'maps',
+        label: 'Maps, Nearby Search & GPS Tracking',
+        desc: 'Location-based discovery, pins, or GPS check-ins',
+        cost: 800,
+        weeks: 0.5
       },
       {
         id: 'chat',
-        label: 'Live Chat & Instant Booking Alerts',
-        desc: 'In-app messaging and push notifications for bookings',
+        label: 'Live Buyer–Seller Chat',
+        desc: 'Direct in-app messaging with instant push notifications',
         cost: 850,
         weeks: 0.5
       },
       {
-        id: 'maps',
-        label: 'Maps, Location & GPS Verification',
-        desc: 'Nearby search, live pins, or GPS-verified check-ins',
-        cost: 750,
-        weeks: 0.5
-      },
-      {
-        id: 'reviews',
-        label: 'Reviews, Ratings & Verified Badges',
-        desc: 'Trust badges, customer ratings, and moderation controls',
-        cost: 500,
-        weeks: 0.5
-      },
-      {
         id: 'ai_match',
-        label: 'AI Search, Matching or Photo Scanning',
-        desc: 'Smart recommendations or camera-based item recognition',
+        label: 'AI Smart Matching or Photo Scanning',
+        desc: 'Personalized matching or camera-based item verification',
         cost: 1200,
         weeks: 1.0
+      },
+      {
+        id: 'currency',
+        label: 'Multi-Currency / Multi-Language Support',
+        desc: 'Serve buyers and sellers across regions and currencies',
+        cost: 600,
+        weeks: 0.5
+      },
+      {
+        id: 'site',
+        label: 'Separate Marketing Website',
+        desc: 'SEO landing site to attract buyers and onboard sellers',
+        cost: 750,
+        weeks: 0.5
       }
     ]
   },
@@ -240,8 +236,8 @@ export const PRODUCT_CONFIGS = {
     id: 'crm',
     label: 'Business & Client Portal (CRM)',
     desc: 'Track leads, invoices, staff, or daily operations in one place',
-    baseCost: 2800,
-    baseWeeks: 3.0,
+    baseCost: 3500,
+    baseWeeks: 3.5,
     defaultStep2: 'internal',
     serviceLink: '/services/custom-crm-development',
     serviceLabel: 'Custom CRM service',
@@ -249,22 +245,23 @@ export const PRODUCT_CONFIGS = {
     stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
     includedInBase: [
       'Staff logins & role permissions',
-      'Custom database built for your workflow',
-      'Main tracking & operations dashboard',
+      'Custom lead, client or order pipeline',
+      'Invoicing & daily operations dashboard',
+      'Exportable CSV / PDF reports',
       'Weekly demos & 100% code ownership'
     ],
     step2Heading: '02 / WHO WILL LOG IN TO THIS PORTAL?',
     step2Options: [
       {
         id: 'internal',
-        label: 'Internal Team Web Portal Only',
+        label: 'Internal Team Web Portal',
         desc: 'Built for your staff and managers on desktop or phone browsers',
         costAdd: 0,
         weeksAdd: 0
       },
       {
         id: 'client_portal',
-        label: 'Team Portal + Client Login Portal',
+        label: 'Team Portal + Customer Login Portal',
         desc: 'Let your clients log in to view orders, invoices, or status',
         costAdd: 1000,
         weeksAdd: 1.0
@@ -272,46 +269,39 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'field_app',
         label: 'Web Portal + Field Staff Mobile App (Android & iOS)',
-        desc: 'For on-site teams updating jobs or deliveries from their phones',
+        desc: 'For on-site teams updating jobs or deliveries on mobile',
         costAdd: 2800,
         weeksAdd: 3.0
       }
     ],
     step3Options: [
       {
-        id: 'invoicing',
-        label: 'Automated Invoicing & Payment Reminders',
-        desc: 'Generate invoices and follow up on overdue accounts automatically',
-        cost: 750,
-        weeks: 0.75
-      },
-      {
         id: 'sync',
-        label: 'WhatsApp, Email & Accounting Tool Sync',
-        desc: 'Connect your portal to WhatsApp, Gmail, or accounting software',
+        label: 'WhatsApp, Email & Accounting Software Sync',
+        desc: 'Connect your portal to WhatsApp, Gmail, QuickBooks, or Xero',
         cost: 850,
         weeks: 0.75
       },
       {
-        id: 'reports',
-        label: 'Exportable KPI Reports (CSV / PDF)',
-        desc: 'Track sales, team output, and cash flow with one-click exports',
-        cost: 600,
-        weeks: 0.5
-      },
-      {
         id: 'migration',
-        label: 'Old Spreadsheet or CRM Data Migration',
-        desc: 'Cleanly import your existing customer and order records',
+        label: 'Import Old Data from Spreadsheets or Previous CRM',
+        desc: 'Cleanly migrate your existing customer and order history',
         cost: 500,
         weeks: 0.5
       },
       {
         id: 'ai_docs',
-        label: 'AI Document Reading & Smart Summaries',
-        desc: 'Extract data from bills, PDFs, or emails automatically',
+        label: 'AI Document / Bill Reading & Auto-Fill',
+        desc: 'Extract data from PDFs, bills, or emails automatically',
         cost: 1100,
         weeks: 1.0
+      },
+      {
+        id: 'followups',
+        label: 'Automated Payment Follow-Ups & Alerts',
+        desc: 'Send scheduled reminders for overdue invoices or pending tasks',
+        cost: 600,
+        weeks: 0.5
       }
     ]
   },
@@ -319,7 +309,7 @@ export const PRODUCT_CONFIGS = {
     id: 'ai',
     label: 'AI Tool & Automation',
     desc: 'Automate repetitive tasks, scan documents, or run smart AI workflows',
-    baseCost: 2000,
+    baseCost: 2200,
     baseWeeks: 2.5,
     defaultStep2: 'dashboard',
     serviceLink: '/services/ai-automation-systems',
@@ -327,10 +317,10 @@ export const PRODUCT_CONFIGS = {
     contactType: 'AI Automation System',
     stackSummary: ['Node.js Workers', 'LLM / Vision Pipeline', 'PostgreSQL + Redis'],
     includedInBase: [
-      '1 core automated AI workflow',
+      'Complete core AI workflow (text, PDF, or data processing)',
       'Safety guardrails & reliable fallbacks',
       'Usage logs & cost controls',
-      'API/webhook trigger & 100% code ownership'
+      'Live API/webhook trigger & 100% code ownership'
     ],
     step2Heading: '02 / HOW SHOULD YOUR TEAM USE THE AI?',
     step2Options: [
@@ -344,51 +334,44 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'dashboard',
         label: 'Web Dashboard + AI Workflow',
-        desc: 'Upload files, review AI results, and adjust rules from a web screen',
-        costAdd: 1000,
+        desc: 'Upload files, review AI outputs, and adjust rules from a web screen',
+        costAdd: 900,
         weeksAdd: 1.0
       },
       {
         id: 'mobile_ai',
-        label: 'Mobile + Web AI App (Camera or Field Use)',
-        desc: 'Dedicated Android/iOS + web app for photo scanning or field AI',
-        costAdd: 3000,
-        weeksAdd: 3.0
+        label: 'Mobile + Web AI App (Android & iOS)',
+        desc: 'Dedicated app for camera scanning or on-the-go field AI',
+        costAdd: 2800,
+        weeksAdd: 2.5
       }
     ],
     step3Options: [
       {
-        id: 'docs',
-        label: 'PDF, Invoice & Document Extraction',
-        desc: 'Turn messy PDFs, receipts, or forms into clean structured data',
-        cost: 700,
-        weeks: 0.5
-      },
-      {
         id: 'vision',
-        label: 'Image or Camera Vision Analysis',
-        desc: 'Identify objects, inspect photos, or verify visual proof automatically',
+        label: 'Camera / Photo Vision Scanning',
+        desc: 'Inspect photos, verify items, or read labels automatically',
         cost: 1100,
         weeks: 1.0
       },
       {
-        id: 'assistant',
-        label: 'AI Customer Support / WhatsApp Bot',
+        id: 'bot',
+        label: 'WhatsApp or Customer Support AI Bot',
         desc: 'Answer FAQs, qualify leads, or route requests 24/7',
         cost: 850,
         weeks: 0.75
       },
       {
-        id: 'connect',
-        label: 'Sync Outputs to CRM, Slack or Database',
-        desc: 'Push AI outputs straight into the tools your team already uses',
-        cost: 650,
+        id: 'sync',
+        label: 'Sync Outputs to Your Existing CRM / ERP / Slack',
+        desc: 'Push structured AI outputs straight into daily team tools',
+        cost: 700,
         weeks: 0.5
       },
       {
         id: 'review',
-        label: 'Human Review & Approval Queue',
-        desc: 'Let staff double-check low-confidence outputs before anything goes live',
+        label: 'Human Approval Queue Before Actions Go Live',
+        desc: 'Let staff double-check low-confidence outputs in one click',
         cost: 550,
         weeks: 0.5
       }
@@ -470,8 +453,8 @@ export default function SaasMvpCalculator() {
     const featureWeeks = activeFeatureObjs.reduce((sum, f) => sum + f.weeks, 0)
 
     const studioMidCost = cfg.baseCost + platObj.costAdd + featureCost
-    const studioLow = Math.round((studioMidCost * 0.88) / 50) * 50
-    const studioHigh = Math.round((studioMidCost * 1.15) / 50) * 50
+    const studioLow = Math.round((studioMidCost * 0.90) / 50) * 50
+    const studioHigh = Math.round((studioMidCost * 1.12) / 50) * 50
 
     const rawWeeks = cfg.baseWeeks + platObj.weeksAdd + featureWeeks
     const totalWeeks = Math.max(1, Math.round(rawWeeks))
@@ -490,14 +473,14 @@ export default function SaasMvpCalculator() {
     ) {
       stack.push('Flutter (Android & iOS)')
     }
-    if (selectedFeatures.includes('billing') || selectedFeatures.includes('payouts') || selectedFeatures.includes('checkout')) {
+    if (cfg.id === 'saas' || cfg.id === 'marketplace' || selectedFeatures.includes('store')) {
       stack.push('Stripe / Razorpay Payments')
     }
-    if (selectedFeatures.includes('realtime') || selectedFeatures.includes('chat')) {
+    if (selectedFeatures.includes('chat')) {
       stack.push('Redis Live Events')
     }
     if (
-      (selectedFeatures.includes('ai') || selectedFeatures.includes('ai_match') || selectedFeatures.includes('ai_docs')) &&
+      (selectedFeatures.includes('ai') || selectedFeatures.includes('ai_match') || selectedFeatures.includes('ai_docs') || selectedFeatures.includes('vision')) &&
       !stack.includes('LLM / Vision Pipeline')
     ) {
       stack.push('LLM / Vision Pipeline')
@@ -557,7 +540,7 @@ export default function SaasMvpCalculator() {
     const baseItems = estimate.cfg.includedInBase.map((item) => `- ${item}`).join('\n')
     const feats = estimate.activeFeatureObjs.length
       ? estimate.activeFeatureObjs.map((f) => `- ${f.label}`).join('\n')
-      : '- None (base build covers all essentials)'
+      : '- None (all essentials covered in base price)'
     return [
       `# Project Scope Estimate — ${estimate.cfg.label}`,
       '',
@@ -566,10 +549,10 @@ export default function SaasMvpCalculator() {
       `- **Tech Stack:** ${estimate.stack.join(' · ')}`,
       `- **Related Service:** https://yorven.in${estimate.cfg.serviceLink}`,
       '',
-      '## Included in Base Build',
+      '## Already Included in Base Price',
       baseItems,
       '',
-      '## Optional Add-Ons Selected',
+      '## Optional Extras Selected',
       feats,
       '',
       `Generated via Yorven Project Calculator: ${shareUrl}`
@@ -578,7 +561,7 @@ export default function SaasMvpCalculator() {
 
   const contactHref = useMemo(() => {
     const featSummary = estimate.activeFeatureObjs.length > 0
-      ? ` Add-ons: ${estimate.activeFeatureObjs.map((f) => f.label).join(', ')}.`
+      ? ` Extras: ${estimate.activeFeatureObjs.map((f) => f.label).join(', ')}.`
       : ''
     const summary = `Estimated via Yorven Calculator: ${estimate.cfg.label} (${estimate.platObj.label}).${featSummary} Benchmark: ${usd.format(estimate.studioLow)}-${usd.format(estimate.studioHigh)}, ${estimate.displayTimeline}.`
     return `/contact?type=${encodeURIComponent(estimate.cfg.contactType)}&summary=${encodeURIComponent(summary)}`
@@ -616,7 +599,7 @@ export default function SaasMvpCalculator() {
           </div>
           <h1 className="service-editorial-h1">Website, App &amp; SaaS Cost Calculator</h1>
           <p className="service-editorial-sub">
-            Pick what you want to build, choose your setup, and add any optional extras—every base price already includes all essentials needed to launch.
+            Pick what you want to build, choose your setup, and add any optional extras—every base price already covers all essentials with zero hidden fees.
           </p>
         </div>
       </header>
@@ -661,7 +644,7 @@ export default function SaasMvpCalculator() {
                   <span className="calc-choice-desc">{item.desc}</span>
                   <small>
                     {item.costAdd === 0
-                      ? 'Included baseline'
+                      ? 'Included'
                       : `+${usd.format(item.costAdd)} · +${item.weeksAdd} wk${item.weeksAdd === 1 ? '' : 's'}`}
                   </small>
                 </button>
@@ -670,7 +653,7 @@ export default function SaasMvpCalculator() {
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">03 / OPTIONAL ADD-ONS (SKIP IF NOT NEEDED)</span>
+            <span className="cs-story-num">03 / OPTIONAL EXTRAS — SKIP IF NOT NEEDED</span>
             <div className="calc-feature-list">
               {activeConfig.step3Options.map((feat) => {
                 const checked = selectedFeatures.includes(feat.id)
@@ -714,7 +697,7 @@ export default function SaasMvpCalculator() {
             </p>
 
             <div className="calc-included-strip">
-              <span className="calc-included-title">Included in Your Base Build</span>
+              <span className="calc-included-title">Already Included in Your Base Price</span>
               <div className="calc-included-list">
                 {activeConfig.includedInBase.map((item) => (
                   <span key={item} className="calc-included-item">
@@ -760,7 +743,7 @@ export default function SaasMvpCalculator() {
                     <tr>
                       <th>Option</th>
                       <th>Est. Cost</th>
-                      <th>First Working Demo</th>
+                      <th>First Working Version</th>
                       <th>Ownership &amp; Billing</th>
                     </tr>
                   </thead>
@@ -824,34 +807,34 @@ export default function SaasMvpCalculator() {
       {/* Below-the-Fold Methodology Table (Static Prerendered HTML) */}
       <section className="service-deliverables-block" aria-label="Transparent Estimation Methodology">
         <span className="eyebrow">Methodology</span>
-        <h2 className="service-section-h2">How base builds and optional add-ons shape project cost</h2>
+        <h2 className="service-section-h2">How complete base builds and optional extras shape cost</h2>
         <div className="service-comparison-wrap">
           <table className="service-comparison-table">
             <thead>
               <tr>
                 <th scope="col">Cost Driver</th>
                 <th scope="col">Typical Impact</th>
-                <th scope="col">Why It Affects Engineering Time</th>
+                <th scope="col">What Is Already Included vs. Optional</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Business Website vs. SaaS Web App</th>
-                <td>From $1,000 vs. $3,500+</td>
-                <td>Websites focus on responsive pages and SEO; SaaS apps include user roles, databases, and admin dashboards.</td>
+                <td>From $1,000 vs. $4,000+</td>
+                <td>Websites include SEO, forms &amp; analytics; SaaS base builds include logins, Stripe/Razorpay billing &amp; admin.</td>
               </tr>
               <tr>
                 <th scope="row">Web Browser vs. Android &amp; iOS Mobile App</th>
-                <td>+$2,200–$3,400 · +2.5–3.5 wks</td>
+                <td>+$2,000–$3,200 · +2.0–3.0 wks</td>
                 <td>Mobile apps require compiled Flutter screens, offline caching, device permissions, and store releases.</td>
               </tr>
               <tr>
-                <th scope="row">Optional Payments &amp; External APIs</th>
-                <td>+$700–$900 per add-on</td>
-                <td>Includes idempotent Stripe/Razorpay webhooks, automated payouts, or two-way CRM/accounting sync.</td>
+                <th scope="row">Marketplace &amp; Custom CRM Bases</th>
+                <td>$4,800 vs. $3,500 base</td>
+                <td>Marketplaces include buyer/seller payouts &amp; reviews; CRMs include pipelines, invoicing &amp; CSV/PDF exports.</td>
               </tr>
               <tr>
-                <th scope="row">AI &amp; Vision Pipelines</th>
+                <th scope="row">Optional AI &amp; Vision Add-Ons</th>
                 <td>+$1,100–$1,200 · +1.0 wk</td>
                 <td>Requires structured schema parsing, prompt/vision guardrails, latency tuning, and deterministic fallbacks.</td>
               </tr>
