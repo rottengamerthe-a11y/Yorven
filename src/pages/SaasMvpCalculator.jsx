@@ -6,30 +6,30 @@ import { SAAS_MVP_CALCULATOR_FAQS } from '../data/calculatorFaqs.js'
 export { SAAS_MVP_CALCULATOR_FAQS }
 
 const PRODUCT_TYPES = [
-  { id: 'b2b-saas', label: 'B2B SaaS Dashboard', baseCost: 4800, baseWeeks: 3.0 },
-  { id: 'marketplace', label: 'Marketplace / Multi-Sided App', baseCost: 6200, baseWeeks: 4.0 },
-  { id: 'internal-crm', label: 'Internal Operations / Custom CRM', baseCost: 5400, baseWeeks: 3.5 },
-  { id: 'ai-workflow', label: 'AI-Powered SaaS Workflow', baseCost: 6400, baseWeeks: 4.0 }
+  { id: 'b2b-saas', label: 'B2B SaaS Dashboard', baseCost: 2500, baseWeeks: 3.0 },
+  { id: 'marketplace', label: 'Marketplace / Multi-Sided App', baseCost: 3200, baseWeeks: 3.5 },
+  { id: 'internal-crm', label: 'Internal Operations / Custom CRM', baseCost: 2000, baseWeeks: 2.5 },
+  { id: 'ai-workflow', label: 'AI-Powered SaaS Workflow', baseCost: 2800, baseWeeks: 3.0 }
 ]
 
 const PLATFORMS = [
   { id: 'web', label: 'Web App Only (React/Vite + Node.js)', costAdd: 0, weeksAdd: 0 },
-  { id: 'web-mobile', label: 'Web + Mobile App (Flutter Android & iOS)', costAdd: 4800, weeksAdd: 2.5 }
+  { id: 'web-mobile', label: 'Web + Mobile App (Flutter Android & iOS)', costAdd: 3000, weeksAdd: 2.5 }
 ]
 
 const SCOPES = [
-  { id: 'lean', label: 'Lean MVP (1 core workflow)', costAdd: 0, weeksAdd: 0 },
-  { id: 'standard', label: 'Standard MVP (2–3 workflows + admin panel)', costAdd: 3200, weeksAdd: 1.5 },
-  { id: 'full', label: 'Full V1 Platform (multi-module + analytics)', costAdd: 6800, weeksAdd: 3.0 }
+  { id: 'lean', label: 'Lean MVP (1 core workflow)', costMult: 1.0, weeksAdd: 0 },
+  { id: 'standard', label: 'Standard MVP (2–3 workflows + admin panel)', costMult: 1.55, weeksAdd: 1.0 },
+  { id: 'full', label: 'Full V1 Platform (multi-module + analytics)', costMult: 2.25, weeksAdd: 2.5 }
 ]
 
 const FEATURES = [
-  { id: 'rbac', label: 'Multi-tenant auth & Role-Based Access Control (RBAC)', cost: 1200, weeks: 0.5 },
-  { id: 'billing', label: 'Subscription billing & webhooks (Stripe / Razorpay)', cost: 1000, weeks: 0.5 },
-  { id: 'integrations', label: 'Third-party API / CRM / ERP integrations', cost: 1600, weeks: 1.0 },
-  { id: 'ai', label: 'AI / LLM or computer vision workflow pipeline', cost: 2400, weeks: 1.5 },
-  { id: 'realtime', label: 'Real-time notifications, queues, or Redis event layer', cost: 1400, weeks: 1.0 },
-  { id: 'marketing', label: 'Custom marketing & SEO landing site included', cost: 1500, weeks: 1.0 }
+  { id: 'rbac', label: 'Multi-tenant auth & Role-Based Access Control (RBAC)', cost: 500, weeks: 0.5 },
+  { id: 'billing', label: 'Subscription billing & webhooks (Stripe / Razorpay)', cost: 600, weeks: 0.5 },
+  { id: 'integrations', label: 'Third-party API / CRM / ERP integrations', cost: 800, weeks: 0.5 },
+  { id: 'ai', label: 'AI / LLM or computer vision workflow pipeline', cost: 1200, weeks: 1.0 },
+  { id: 'realtime', label: 'Real-time notifications, queues, or Redis event layer', cost: 900, weeks: 0.5 },
+  { id: 'marketing', label: 'Custom marketing & SEO landing site included', cost: 750, weeks: 0.5 }
 ]
 
 const DELIVERY_MODELS = [
@@ -87,18 +87,23 @@ export default function SaasMvpCalculator() {
     const featureCost = activeFeatureObjs.reduce((sum, f) => sum + f.cost, 0)
     const featureWeeks = activeFeatureObjs.reduce((sum, f) => sum + f.weeks, 0)
 
-    const studioMidCost = typeObj.baseCost + platObj.costAdd + scopeObj.costAdd + featureCost
-    const studioLow = Math.round((studioMidCost * 0.9) / 100) * 100
+    const studioMidCost = (typeObj.baseCost * scopeObj.costMult) + platObj.costAdd + featureCost
+    const studioLow = Math.round((studioMidCost * 0.88) / 100) * 100
     const studioHigh = Math.round((studioMidCost * 1.15) / 100) * 100
 
-    const totalWeeks = Math.max(3, Math.round(typeObj.baseWeeks + platObj.weeksAdd + scopeObj.weeksAdd + featureWeeks))
-    const weekLow = Math.max(3, totalWeeks - 1)
-    const weekHigh = totalWeeks + 1
+    const rawWeeks = typeObj.baseWeeks + scopeObj.weeksAdd + platObj.weeksAdd + featureWeeks
+    const totalWeeks = Math.max(2, Math.round(rawWeeks))
+    const weekLow = Math.max(2, Math.round(rawWeeks - 0.5))
+    const weekHigh = Math.round(rawWeeks + 1.0)
 
-    const agencyLow = Math.round((studioMidCost * 2.2) / 500) * 500
-    const agencyHigh = Math.round((studioMidCost * 3.1) / 500) * 500
-    const inHouseLow = Math.round((totalWeeks * 4200 + 8000) / 500) * 500
-    const inHouseHigh = Math.round((totalWeeks * 5800 + 12000) / 500) * 500
+    const agencyLow = Math.round((studioMidCost * 2.5) / 500) * 500
+    const agencyHigh = Math.round((studioMidCost * 3.5) / 500) * 500
+    const agencyWeekLow = Math.round(totalWeeks * 1.5)
+    const agencyWeekHigh = Math.round(totalWeeks * 2.0) + 1
+    const inHouseLow = Math.round((totalWeeks * 3500 + 6000) / 500) * 500
+    const inHouseHigh = Math.round((totalWeeks * 5000 + 10000) / 500) * 500
+    const inHouseWeekLow = Math.round(totalWeeks * 1.8) + 3
+    const inHouseWeekHigh = Math.round(totalWeeks * 2.4) + 5
 
     const stack = ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase']
     if (platform === 'web-mobile') stack.push('Flutter (Android & iOS)')
@@ -134,9 +139,9 @@ export default function SaasMvpCalculator() {
 
     const displayTimeline =
       deliveryModel === 'hourly-agency'
-        ? `${weekLow + 4} – ${weekHigh + 8} weeks`
+        ? `${agencyWeekLow} – ${agencyWeekHigh} weeks`
         : deliveryModel === 'in-house'
-          ? `${weekLow + 6} – ${weekHigh + 10} weeks (incl. hiring)`
+          ? `${inHouseWeekLow} – ${inHouseWeekHigh} weeks (incl. hiring)`
           : `${weekLow} – ${weekHigh} weeks`
 
     return {
@@ -450,22 +455,22 @@ export default function SaasMvpCalculator() {
             <tbody>
               <tr>
                 <th scope="row">Single Workflow vs. Multi-Module</th>
-                <td>Baseline vs. +$3,200–$6,800</td>
+                <td>1.0x vs. 1.55x–2.25x (+1–2.5 wks)</td>
                 <td>Each distinct user role and workflow adds UI states, validation edge cases, and API endpoints.</td>
               </tr>
               <tr>
                 <th scope="row">Flutter Mobile App Target</th>
-                <td>+$4,800 · +2.5 weeks</td>
+                <td>+$3,000 · +2.5 weeks</td>
                 <td>Requires responsive mobile screens, offline caching, device permissions, and Play Store / App Store builds.</td>
               </tr>
               <tr>
                 <th scope="row">AI &amp; Computer Vision Pipelines</th>
-                <td>+$2,400 · +1.5 weeks</td>
+                <td>+$1,200 · +1.0 week</td>
                 <td>Requires structured schema parsing, prompt/vision guardrails, latency tuning, and deterministic fallbacks.</td>
               </tr>
               <tr>
                 <th scope="row">ERP / CRM / Billing Webhooks</th>
-                <td>+$1,000–$1,600 per track</td>
+                <td>+$600–$800 per track</td>
                 <td>Requires idempotent webhook consumers, signature verification, and retry-safe database sync.</td>
               </tr>
             </tbody>
