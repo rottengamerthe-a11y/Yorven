@@ -6,36 +6,120 @@ import { SAAS_MVP_CALCULATOR_FAQS } from '../data/calculatorFaqs.js'
 export { SAAS_MVP_CALCULATOR_FAQS }
 
 const PRODUCT_TYPES = [
-  { id: 'b2b-saas', label: 'B2B SaaS Dashboard', baseCost: 2500, baseWeeks: 3.0 },
-  { id: 'marketplace', label: 'Marketplace / Multi-Sided App', baseCost: 3200, baseWeeks: 3.5 },
-  { id: 'internal-crm', label: 'Internal Operations / Custom CRM', baseCost: 2000, baseWeeks: 2.5 },
-  { id: 'ai-workflow', label: 'AI-Powered SaaS Workflow', baseCost: 2800, baseWeeks: 3.0 }
+  {
+    id: 'b2b-saas',
+    label: 'Customer Software / SaaS App',
+    desc: 'An online product customers sign up and pay to use',
+    baseCost: 2500,
+    baseWeeks: 3.0
+  },
+  {
+    id: 'marketplace',
+    label: 'Marketplace or Booking App',
+    desc: 'Connect buyers & sellers, or let customers book services',
+    baseCost: 3200,
+    baseWeeks: 3.5
+  },
+  {
+    id: 'internal-crm',
+    label: 'Business & Client Portal (CRM)',
+    desc: 'Track leads, invoices, staff, or daily operations in one place',
+    baseCost: 2000,
+    baseWeeks: 2.5
+  },
+  {
+    id: 'ai-workflow',
+    label: 'AI-Powered Business Tool',
+    desc: 'Automate repetitive tasks, scan documents, or use smart AI workflows',
+    baseCost: 2800,
+    baseWeeks: 3.0
+  }
 ]
 
 const PLATFORMS = [
-  { id: 'web', label: 'Web App Only (React/Vite + Node.js)', costAdd: 0, weeksAdd: 0 },
-  { id: 'web-mobile', label: 'Web + Mobile App (Flutter Android & iOS)', costAdd: 3000, weeksAdd: 2.5 }
+  {
+    id: 'web',
+    label: 'Web App Only',
+    desc: 'Works on any phone or computer browser — fastest & most affordable',
+    costAdd: 0,
+    weeksAdd: 0
+  },
+  {
+    id: 'web-mobile',
+    label: 'Web + Mobile App (Android & iOS)',
+    desc: 'Includes a dedicated app for Google Play & Apple App Store',
+    costAdd: 3000,
+    weeksAdd: 2.5
+  }
 ]
 
 const SCOPES = [
-  { id: 'lean', label: 'Lean MVP (1 core workflow)', costMult: 1.0, weeksAdd: 0 },
-  { id: 'standard', label: 'Standard MVP (2–3 workflows + admin panel)', costMult: 1.55, weeksAdd: 1.0 },
-  { id: 'full', label: 'Full V1 Platform (multi-module + analytics)', costMult: 2.25, weeksAdd: 2.5 }
+  {
+    id: 'lean',
+    label: 'Starter Version',
+    desc: '1 main workflow — ideal to launch fast and validate your idea',
+    costMult: 1.0,
+    weeksAdd: 0
+  },
+  {
+    id: 'standard',
+    label: 'Standard Version',
+    desc: '2–3 core workflows plus an admin dashboard to manage everything',
+    costMult: 1.55,
+    weeksAdd: 1.0
+  },
+  {
+    id: 'full',
+    label: 'Full Version',
+    desc: 'Complete multi-feature platform with reports and analytics',
+    costMult: 2.25,
+    weeksAdd: 2.5
+  }
 ]
 
 const FEATURES = [
-  { id: 'rbac', label: 'Multi-tenant auth & Role-Based Access Control (RBAC)', cost: 500, weeks: 0.5 },
-  { id: 'billing', label: 'Subscription billing & webhooks (Stripe / Razorpay)', cost: 600, weeks: 0.5 },
-  { id: 'integrations', label: 'Third-party API / CRM / ERP integrations', cost: 800, weeks: 0.5 },
-  { id: 'ai', label: 'AI / LLM or computer vision workflow pipeline', cost: 1200, weeks: 1.0 },
-  { id: 'realtime', label: 'Real-time notifications, queues, or Redis event layer', cost: 900, weeks: 0.5 },
-  { id: 'marketing', label: 'Custom marketing & SEO landing site included', cost: 750, weeks: 0.5 }
-]
-
-const DELIVERY_MODELS = [
-  { id: 'fixed-studio', label: 'Fixed-Scope Studio (Yorven model)' },
-  { id: 'hourly-agency', label: 'Traditional Hourly US/EU Agency' },
-  { id: 'in-house', label: 'In-House Hiring (2 Engineers)' }
+  {
+    id: 'rbac',
+    label: 'User Accounts & Staff Permissions',
+    desc: 'Separate logins and access levels for admins, staff, and customers',
+    cost: 500,
+    weeks: 0.5
+  },
+  {
+    id: 'billing',
+    label: 'Online Payments & Subscriptions',
+    desc: 'Accept cards, UPI, or monthly billing via Stripe or Razorpay',
+    cost: 600,
+    weeks: 0.5
+  },
+  {
+    id: 'integrations',
+    label: 'Connect Your Existing Tools',
+    desc: 'Sync with WhatsApp, email, accounting, or other business apps',
+    cost: 800,
+    weeks: 0.5
+  },
+  {
+    id: 'ai',
+    label: 'AI Assistant or Smart Automation',
+    desc: 'Auto-read documents, smart replies, or image/data analysis',
+    cost: 1200,
+    weeks: 1.0
+  },
+  {
+    id: 'realtime',
+    label: 'Live Updates & Instant Alerts',
+    desc: 'Real-time notifications, live tracking, or instant status changes',
+    cost: 900,
+    weeks: 0.5
+  },
+  {
+    id: 'marketing',
+    label: 'Marketing Website Included',
+    desc: 'A fast, Google-friendly homepage to attract and convert customers',
+    cost: 750,
+    weeks: 0.5
+  }
 ]
 
 const usd = new Intl.NumberFormat('en-US', {
@@ -49,7 +133,6 @@ export default function SaasMvpCalculator() {
   const [platform, setPlatform] = useState('web')
   const [scope, setScope] = useState('lean')
   const [selectedFeatures, setSelectedFeatures] = useState(['rbac', 'billing'])
-  const [deliveryModel, setDeliveryModel] = useState('fixed-studio')
   const [copiedState, setCopiedState] = useState('')
 
   useEffect(() => {
@@ -59,12 +142,10 @@ export default function SaasMvpCalculator() {
     const pPlat = params.get('platform')
     const pScope = params.get('scope')
     const pFeat = params.get('features')
-    const pDeliv = params.get('delivery')
 
     if (pType && PRODUCT_TYPES.some((t) => t.id === pType)) setProductType(pType)
     if (pPlat && PLATFORMS.some((p) => p.id === pPlat)) setPlatform(pPlat)
     if (pScope && SCOPES.some((s) => s.id === pScope)) setScope(pScope)
-    if (pDeliv && DELIVERY_MODELS.some((d) => d.id === pDeliv)) setDeliveryModel(pDeliv)
     if (pFeat !== null) {
       const validIds = new Set(FEATURES.map((f) => f.id))
       const parsed = pFeat.split(',').map((s) => s.trim()).filter((id) => validIds.has(id))
@@ -130,19 +211,8 @@ export default function SaasMvpCalculator() {
       }
     ]
 
-    const displayRange =
-      deliveryModel === 'hourly-agency'
-        ? `${usd.format(agencyLow)} – ${usd.format(agencyHigh)}`
-        : deliveryModel === 'in-house'
-          ? `${usd.format(inHouseLow)} – ${usd.format(inHouseHigh)}`
-          : `${usd.format(studioLow)} – ${usd.format(studioHigh)}`
-
-    const displayTimeline =
-      deliveryModel === 'hourly-agency'
-        ? `${agencyWeekLow} – ${agencyWeekHigh} weeks`
-        : deliveryModel === 'in-house'
-          ? `${inHouseWeekLow} – ${inHouseWeekHigh} weeks (incl. hiring)`
-          : `${weekLow} – ${weekHigh} weeks`
+    const displayRange = `${usd.format(studioLow)} – ${usd.format(studioHigh)}`
+    const displayTimeline = `${weekLow} – ${weekHigh} weeks`
 
     return {
       typeObj,
@@ -162,7 +232,7 @@ export default function SaasMvpCalculator() {
       stack,
       milestones
     }
-  }, [productType, platform, scope, selectedFeatures, deliveryModel])
+  }, [productType, platform, scope, selectedFeatures])
 
   const shareUrl = useMemo(() => {
     const params = new URLSearchParams()
@@ -170,9 +240,8 @@ export default function SaasMvpCalculator() {
     params.set('platform', platform)
     params.set('scope', scope)
     params.set('features', selectedFeatures.join(','))
-    params.set('delivery', deliveryModel)
     return `https://yorven.in/tools/saas-mvp-calculator?${params.toString()}`
-  }, [productType, platform, scope, selectedFeatures, deliveryModel])
+  }, [productType, platform, scope, selectedFeatures])
 
   const markdownSpec = useMemo(() => {
     const feats = estimate.activeFeatureObjs.length
@@ -231,16 +300,16 @@ export default function SaasMvpCalculator() {
           </div>
           <h1 className="service-editorial-h1">SaaS MVP Cost &amp; Timeline Calculator</h1>
           <p className="service-editorial-sub">
-            Configure your product type, platform target, scope, and core modules to benchmark realistic USD cost brackets, delivery timelines, tech stack, and weekly milestones.
+            Answer 4 quick questions about what you want to build to see an instant price range, launch timeline, and milestone plan—with zero sales calls or sign-up required.
           </p>
         </div>
       </header>
 
       <section className="saas-calc-grid" aria-label="Interactive SaaS MVP Estimator">
-        {/* Left: Controls */}
+        {/* Left: Controls (4 Plain-English Steps) */}
         <div className="saas-calc-controls">
           <div className="calc-group">
-            <span className="cs-story-num">01 / PRODUCT TYPE</span>
+            <span className="cs-story-num">01 / WHAT ARE YOU LOOKING TO BUILD?</span>
             <div className="calc-option-grid">
               {PRODUCT_TYPES.map((item) => (
                 <button
@@ -251,6 +320,7 @@ export default function SaasMvpCalculator() {
                   aria-pressed={productType === item.id}
                 >
                   <span>{item.label}</span>
+                  <span className="calc-choice-desc">{item.desc}</span>
                   <small>From {usd.format(item.baseCost)}</small>
                 </button>
               ))}
@@ -258,7 +328,7 @@ export default function SaasMvpCalculator() {
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">02 / PLATFORM TARGET</span>
+            <span className="cs-story-num">02 / WHERE SHOULD PEOPLE USE IT?</span>
             <div className="calc-option-grid cols-2">
               {PLATFORMS.map((item) => (
                 <button
@@ -269,6 +339,7 @@ export default function SaasMvpCalculator() {
                   aria-pressed={platform === item.id}
                 >
                   <span>{item.label}</span>
+                  <span className="calc-choice-desc">{item.desc}</span>
                   <small>{item.costAdd === 0 ? 'Included baseline' : `+${usd.format(item.costAdd)} · +${item.weeksAdd} wks`}</small>
                 </button>
               ))}
@@ -276,25 +347,33 @@ export default function SaasMvpCalculator() {
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">03 / CORE SCOPE COMPLEXITY</span>
+            <span className="cs-story-num">03 / HOW BIG IS THE FIRST VERSION?</span>
             <div className="calc-option-grid">
-              {SCOPES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`calc-choice-btn ${scope === item.id ? 'is-selected' : ''}`}
-                  onClick={() => setScope(item.id)}
-                  aria-pressed={scope === item.id}
-                >
-                  <span>{item.label}</span>
-                  <small>{item.costAdd === 0 ? 'Included baseline' : `+${usd.format(item.costAdd)} · +${item.weeksAdd} wks`}</small>
-                </button>
-              ))}
+              {SCOPES.map((item) => {
+                const deltaCost = Math.round(estimate.typeObj.baseCost * (item.costMult - 1))
+                const badgeText =
+                  item.costMult <= 1
+                    ? 'Included baseline · +0 wks'
+                    : `+${usd.format(deltaCost)} · +${item.weeksAdd} wk${item.weeksAdd === 1 ? '' : 's'}`
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`calc-choice-btn ${scope === item.id ? 'is-selected' : ''}`}
+                    onClick={() => setScope(item.id)}
+                    aria-pressed={scope === item.id}
+                  >
+                    <span>{item.label}</span>
+                    <span className="calc-choice-desc">{item.desc}</span>
+                    <small>{badgeText}</small>
+                  </button>
+                )
+              })}
             </div>
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">04 / FEATURE MODULES</span>
+            <span className="cs-story-num">04 / WHICH EXTRA FEATURES DO YOU NEED?</span>
             <div className="calc-feature-list">
               {FEATURES.map((feat) => {
                 const checked = selectedFeatures.includes(feat.id)
@@ -305,28 +384,14 @@ export default function SaasMvpCalculator() {
                       checked={checked}
                       onChange={() => toggleFeature(feat.id)}
                     />
-                    <span className="calc-feature-name">{feat.label}</span>
+                    <span className="calc-feature-text">
+                      <span className="calc-feature-name">{feat.label}</span>
+                      <span className="calc-choice-desc">{feat.desc}</span>
+                    </span>
                     <span className="calc-feature-weight">+{usd.format(feat.cost)} · +{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''}</span>
                   </label>
                 )
               })}
-            </div>
-          </div>
-
-          <div className="calc-group">
-            <span className="cs-story-num">05 / DELIVERY MODEL COMPARISON</span>
-            <div className="calc-option-grid">
-              {DELIVERY_MODELS.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`calc-choice-btn ${deliveryModel === m.id ? 'is-selected' : ''}`}
-                  onClick={() => setDeliveryModel(m.id)}
-                  aria-pressed={deliveryModel === m.id}
-                >
-                  <span>{m.label}</span>
-                </button>
-              ))}
             </div>
           </div>
         </div>
@@ -334,7 +399,7 @@ export default function SaasMvpCalculator() {
         {/* Right: Live Output Panel */}
         <aside className="saas-calc-output" aria-live="polite">
           <div className="calc-result-card">
-            <span className="eyebrow">Directional Benchmark</span>
+            <span className="eyebrow">Yorven Fixed-Scope Estimate</span>
             <div className="calc-kpi-pair">
               <div>
                 <small>Estimated Budget (USD)</small>
@@ -346,11 +411,12 @@ export default function SaasMvpCalculator() {
               </div>
             </div>
             <p className="calc-disclaimer">
-              Directional planning benchmark based on standard fixed-scope workflows—not a binding commercial quote.
+              Directional planning estimate based on fixed-scope milestones—never hourly surprises.
             </p>
 
             <div className="calc-subblock">
-              <h3>Recommended Architecture Stack</h3>
+              <h3>How We Build It (Tech Stack)</h3>
+              <p className="calc-subnote">Modern, reliable tools with zero lock-in</p>
               <div className="caps-row">
                 {estimate.stack.map((tech) => (
                   <span key={tech} className="caps-pill glass-pill">{tech}</span>
@@ -371,35 +437,36 @@ export default function SaasMvpCalculator() {
             </div>
 
             <div className="calc-subblock">
-              <h3>Delivery Model Comparison</h3>
+              <h3>How Yorven Compares</h3>
+              <p className="calc-subnote">What the same project typically costs if you hire an hourly agency or full-time staff instead</p>
               <div className="service-comparison-wrap">
                 <table className="service-comparison-table">
                   <thead>
                     <tr>
-                      <th>Model</th>
+                      <th>Option</th>
                       <th>Est. Cost</th>
-                      <th>1st Demo</th>
-                      <th>IP Ownership</th>
+                      <th>First Working Version</th>
+                      <th>Ownership &amp; Billing</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <th scope="row">Fixed-Scope Studio (Yorven)</th>
+                      <th scope="row">Yorven (Fixed Price)</th>
                       <td>{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
-                      <td>Week 1–2</td>
-                      <td>100% Client Owned</td>
+                      <td>Week 1</td>
+                      <td>You own 100% of the code</td>
                     </tr>
                     <tr>
-                      <th scope="row">Hourly US/EU Agency</th>
+                      <th scope="row">Typical US/EU Hourly Agency</th>
                       <td>{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
-                      <td>Week 4–6</td>
-                      <td>Often Retainer-Coupled</td>
+                      <td>Weeks 4–6</td>
+                      <td>Billed by the hour (costs can grow)</td>
                     </tr>
                     <tr>
-                      <th scope="row">In-House (2 Engineers)</th>
+                      <th scope="row">Hiring Full-Time Staff (2 Developers)</th>
                       <td>{usd.format(estimate.inHouseLow)}–{usd.format(estimate.inHouseHigh)}</td>
-                      <td>Week 6–10+</td>
-                      <td>100% Internal Payroll</td>
+                      <td>Weeks 6–10+</td>
+                      <td>Monthly salaries + hiring time</td>
                     </tr>
                   </tbody>
                 </table>

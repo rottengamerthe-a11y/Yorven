@@ -671,7 +671,8 @@ function CostOfDelay() {
         <label htmlFor="lp-months" style={{ marginTop: '22px' }}>
           <span>{c.monthsLabel}</span>
           <output>
-            <SlidingNumber number={months} /> {months === 1 ? 'month' : 'months'}
+            <SlidingNumber number={months} />
+            <span>{months === 1 ? 'month' : 'months'}</span>
           </output>
         </label>
         <WakeSlider

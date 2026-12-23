@@ -180,6 +180,20 @@ export function ProcessRibbon({
       });
     }
 
+    // Pre-render spark radial gradient once to avoid per-frame gradient allocations
+    const sparkSprite = document.createElement('canvas');
+    sparkSprite.width = 32;
+    sparkSprite.height = 32;
+    const spCtx = sparkSprite.getContext('2d');
+    if (spCtx) {
+      const sg = spCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+      sg.addColorStop(0, 'rgba(255,255,240,1)');
+      sg.addColorStop(0.5, 'rgba(215,245,160,0.6)');
+      sg.addColorStop(1, 'rgba(127,227,198,0)');
+      spCtx.fillStyle = sg;
+      spCtx.fillRect(0, 0, 32, 32);
+    }
+
     function sectionTop() {
       if (!section) return 0;
       return section.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
@@ -335,16 +349,11 @@ export function ProcessRibbon({
         const px = vw / 2 + (wx2 - camX) + (-sl2 / l2) * hw2;
         const py = y2 + (1 / l2) * hw2;
         const a = (0.45 + 0.45 * Math.sin(clock * 2.5 + sp.tw)) * widthFactor;
-        const rad = (0.9 + sp.r * 0.7) * widthFactor;
-        const gr = ctx.createRadialGradient(px, py, 0, px, py, rad * 2);
-        gr.addColorStop(0, `rgba(255,255,240,${a.toFixed(2)})`);
-        gr.addColorStop(0.5, `rgba(215,245,160,${(a * 0.6).toFixed(2)})`);
-        gr.addColorStop(1, 'rgba(127,227,198,0)');
-        ctx.fillStyle = gr;
-        ctx.beginPath();
-        ctx.arc(px, py, rad * 2, 0, 6.2832);
-        ctx.fill();
+        const rad = (0.9 + sp.r * 0.7) * widthFactor * 2;
+        ctx.globalAlpha = a;
+        ctx.drawImage(sparkSprite, px - rad, py - rad, rad * 2, rad * 2);
       }
+      ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = 'source-over';
     }
 
@@ -540,7 +549,7 @@ export function ProcessRibbon({
     const targetTop = top + (i / (N - 1)) * (sectionRef.current.offsetHeight - window.innerHeight);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.__lenis) {
-      window.__lenis.scrollTo(targetTop, { immediate: reduce });
+      window.__lenis.scrollTo(targetTop, { duration: 0.85, immediate: reduce });
     } else {
       window.scrollTo({ top: targetTop, behavior: reduce ? 'auto' : 'smooth' });
     }

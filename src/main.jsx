@@ -133,7 +133,14 @@ function useScrollMotion() {
     const revealTimer = window.setTimeout(() => {
       document.querySelectorAll('.scroll-reveal, .stagger-reveal, .masked-heading').forEach((element) => element.classList.add('is-visible'))
     }, 2000)
-    const ctx = gsap.context(() => {
+    let ctx = null
+    let disposed = false
+    const refresh = () => {
+      if (!disposed) ScrollTrigger.refresh()
+    }
+    const initRaf = window.requestAnimationFrame(() => {
+      if (disposed) return
+      ctx = gsap.context(() => {
       const splitText = (element) => {
         if (element.classList.contains('hero-headline-real') || element.closest('.hero-headline-real') || element.dataset.noSplit) return
         if (!element.dataset.splitSource) element.dataset.splitSource = element.innerHTML
@@ -195,8 +202,15 @@ function useScrollMotion() {
         const label = element.textContent.trim()
         element.dataset.scrambleLabel = label
         element.setAttribute('aria-label', label)
-        element.addEventListener('mouseenter', () => scramble(element))
-        scramble(element)
+        const onEnter = () => scramble(element)
+        element.addEventListener('mouseenter', onEnter)
+        cleanups.push(() => {
+          element.removeEventListener('mouseenter', onEnter)
+          if (element.dataset.scrambleLabel) {
+            element.textContent = element.dataset.scrambleLabel
+            element.dataset.scrambling = 'false'
+          }
+        })
       })
       document.querySelectorAll('.button, .text-link, .nav-links a').forEach((element) => {
         if (!element.dataset.roll) element.dataset.roll = element.textContent.trim()
@@ -256,12 +270,21 @@ function useScrollMotion() {
         cleanups.push(() => { window.removeEventListener('resize', updateCenters); hero.removeEventListener('pointermove', onPointerMove); hero.removeEventListener('pointerleave', resetPointer) })
       }
 
+      })
+      document.fonts?.ready.then(refresh)
+      window.addEventListener('load', refresh, { once: true })
     })
-    const refresh = () => ScrollTrigger.refresh()
-    document.fonts?.ready.then(refresh)
-    window.addEventListener('load', refresh, { once: true })
-    refresh()
-    return () => { window.clearTimeout(revealTimer); cleanups.forEach((cleanup) => cleanup()); ctx.revert(); observer?.disconnect(); window.removeEventListener('load', refresh); window.removeEventListener('scroll', onScroll); root.classList.remove('motion-ready', 'motion-reduced', 'nav-scrolled') }
+    return () => {
+      disposed = true
+      window.cancelAnimationFrame(initRaf)
+      window.clearTimeout(revealTimer)
+      cleanups.forEach((cleanup) => cleanup())
+      ctx?.revert()
+      observer?.disconnect()
+      window.removeEventListener('load', refresh)
+      window.removeEventListener('scroll', onScroll)
+      root.classList.remove('motion-ready', 'motion-reduced', 'nav-scrolled')
+    }
   }, [])
 }
 
@@ -271,10 +294,21 @@ function scramble(element) {
   element.dataset.scrambling = 'true'
   const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
   const proxy = { progress: 0 }
-  gsap.to(proxy, { progress: 1, duration: 0.6, ease: 'power2.out', onUpdate: () => {
-    const settled = Math.floor(proxy.progress * label.length)
-    element.textContent = label.split('').map((character, index) => index < settled ? character : glyphs[Math.floor(Math.random() * glyphs.length)]).join('')
-  }, onComplete: () => { element.textContent = label; element.dataset.scrambling = 'false' } })
+  const restore = () => {
+    element.textContent = label
+    element.dataset.scrambling = 'false'
+  }
+  gsap.to(proxy, {
+    progress: 1,
+    duration: 0.45,
+    ease: 'power2.out',
+    onUpdate: () => {
+      const settled = Math.floor(proxy.progress * label.length)
+      element.textContent = label.split('').map((character, index) => index < settled ? character : glyphs[Math.floor(Math.random() * glyphs.length)]).join('')
+    },
+    onComplete: restore,
+    onInterrupt: restore
+  })
 }
 
 function splitWords(element) {
@@ -599,50 +633,12 @@ function Layout({ children }) {
           </div>
           <MotionHighlight activeValue={activeRoute} className="nav-highlight-group">
             <MotionHighlightItem value="services">
-              <NavLink
-                to="/services"
-                onClick={(e) => {
-                  setOpen(false)
-                  if (window.location.pathname === '/') {
-                    const el = document.getElementById('services')
-                    if (el) {
-                      e.preventDefault()
-                      if (window.location.hash !== '#services') {
-                        window.history.pushState(null, '', '/#services')
-                      }
-                      if (window.__lenis) {
-                        window.__lenis.scrollTo(el, { offset: -96, duration: 1.2 })
-                      } else {
-                        el.scrollIntoView({ behavior: 'smooth' })
-                      }
-                    }
-                  }
-                }}
-              >
+              <NavLink to="/services" onClick={() => setOpen(false)}>
                 Services
               </NavLink>
             </MotionHighlightItem>
             <MotionHighlightItem value="work">
-              <NavLink
-                to="/work"
-                onClick={(e) => {
-                  setOpen(false)
-                  if (window.location.pathname === '/') {
-                    const el = document.getElementById('work')
-                    if (el) {
-                      e.preventDefault()
-                      if (window.location.hash !== '#work') {
-                        window.history.pushState(null, '', '/#work')
-                      }
-                      if (window.__lenis) {
-                        window.__lenis.scrollTo(el, { offset: -32, duration: 1.2 })
-                      } else {
-                        el.scrollIntoView({ behavior: 'smooth' })
-                      }
-                    }
-                  }
-                }}
-              >
+              <NavLink to="/work" onClick={() => setOpen(false)}>
                 Work
               </NavLink>
             </MotionHighlightItem>
@@ -694,27 +690,7 @@ function Footer() {
       </div>
       <div>
         <p className="eyebrow">Explore</p>
-        <Link
-          to="/services"
-          onClick={(e) => {
-            if (window.location.pathname === '/') {
-              const el = document.getElementById('services')
-              if (el) {
-                e.preventDefault()
-                if (window.location.hash !== '#services') {
-                  window.history.pushState(null, '', '/#services')
-                }
-                if (window.__lenis) {
-                  window.__lenis.scrollTo(el, { offset: -96, duration: 1.2 })
-                } else {
-                  el.scrollIntoView({ behavior: 'smooth' })
-                }
-              }
-            }
-          }}
-        >
-          Services Hub
-        </Link>
+        <Link to="/services">Services Hub</Link>
         <Link to="/services/websites">Websites</Link>
         <Link to="/services/saas-development">SaaS Development</Link>
         <Link to="/services/mobile-app-development">Mobile Apps</Link>

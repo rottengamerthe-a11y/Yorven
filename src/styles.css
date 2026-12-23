@@ -38,7 +38,6 @@ html {
   touch-action: manipulation;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scrollbar-color: rgba(255, 255, 255, 0.22) #0a1210;
   scrollbar-width: thin;
 }
@@ -2974,9 +2973,29 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 }
 
 .calc-choice-btn small {
-  font-weight: 400;
-  opacity: 0.72;
+  font-weight: 500;
+  color: var(--mint, #0ad2a0);
   font-size: 0.78rem;
+}
+
+.calc-choice-desc {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+.calc-feature-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.calc-subnote {
+  margin: -4px 0 10px;
+  font-size: 0.82rem;
+  opacity: 0.72;
 }
 
 .calc-choice-btn.is-selected {
@@ -3414,11 +3433,11 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 
 .ic-tag {
   font: 600 11px/1.2 var(--sans);
-  color: var(--teal-soft);
+  color: #0c2420;
   background: var(--cream);
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: 4px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(12, 36, 32, 0.14);
 }
 
 .ic-footer {
