@@ -446,8 +446,8 @@ export const seoRoutes = {
     ]
   },
   '/tools/saas-mvp-calculator': {
-    title: 'SaaS MVP Cost & Timeline Calculator (2026) | Yorven',
-    description: 'Estimate your SaaS MVP budget, timeline, tech stack, and weekly milestone plan instantly. Zero login required—calibrated for 2026 fixed-scope builds.',
+    title: 'SaaS, App & Website Cost Calculator (2026) | Yorven',
+    description: 'Estimate your website, SaaS MVP, mobile app, custom CRM, or AI automation budget and timeline instantly. Zero login—2026 fixed-scope benchmarks.',
     canonical: `${SITE_URL}/tools/saas-mvp-calculator`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,

@@ -1,7 +1,7 @@
 export const SAAS_MVP_CALCULATOR_FAQS = [
   {
-    q: 'How much does a SaaS MVP realistically cost in 2026?',
-    a: 'A lean-to-standard web SaaS MVP scoped around core workflows typically falls between $2,500 and $5,500 when engineered with React, Node.js, and PostgreSQL/Supabase foundations (while product websites range $750–$3,500 and custom CRMs $2,000–$9,500). Platforms adding Flutter mobile apps ($3,000–$14,000), AI pipelines, and full V1 modules typically range up to $13,200–$17,200.'
+    q: 'How much does a website, SaaS MVP, or custom app cost in 2026?',
+    a: 'Custom business websites start at $750 (typically $1,400–$2,800 with SEO and CMS), lean-to-standard web SaaS MVPs range $2,200–$6,000, custom CRM portals range $1,800–$6,500, AI automation systems start at $1,500, and Android/iOS Flutter apps range $5,000–$9,500+ depending on features.'
   },
   {
     q: 'What usually causes SaaS MVP budgets and timelines to overrun?',

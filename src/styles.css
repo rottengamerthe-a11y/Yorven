@@ -3068,6 +3068,35 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   margin: 0;
 }
 
+.calc-included-strip {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(10, 210, 160, 0.08);
+  border: 1px solid rgba(10, 210, 160, 0.22);
+}
+
+.calc-included-title {
+  display: block;
+  font: 600 0.76rem/1.2 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mint, #0ad2a0);
+  margin-bottom: 8px;
+}
+
+.calc-included-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.calc-included-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+
 .calc-subblock h3 {
   font-size: 0.95rem;
   margin: 0 0 10px;

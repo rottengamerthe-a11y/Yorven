@@ -609,7 +609,21 @@ function Layout({ children }) {
           className="nav container"
           aria-label="Primary navigation"
         >
-          <Link className="logo" to="/" onClick={() => setOpen(false)} aria-label="Yorven Home">
+          <Link
+            className="logo"
+            to="/"
+            onClick={() => {
+              setOpen(false)
+              if (window.location.pathname === '/' && !window.location.hash) {
+                if (window.__lenis) {
+                  window.__lenis.scrollTo(0, { duration: 0.7 })
+                } else {
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }
+              }
+            }}
+            aria-label="Yorven Home"
+          >
             <YorvenWordmark className="logo-svg" width={112} height={24} />
           </Link>
         <div
@@ -2503,11 +2517,21 @@ function ServiceLandingPage() {
           >
             Start a project <ArrowUpRight size={16} />
           </Link>
-          {service.slug === 'saas-development' && (
-            <Link to="/tools/saas-mvp-calculator" className="button button-secondary cs-cta-btn">
-              Run SaaS MVP cost calculator <ArrowUpRight size={16} />
-            </Link>
-          )}
+          {(() => {
+            const calcLinks = {
+              websites: { q: 'website', label: 'Estimate website cost & timeline' },
+              'saas-development': { q: 'saas', label: 'Estimate SaaS MVP cost & timeline' },
+              'mobile-app-development': { q: 'marketplace', label: 'Estimate mobile app cost & timeline' },
+              'custom-crm-development': { q: 'crm', label: 'Estimate CRM portal cost & timeline' },
+              'ai-automation-systems': { q: 'ai', label: 'Estimate AI system cost & timeline' }
+            }
+            const link = calcLinks[service.slug]
+            return link ? (
+              <Link to={`/tools/saas-mvp-calculator?type=${link.q}`} className="button button-secondary cs-cta-btn">
+                {link.label} <ArrowUpRight size={16} />
+              </Link>
+            ) : null
+          })()}
         </div>
       </footer>
     </article>

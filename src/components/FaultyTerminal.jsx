@@ -569,20 +569,30 @@ export default function FaultyTerminal({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false
-    });
-    if (!container || !canvas || !gl) return undefined;
-    const cellShader = link(gl, CELL_FRAGMENT);
-    const mainShader = link(gl, MAIN_FRAGMENT);
-    if (!cellShader || !mainShader) return undefined;
-    const cu = cellShader.uniforms;
-    const mu = mainShader.uniforms;
-    const vao = gl.createVertexArray();
+    if (!container || !canvas) return undefined;
+
+    let cancelled = false;
+    let cleanupGl = null;
+    let initRaf = 0;
+
+    // Defer WebGL2 shader compilation until after first paint so route transitions to '/' are instant
+    const initTimer = window.setTimeout(() => {
+      initRaf = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        const gl = canvas.getContext('webgl2', {
+          alpha: true,
+          premultipliedAlpha: true,
+          antialias: false,
+          depth: false,
+          stencil: false
+        });
+        if (!gl) return;
+        const cellShader = link(gl, CELL_FRAGMENT);
+        const mainShader = link(gl, MAIN_FRAGMENT);
+        if (!cellShader || !mainShader) return;
+        const cu = cellShader.uniforms;
+        const mu = mainShader.uniforms;
+        const vao = gl.createVertexArray();
 
     const makeTexture = () => {
       const texture = gl.createTexture();
@@ -832,7 +842,7 @@ export default function FaultyTerminal({
     resize();
     wakeRef.current = wake;
 
-    return () => {
+    cleanupGl = () => {
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
@@ -850,6 +860,15 @@ export default function FaultyTerminal({
       gl.deleteProgram(cellShader.program);
       gl.deleteProgram(mainShader.program);
       if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+    };
+      });
+    }, 32);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(initTimer);
+      window.cancelAnimationFrame(initRaf);
+      cleanupGl?.();
     };
   }, []);
 
