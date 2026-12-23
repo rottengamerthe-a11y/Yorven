@@ -30,13 +30,15 @@ export const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Yorven',
+  alternateName: 'Yorven Technologies',
   url: SITE_URL,
-  logo: DEFAULT_OG_IMAGE,
+  logo: `${SITE_URL}/yorven-logo.png`,
   email: 'projects@yorven.in',
-  description: 'Independent digital product studio building websites, SaaS applications, and mobile products with fixed scopes and weekly working demos.',
+  description: 'Yorven (Yorven Technologies) is an independent software engineering studio and digital product agency serving startups and B2B businesses globally. We specialize in SaaS MVP development, custom web and mobile app development, custom CRM and internal operations portals, AI automation systems, API integrations, and high-performance product websites—delivered with fixed scope, weekly working demos, and 100% client code ownership.',
   sameAs: [
-    'https://x.com/YORVENin?s=20',
-    'https://www.instagram.com/yorven.in/'
+    'https://x.com/YORVENin',
+    'https://www.instagram.com/yorven.in/',
+    'https://play.google.com/store/apps/details?id=com.modernclasses.patna.modern_classes_patna'
   ]
 }
 
