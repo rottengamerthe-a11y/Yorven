@@ -5,6 +5,7 @@ import { Activity, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRigh
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { pageMeta, services, specialistServices, allServices, work, allProjects } from './data/site'
+import SaasMvpCalculator from './pages/SaasMvpCalculator'
 import { insights, getPublishedInsights, getInsightBySlug, INSIGHT_CATEGORIES, extractTableOfContents, calculateReadingTime } from './data/insights'
 import { InsightCard } from './components/insights/InsightCard'
 import { ArticleProse } from './components/insights/ArticleProse'
@@ -721,6 +722,7 @@ function Footer() {
         <Link to="/services/ai-automation-systems">AI Automation</Link>
         <Link to="/services/digital-products">Digital Products</Link>
         <Link to="/services/systems">Systems &amp; Scale</Link>
+        <Link to="/tools/saas-mvp-calculator">SaaS MVP Calculator</Link>
         <Link to="/work">Work</Link>
         <Link to="/insights">Insights</Link>
         <Link to="/about">About</Link>
@@ -2178,6 +2180,11 @@ function ServicesHub() {
             </Link>
           ))}
         </div>
+        <div className="lp-section-cta" style={{ marginTop: '24px' }}>
+          <Link to="/tools/saas-mvp-calculator" className="button button-secondary">
+            <span>Estimate cost &amp; timeline with our SaaS MVP Calculator</span> <ArrowUpRight size={15} />
+          </Link>
+        </div>
       </section>
 
       {/* Engineering Process: How We Build Together */}
@@ -2520,6 +2527,11 @@ function ServiceLandingPage() {
           >
             Start a project <ArrowUpRight size={16} />
           </Link>
+          {service.slug === 'saas-development' && (
+            <Link to="/tools/saas-mvp-calculator" className="button button-secondary cs-cta-btn">
+              Run SaaS MVP cost calculator <ArrowUpRight size={16} />
+            </Link>
+          )}
         </div>
       </footer>
     </article>
@@ -2825,7 +2837,12 @@ function Contact() {
         }
         const normalized = requestedType.trim().toLowerCase()
         const matched = validOptions.find(o => o.toLowerCase() === normalized) || paramAliases[normalized] || ''
-        setFormData(prev => ({ ...prev, type: matched }))
+        const requestedSummary = (params.get('summary') || '').trim().slice(0, 1200)
+        setFormData(prev => ({
+          ...prev,
+          type: matched || prev.type,
+          description: requestedSummary || prev.description
+        }))
       }
     }
   }, [])
@@ -3277,6 +3294,7 @@ export function AppRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<ServicesHub />} />
           <Route path="/services/:slug" element={<ServiceLandingPage />} />
+          <Route path="/tools/saas-mvp-calculator" element={<SaasMvpCalculator />} />
           <Route path="/work" element={<Work />} />
           <Route path="/work/proofpay-ai" element={<Navigate to="/work/payper-ai" replace />} />
           <Route path="/work/:slug" element={<CaseStudy />} />

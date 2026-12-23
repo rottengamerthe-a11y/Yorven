@@ -169,4 +169,26 @@ describe('Internal Linking & Case Study Route Verification', () => {
       assert.ok(types.includes('Service') && types.includes('FAQPage') && types.includes('BreadcrumbList'), `${route} must include Service, FAQPage, and BreadcrumbList schemas`);
     }
   });
+
+  test('SaaS MVP calculator tool route and Organization sameAs entity graph are configured', () => {
+    const toolRoute = '/tools/saas-mvp-calculator';
+    assert.ok(seoRoutes[toolRoute], `seoRoutes must define "${toolRoute}"`);
+    assert.equal(seoRoutes[toolRoute].canonical, `https://yorven.in${toolRoute}`);
+    const toolTypes = (seoRoutes[toolRoute].schema || []).map((s) => s['@type']);
+    assert.ok(
+      toolTypes.includes('WebApplication') && toolTypes.includes('FAQPage') && toolTypes.includes('BreadcrumbList'),
+      `${toolRoute} must include WebApplication, FAQPage, and BreadcrumbList schemas`
+    );
+
+    const org = (seoRoutes['/']?.schema || []).find((s) => s['@type'] === 'Organization');
+    assert.ok(org, 'Homepage schema must include Organization');
+    assert.deepEqual(org.sameAs, [
+      'https://x.com/YORVENin',
+      'https://www.instagram.com/yorven.in/',
+      'https://clutch.co/profile/yorven',
+      'https://github.com/Yorven-Technologies',
+      'https://www.crunchbase.com/organization/yorven',
+      'https://www.goodfirms.co/company/yorven'
+    ]);
+  });
 });

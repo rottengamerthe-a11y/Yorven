@@ -352,7 +352,9 @@ export const insights = [
             tokens: [
               'If you are scoping an upcoming MVP and want a fixed-scope technical plan before writing code, explore our ',
               { type: 'link', text: 'digital products discipline', href: '/services/digital-products', internal: true },
-              ' or ',
+              ', benchmark your budget in our ',
+              { type: 'link', text: 'SaaS MVP cost calculator', href: '/tools/saas-mvp-calculator', internal: true },
+              ', or ',
               { type: 'link', text: 'start a project conversation', href: '/contact?type=Web%20Application%20%2F%20SaaS%20MVP', internal: true },
               '.'
             ]

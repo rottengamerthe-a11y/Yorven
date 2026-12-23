@@ -5,6 +5,7 @@
 
 import { getPublishedInsights } from './insights.js'
 import { allServices } from './site.js'
+import { SAAS_MVP_CALCULATOR_FAQS } from './calculatorFaqs.js'
 
 function buildServiceFaqSchema(slug) {
   const svc = allServices.find((s) => s.slug === slug)
@@ -38,7 +39,10 @@ export const organizationSchema = {
   sameAs: [
     'https://x.com/YORVENin',
     'https://www.instagram.com/yorven.in/',
-    'https://play.google.com/store/apps/details?id=com.modernclasses.patna.modern_classes_patna'
+    'https://clutch.co/profile/yorven',
+    'https://github.com/Yorven-Technologies',
+    'https://www.crunchbase.com/organization/yorven',
+    'https://www.goodfirms.co/company/yorven'
   ]
 }
 
@@ -437,6 +441,52 @@ export const seoRoutes = {
             name: 'Modern Classes Patna',
             item: `${SITE_URL}/work/modern-classes`
           }
+        ]
+      }
+    ]
+  },
+  '/tools/saas-mvp-calculator': {
+    title: 'SaaS MVP Cost & Timeline Calculator (2026) | Yorven',
+    description: 'Estimate your SaaS MVP budget, timeline, tech stack, and weekly milestone plan instantly. Zero login required—calibrated for 2026 fixed-scope builds.',
+    canonical: `${SITE_URL}/tools/saas-mvp-calculator`,
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    robots: 'index, follow',
+    schema: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'SaaS MVP Cost & Timeline Calculator',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        url: `${SITE_URL}/tools/saas-mvp-calculator`,
+        description: 'Interactive SaaS MVP cost, timeline, tech stack, and milestone estimator with shareable specs.',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD'
+        },
+        provider: organizationSchema
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: SAAS_MVP_CALCULATOR_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a
+          }
+        }))
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'SaaS MVP Calculator', item: `${SITE_URL}/tools/saas-mvp-calculator` }
         ]
       }
     ]

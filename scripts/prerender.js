@@ -144,6 +144,7 @@ async function runPrerender() {
     '/insights/saas-mvp-what-to-build-first': '2026-12-22',
     '/insights/custom-software-vs-off-the-shelf': '2026-12-22',
     '/insights/what-to-consider-before-commissioning-a-web-application': '2026-12-22',
+    '/tools/saas-mvp-calculator': '2026-12-23',
     '/about': '2026-11-06',
     '/contact': '2026-11-06',
     '/privacy': '2026-11-06',
