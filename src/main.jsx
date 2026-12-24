@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { Activity, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Cpu, ExternalLink, FileCheck, FileText, HelpCircle, Layers, LayoutDashboard, List, Lock, Menu, Search, ShieldCheck, Sparkles, Terminal, Tv, X, Zap } from 'lucide-react'
+import { Activity, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, Clock, Cpu, ExternalLink, FileCheck, FileText, HelpCircle, Layers, LayoutDashboard, List, Lock, Menu, Plus, Search, ShieldCheck, Sparkles, Terminal, Tv, X, Zap } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { pageMeta, services, specialistServices, allServices, work, allProjects } from './data/site'
@@ -1678,23 +1678,18 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         </Link>
       </div>
 
-      {/* Hero: 2-Column Split (Editorial Info on Left, Phone Showcase on Right) */}
       <header className="mc-hero-grid mc-case-study-hero">
         <div className="mc-hero-editorial">
-          {/* Small neutral badge */}
-          <div className="mc-badge-row">
-            <span className="mc-badge-neutral glass-pill live">
-              <span className="status-dot" aria-hidden="true" /> Live on Google Play
-            </span>
-            <span className="mc-badge-neutral glass-pill">
-              Android Application · 2025–2026
-            </span>
-          </div>
-
           {/* Main Headline */}
           <h1 className="mc-hero-h1">
             Modern Classes — <span className="mc-lime-accent">a learning app for board &amp; competitive exams</span>
           </h1>
+          <p className="svc-hero-summary">
+            {item.subtitle || item.description}
+          </p>
+          <p className="svc-hero-meta">
+            Android Application · {item.stack}
+          </p>
 
           {/* Action Row */}
           <div className="mc-action-row">
@@ -1710,43 +1705,6 @@ function ModernClassesCaseStudy({ item, nextItem }) {
               <a href="#how-we-built-it" className="mc-secondary-link">
                 See how we built it <ArrowDown size={14} />
               </a>
-            </div>
-
-            {/* Desktop QR code */}
-            <div className="mc-desktop-qr-card" title="Scan with Android camera to open on Google Play">
-              <SafeImage
-                src={item.qrCode || '/projects/modern-classes-qr.svg'}
-                alt="Scan QR code to open Modern Classes on Google Play"
-                className="mc-qr-img"
-                width="52"
-                height="52"
-                loading="lazy"
-                aspectRatio="1 / 1"
-              />
-              <div className="mc-qr-info">
-                <strong>Scan on Android</strong>
-                <small>Instant Google Play link</small>
-              </div>
-            </div>
-          </div>
-
-          {/* 2x2 Feature Chips with Icons */}
-          <div className="mc-feature-grid" aria-label="Key app features">
-            <div className="mc-feature-chip">
-              <div className="mc-feature-chip-icon"><Tv size={16} /> <span>Live Classes</span></div>
-              <p>Streaming &amp; recorded video lectures</p>
-            </div>
-            <div className="mc-feature-chip">
-              <div className="mc-feature-chip-icon"><FileCheck size={16} /> <span>Mock Tests</span></div>
-              <p>Timed single-choice testing engine</p>
-            </div>
-            <div className="mc-feature-chip">
-              <div className="mc-feature-chip-icon"><BookOpen size={16} /> <span>Study Vault</span></div>
-              <p>Bilingual notes &amp; batch schedules</p>
-            </div>
-            <div className="mc-feature-chip">
-              <div className="mc-feature-chip-icon"><HelpCircle size={16} /> <span>Doubts Desk</span></div>
-              <p>Direct faculty resolution &amp; review</p>
             </div>
           </div>
         </div>
@@ -1817,79 +1775,37 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         </div>
       </header>
 
-      {/* 9. Section 1: Role & Stack (Requirement 9) */}
-      <section id="role-stack" className="mc-section">
-        <div className="mc-section-header">
-          <p className="eyebrow">Studio Delivery</p>
-          <h2 className="mc-section-title">Engineering Role &amp; Production Stack</h2>
-          <p className="mc-section-desc">
-            Yorven architected and shipped the complete mobile application from initial UX design to production deployment on Google Play.
-          </p>
-        </div>
-
-        <div className="mc-role-grid">
-          {(item.roleDetails || []).map((role, idx) => (
-            <div key={idx} className="mc-role-card">
-              <span className="mc-card-index">0{idx + 1}</span>
-              <h3>{role.title}</h3>
-              <p>{role.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mc-stack-box">
-          <span className="mc-stack-heading">Production Technology Stack</span>
-          <div className="mc-stack-pills">
-            {(item.stackItems || []).map((st, idx) => (
-              <div key={idx} className="mc-stack-pill">
-                <strong>{st.name}</strong>
-                <small>{st.category}</small>
-              </div>
-            ))}
+      {/* Highlights Strip */}
+      <section className="cs-highlights-strip" aria-label="Key capabilities">
+        {(item.screens || ['Live Classes', 'Mock Tests', 'Study Vault', 'Doubts Desk']).slice(0, 4).map((hl, idx) => (
+          <div key={idx} className="cs-highlight-item">
+            <Check size={15} className="sh-check" aria-hidden="true" />
+            <span>{hl}</span>
           </div>
-        </div>
+        ))}
       </section>
 
-      {/* 9. Section 2: Problem -> Solution -> Result (Requirement 9) */}
-      <section id="how-we-built-it" className="mc-section">
-        <div className="mc-section-header">
-          <p className="eyebrow">Architecture &amp; Outcomes</p>
-          <h2 className="mc-section-title">Problem &rarr; Solution &rarr; Measurable Result</h2>
-          <p className="mc-section-desc">
-            How structured software replaced chaotic messaging groups with an institutional digital classroom.
-          </p>
+      {/* Concise Narrative */}
+      <section id="how-we-built-it" className="cs-minimal-narrative" aria-label="Architecture and Outcomes">
+        <div className="cs-narrative-block">
+          <h2>The problem</h2>
+          <p>{item.narrative?.problem || item.problem}</p>
         </div>
-
-        <div className="mc-narrative-grid">
-          <div className="mc-narrative-card">
-            <div className="mc-narrative-tag tag-problem">01 / THE PROBLEM</div>
-            <h3>Fragmented Student Experience</h3>
-            <p>{item.narrative?.problem || item.problem}</p>
-          </div>
-
-          <div className="mc-narrative-card">
-            <div className="mc-narrative-tag tag-solution">02 / THE SOLUTION</div>
-            <h3>Bespoke Flutter Platform</h3>
-            <p>{item.narrative?.solution || item.approach}</p>
-          </div>
-
-          <div className="mc-narrative-card">
-            <div className="mc-narrative-tag tag-result">03 / THE RESULT</div>
-            <h3>Measurable Exam-Day Impact</h3>
-            <p>{item.narrative?.result || 'Students manage weekly tests, doubts, and enrolled batch curriculum seamlessly in one verified Android application.'}</p>
-          </div>
+        <div className="cs-narrative-block">
+          <h2>How we engineered it</h2>
+          <p>{item.narrative?.solution || item.approach}</p>
         </div>
+        {item.narrative?.result && (
+          <div className="cs-narrative-block">
+            <h2>Outcome</h2>
+            <p>{item.narrative.result}</p>
+          </div>
+        )}
       </section>
 
-      {/* 9. Section 3: App Screenshots Gallery (Requirement 9) */}
+      {/* Visual Tour */}
       <section id="screenshots" className="mc-section">
-        <div className="mc-section-header">
-          <p className="eyebrow">Visual Tour</p>
-          <h2 className="mc-section-title">Core Student Workflows</h2>
-          <p className="mc-section-desc">
-            Explore key screens delivered in the production Android build on Google Play.
-          </p>
-        </div>
+        <h2 className="svc-section-h2" style={{ marginBottom: '28px' }}>Core student workflows</h2>
 
         <div className="mc-gallery-grid">
           {screens.map((scr, idx) => (
@@ -1913,24 +1829,26 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         </div>
       </section>
 
-      {/* 9. Section 4: Related Service, Next Project & Contact CTA */}
+      {/* Related Service, Next Project & Contact CTA */}
       <footer className="cs-editorial-footer">
         {item.serviceSlug && (
-          <div className="cs-clean-caps" style={{ marginBottom: '28px' }}>
-            <span className="caps-label">Related Service &amp; Engineering Notes</span>
-            <div className="caps-row">
-              <Link to={`/services/${item.serviceSlug}`} className="caps-pill glass-pill">
-                <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
-              </Link>
-              {getPublishedInsights()
-                .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
-                .map((a) => (
-                  <Link key={a.slug} to={`/insights/${a.slug}`} className="caps-pill glass-pill">
-                    <span>{a.title}</span> <ArrowUpRight size={14} />
-                  </Link>
-                ))}
+          <section className="svc-section svc-related-links" aria-label="Related service and guides">
+            <div className="svc-link-group">
+              <span className="svc-link-label">Related service &amp; guides</span>
+              <div className="svc-link-row">
+                <Link to={`/services/${item.serviceSlug}`} className="svc-inline-link">
+                  <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
+                </Link>
+                {getPublishedInsights()
+                  .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
+                  .map((a) => (
+                    <Link key={a.slug} to={`/insights/${a.slug}`} className="svc-inline-link">
+                      <span>{a.title}</span> <ArrowUpRight size={14} />
+                    </Link>
+                  ))}
+              </div>
             </div>
-          </div>
+          </section>
         )}
 
         <div className="cs-next-row">
@@ -1981,32 +1899,15 @@ function CaseStudy() {
       </div>
 
       <article className="cs-editorial-page container">
-        {/* 1. Calm Editorial Header */}
+        {/* 1. Crisp Hero */}
         <header className="cs-editorial-header">
           <Link to="/work" className="cs-back-link">
             <ArrowLeft size={16} /> <span>Back to all work</span>
           </Link>
 
-          <div className="cs-hero-titles">
-            <div className="cs-category-row">
-              <span className="cs-meta-pill glass-pill">{item.label}</span>
-              <span className="cs-meta-pill glass-pill live">
-                <span className="status-dot" aria-hidden="true" />
-                <span>{item.badge || 'Live in Production'}</span>
-              </span>
-              <span className="cs-meta-pill glass-pill">{item.timeline || '2026'}</span>
-            </div>
-            <h1 className="cs-editorial-h1">{item.title}</h1>
-          </div>
-
-          {/* Minimal inline metadata line (uncluttered glass bar) */}
-          <div className="cs-inline-specs glass-bar" role="region" aria-label="Project Specifications">
-            <span><b>Domain</b> {item.type}</span>
-            <span className="cs-inline-specs-divider" aria-hidden="true" />
-            <span><b>Role</b> {item.role}</span>
-            <span className="cs-inline-specs-divider" aria-hidden="true" />
-            <span><b>Stack</b> {item.stack}</span>
-          </div>
+          <h1 className="cs-editorial-h1">{item.title}</h1>
+          <p className="svc-hero-summary">{item.subtitle || item.description}</p>
+          <p className="svc-hero-meta">{item.type} · {item.stack}</p>
         </header>
 
         {/* 2. Primary Focal Showcase */}
@@ -2017,53 +1918,50 @@ function CaseStudy() {
           {item.slug === 'modern-classes' && <ModernClassesShowcase item={item} />}
         </section>
 
-        {/* 3. Editorial Story: Problem & Engineering */}
-        <section className="cs-editorial-story">
-          <div className="cs-story-grid">
-            <div className="cs-story-col">
-              <span className="cs-story-num">01 / THE CHALLENGE</span>
-              <h2 className="cs-story-h2">The Opportunity & Problem</h2>
-              <p>{item.problem}</p>
+        {/* 3. Outcome / Highlights Strip */}
+        <section className="cs-highlights-strip" aria-label="Shipped capabilities">
+          {(item.screens || []).slice(0, 4).map((screen, idx) => (
+            <div key={idx} className="cs-highlight-item">
+              <Check size={15} className="sh-check" aria-hidden="true" />
+              <span>{screen}</span>
             </div>
+          ))}
+        </section>
 
-            <div className="cs-story-col">
-              <span className="cs-story-num">02 / THE ARCHITECTURE</span>
-              <h2 className="cs-story-h2">How Yorven Engineered It</h2>
-              <p>{item.approach}</p>
-            </div>
+        {/* 4. Concise Narrative */}
+        <section className="cs-minimal-narrative" aria-label="Project narrative">
+          <div className="cs-narrative-block">
+            <h2>The problem</h2>
+            <p>{item.problem}</p>
           </div>
-
-          {/* Clean Shipped Capabilities Chips */}
-          <div className="cs-clean-caps">
-            <span className="caps-label">Shipped Capabilities</span>
-            <div className="caps-row">
-              {item.screens.map((screen, idx) => (
-                <span key={idx} className="caps-pill glass-pill">{screen}</span>
-              ))}
-            </div>
+          <div className="cs-narrative-block">
+            <h2>How Yorven engineered it</h2>
+            <p>{item.approach}</p>
           </div>
         </section>
 
-        {/* 4. Related Discipline & Next Project CTA */}
+        {/* 5. Related Discipline & Next Project CTA */}
         <footer className="cs-editorial-footer">
           {(item.serviceSlug || (item.relatedInsightSlugs && item.relatedInsightSlugs.length > 0)) && (
-            <div className="cs-clean-caps" style={{ marginBottom: '28px' }}>
-              <span className="caps-label">Related Service &amp; Engineering Notes</span>
-              <div className="caps-row">
-                {item.serviceSlug && (
-                  <Link to={`/services/${item.serviceSlug}`} className="caps-pill glass-pill">
-                    <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
-                  </Link>
-                )}
-                {getPublishedInsights()
-                  .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
-                  .map((a) => (
-                    <Link key={a.slug} to={`/insights/${a.slug}`} className="caps-pill glass-pill">
-                      <span>{a.title}</span> <ArrowUpRight size={14} />
+            <section className="svc-section svc-related-links" aria-label="Related service and guides">
+              <div className="svc-link-group">
+                <span className="svc-link-label">Related service &amp; guides</span>
+                <div className="svc-link-row">
+                  {item.serviceSlug && (
+                    <Link to={`/services/${item.serviceSlug}`} className="svc-inline-link">
+                      <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
                     </Link>
-                  ))}
+                  )}
+                  {getPublishedInsights()
+                    .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
+                    .map((a) => (
+                      <Link key={a.slug} to={`/insights/${a.slug}`} className="svc-inline-link">
+                        <span>{a.title}</span> <ArrowUpRight size={14} />
+                      </Link>
+                    ))}
+                </div>
               </div>
-            </div>
+            </section>
           )}
 
           <div className="cs-next-row">
@@ -2213,6 +2111,100 @@ function ServicesHub() {
   )
 }
 
+const SERVICE_MINIMAL_META = {
+  websites: {
+    calcType: 'website',
+    ballpark: 'From $500 · 2–4 weeks',
+    summary: 'Custom React and Vite websites for founders and B2B teams outgrowing slow templates.',
+    deliverables: [
+      'Custom responsive design & layout system',
+      'Clean semantic HTML with technical SEO',
+      'Sub-second loads with zero template bloat',
+      'Analytics & launch checklist included',
+      '100% Git repository code ownership',
+    ],
+  },
+  'digital-products': {
+    calcType: 'saas',
+    ballpark: 'From $2,200 · 4–6 weeks',
+    summary: 'Full-stack SaaS MVPs, web platforms, and mobile apps shipped in weekly milestones.',
+    deliverables: [
+      'User accounts, logins & role permissions',
+      'Stripe or Razorpay subscription billing',
+      'Core product workflow & admin panel',
+      'Weekly working staging demos',
+      '100% code and cloud ownership',
+    ],
+  },
+  systems: {
+    calcType: 'ai',
+    ballpark: 'From $1,000 · 2–4 weeks',
+    summary: 'Reliable backend APIs, AI automation pipelines, and data workflows built for production scale.',
+    deliverables: [
+      'Automated AI & document workflows',
+      'REST APIs, webhooks & third-party sync',
+      'Safe guardrails, retries & error logging',
+      'Background queues & fast data storage',
+      '100% code and infrastructure ownership',
+    ],
+  },
+  'saas-development': {
+    calcType: 'saas',
+    ballpark: 'From $2,200 · 4–6 weeks',
+    summary: 'Multi-tenant SaaS MVPs and custom web apps engineered for fast launch and clean scaling.',
+    deliverables: [
+      'Multi-tenant auth & role permissions',
+      'Subscription billing & webhook handlers',
+      'Core customer workflow & admin dashboard',
+      'Weekly live demos on staging',
+      '100% Git repository code ownership',
+    ],
+  },
+  'mobile-app-development': {
+    calcType: 'marketplace',
+    ballpark: 'From $2,800 · 5–7 weeks',
+    summary: 'Cross-platform Flutter apps for Android and iOS built from one clean codebase.',
+    deliverables: [
+      'Single Flutter codebase for Android & iOS',
+      'Google Play & Apple App Store releases',
+      'Offline caching & push notifications',
+      'Camera, GPS & backend API integration',
+      '100% source code & store ownership',
+    ],
+  },
+  'custom-crm-development': {
+    calcType: 'crm',
+    ballpark: 'From $1,600 · 3–4 weeks',
+    summary: 'Custom CRMs and client portals that replace messy spreadsheets and rigid SaaS seats.',
+    deliverables: [
+      'Staff logins & custom role permissions',
+      'Tailored lead, order or job pipeline',
+      'Invoicing & daily operations dashboard',
+      'CSV / PDF report exports',
+      '100% code ownership, zero per-seat fees',
+    ],
+  },
+  'ai-automation-systems': {
+    calcType: 'ai',
+    ballpark: 'From $1,000 · 2–4 weeks',
+    summary: 'Production AI workflows for document reading, support triage, and automated operations.',
+    deliverables: [
+      'Core AI workflow (text, PDF, or vision)',
+      'Safety guardrails & reliable fallbacks',
+      'Usage logs, cost caps & human review',
+      'CRM, WhatsApp & webhook integrations',
+      '100% code and prompt ownership',
+    ],
+  },
+}
+
+const SERVICE_SHIP_STEPS = [
+  { num: '01', title: 'Scope', line: 'Lock core workflow, fixed price, and weekly plan.' },
+  { num: '02', title: 'Prototype', line: 'Approve clickable screens and live staging URL early.' },
+  { num: '03', title: 'Build & Weekly Demos', line: 'Review working software every week, never static slides.' },
+  { num: '04', title: 'Launch & Handover', line: 'Ship to production with 100% code ownership.' },
+]
+
 function ServiceLandingPage() {
   const { slug } = useParams()
   const service = allServices.find((s) => s.slug === slug)
@@ -2230,257 +2222,122 @@ function ServiceLandingPage() {
 
   const currentIndex = allServices.findIndex((s) => s.slug === slug)
   const nextService = allServices[(currentIndex + 1) % allServices.length]
-  const visualNumber = service.number === '07' ? '03' : ['04', '05', '06'].includes(service.number) ? '02' : service.number
   const relatedCaseStudies = allProjects.filter((w) => (service.caseStudySlugs || []).includes(w.slug))
   const relatedInsights = getPublishedInsights().filter((a) => (service.relatedInsightSlugs || []).includes(a.slug))
+  const meta = SERVICE_MINIMAL_META[service.slug] || {
+    calcType: 'saas',
+    ballpark: `Typical · ${service.timeline}`,
+    summary: service.text,
+    deliverables: (service.deliverableList || []).slice(0, 5),
+  }
 
   return (
-    <article className="service-page container">
-      {/* 1. Header & Breadcrumb Navigation */}
-      <header className="service-page-header">
+    <article className="service-page container svc-minimal-page">
+      {/* 1. Clean Hero */}
+      <header className="svc-hero">
         <Link to="/services" className="cs-back-link">
           <ArrowLeft size={16} /> <span>Back to all services</span>
         </Link>
 
-        <div className="service-hero-titles">
-          <div className="cs-category-row">
-            <span className="cs-meta-pill">Service {service.number}</span>
-            <span className="cs-meta-pill">{service.tags.join(' · ')}</span>
-            <span className="cs-meta-pill">Typical: {service.timeline}</span>
-          </div>
-          <h1 className="service-editorial-h1">{service.heroTitle || service.title}</h1>
-        </div>
+        <h1 className="service-editorial-h1">{service.heroTitle || service.title}</h1>
+        <p className="svc-hero-summary">{meta.summary}</p>
+        <p className="svc-hero-meta">{meta.ballpark}</p>
 
-        {/* Inline Specs Strip */}
-        <div className="cs-inline-specs">
-          <span><b>Discipline</b> {service.title}</span>
-          <span><b>Delivery window</b> {service.timeline}</span>
-          <span><b>Core stack</b> {service.tech}</span>
-          <span><b>Engagement</b> Fixed-scope or milestone sprints</span>
+        <div className="svc-hero-actions">
+          <Link to={`/tools/saas-mvp-calculator?type=${meta.calcType}`} className="button button-green">
+            Estimate cost <ArrowUpRight size={16} />
+          </Link>
+          <Link
+            to={`/contact?type=${encodeURIComponent(service.contactType || service.title)}`}
+            className="button button-secondary"
+          >
+            Start a project <ArrowUpRight size={16} />
+          </Link>
         </div>
       </header>
 
-      {/* 2. Visual Capability Showcase */}
-      <section className="service-focal-showcase" aria-label={`${service.title} Capability Preview`}>
-        <div className="service-visual-stage">
-          <ServiceVisual number={visualNumber} />
+      {/* 2. What You Get (Asymmetric 35% / 65% Split) */}
+      <section className="svc-section svc-included-split" aria-label="What's included">
+        <div className="svc-split-left">
+          <h2 className="svc-section-h2">What&apos;s included</h2>
+          <p className="svc-split-note">Fixed scope. 100% code ownership.</p>
         </div>
+        <ul className="svc-included-rows">
+          {meta.deliverables.map((item, idx) => (
+            <li key={idx}>
+              <Check size={16} className="sh-check" aria-hidden="true" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 3. Editorial Story: Who It's For, The Problem & Our Engineering Approach */}
-      <section className="service-editorial-story">
-        {service.whoItsFor && (
-          <div className="service-who-block" style={{ marginBottom: '28px' }}>
-            <span className="cs-story-num">WHO IT IS FOR</span>
-            <p className="body-copy">{service.whoItsFor}</p>
-          </div>
-        )}
-        <div className="cs-story-grid">
-          <div className="cs-story-col">
-            <span className="cs-story-num">01 / THE CHALLENGE</span>
-            <h2 className="cs-story-h2">Why standard execution falls short</h2>
-            <p>{service.challenge}</p>
-          </div>
-          <div className="cs-story-col">
-            <span className="cs-story-num">02 / OUR APPROACH</span>
-            <h2 className="cs-story-h2">How Yorven engineers it</h2>
-            <p>{service.approach}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 3b. Problems Solved & Delivery Process */}
-      {(service.problemsSolved?.length > 0 || service.process?.length > 0) && (
-        <section className="service-editorial-story" aria-label="Problems Solved and Delivery Process">
-          <div className="cs-story-grid">
-            {service.problemsSolved?.length > 0 && (
-              <div className="cs-story-col">
-                <span className="cs-story-num">PROBLEMS WE SOLVE</span>
-                <h2 className="cs-story-h2">Common bottlenecks addressed</h2>
-                <ul className="sh-deliv-list">
-                  {service.problemsSolved.map((prob, idx) => (
-                    <li key={idx}>
-                      <Check size={14} className="sh-check" />
-                      <span>{prob}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {service.process?.length > 0 && (
-              <div className="cs-story-col">
-                <span className="cs-story-num">ENGINEERING &amp; DELIVERY</span>
-                <h2 className="cs-story-h2">How milestones progress</h2>
-                <ul className="sh-deliv-list">
-                  {service.process.map((step, idx) => (
-                    <li key={idx}>
-                      <span className="sd-num">0{idx + 1}</span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* 4. What We Ship: Detailed Deliverables Checklist */}
-      <section className="service-deliverables-block" aria-label="Deliverables & Specifications">
-        <span className="eyebrow">Specifications</span>
-        <h2 className="service-section-h2">What we engineer and ship</h2>
-        <div className="service-deliverables-grid">
-          {(service.deliverableList || []).map((item, idx) => (
-            <div key={idx} className="service-deliv-card">
-              <div className="sd-card-header">
-                <Check size={16} className="sd-icon" />
-                <span className="sd-num">0{idx + 1}</span>
-              </div>
-              <p className="sd-text">{item}</p>
+      {/* 3. How It Ships (4-Step Horizontal Strip) */}
+      <section className="svc-section" aria-label="How it ships">
+        <h2 className="svc-section-h2">How it ships</h2>
+        <div className="svc-steps-strip">
+          {SERVICE_SHIP_STEPS.map((st) => (
+            <div key={st.num} className="svc-step-item">
+              <span className="svc-step-num">{st.num}</span>
+              <h3 className="svc-step-title">{st.title}</h3>
+              <p className="svc-step-line">{st.line}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4b. Specialist Practice Links (when present on parent disciplines) */}
-      {service.specialistLinks?.length > 0 && (
-        <section className="service-evidence-block" aria-label="Specialist Service Pages">
-          <span className="eyebrow">Specialist Practices</span>
-          <h2 className="service-section-h2">Explore dedicated engagement tracks</h2>
-          <div className="service-evidence-grid">
-            {service.specialistLinks.map((sp) => (
-              <Link key={sp.slug} to={`/services/${sp.slug}`} className="service-evidence-card">
-                <h3 className="sec-title">{sp.title}</h3>
-                <p className="sec-desc">{sp.summary}</p>
-                <div className="sec-meta-row">
-                  <span>Dedicated capability page</span>
-                  <span className="sec-cta">Explore <ArrowUpRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 4c. Comparison Table */}
-      {service.comparison && (
-        <section className="service-deliverables-block" aria-label={service.comparison.heading}>
-          <span className="eyebrow">{service.comparison.eyebrow || 'Comparison'}</span>
-          <h2 className="service-section-h2">{service.comparison.heading}</h2>
-          <div className="service-comparison-wrap">
-            <table className="service-comparison-table">
-              <thead>
-                <tr>
-                  {service.comparison.columns.map((col, idx) => (
-                    <th key={idx} scope="col">{col}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {service.comparison.rows.map((row, rIdx) => (
-                  <tr key={rIdx}>
-                    {row.map((cell, cIdx) => (
-                      cIdx === 0
-                        ? <th key={cIdx} scope="row">{cell}</th>
-                        : <td key={cIdx}>{cell}</td>
-                    ))}
-                  </tr>
+      {/* Quiet Related Links (Preserves all internal links without card walls) */}
+      {(service.specialistLinks?.length > 0 || relatedCaseStudies.length > 0 || relatedInsights.length > 0) && (
+        <section className="svc-section svc-related-links" aria-label="Related work and reading">
+          {service.specialistLinks?.length > 0 && (
+            <div className="svc-link-group">
+              <span className="svc-link-label">Specialist tracks</span>
+              <div className="svc-link-row">
+                {service.specialistLinks.map((sp) => (
+                  <Link key={sp.slug} to={`/services/${sp.slug}`} className="svc-inline-link">
+                    <span>{sp.title}</span> <ArrowUpRight size={14} />
+                  </Link>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      {/* 5. Production Evidence: Case Studies */}
-      <section className="service-evidence-block" aria-label="Related Production Case Studies">
-        <span className="eyebrow">Track Record</span>
-        <h2 className="service-section-h2">Applied in production software</h2>
-        {relatedCaseStudies.length > 0 ? (
-          <div className="service-evidence-grid">
-            {relatedCaseStudies.map((cs) => (
-              <Link key={cs.slug} to={`/work/${cs.slug}`} className="service-evidence-card">
-                <div className="sec-top">
-                  <span className="cs-meta-pill">{cs.label}</span>
-                  <span className="cs-meta-pill live">● {cs.badge || 'Live'}</span>
-                </div>
-                <h3 className="sec-title">{cs.title}</h3>
-                <p className="sec-desc">{cs.subtitle || cs.description}</p>
-                <div className="sec-meta-row">
-                  <span><b>Domain:</b> {cs.type}</span>
-                  <span className="sec-cta">View case study <ArrowUpRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="service-evidence-fallback">
-            <p className="body-copy">
-              Our websites are engineered to the same exacting standards as our flagship SaaS and mobile products:
-              semantic HTML, responsive layout systems, zero layout shifts, accessible motion, and resilient component structures.
-              Explore our engineering across our published product case studies:
-            </p>
-            <div className="service-evidence-grid">
-              {work.slice(0, 2).map((cs) => (
-                <Link key={cs.slug} to={`/work/${cs.slug}`} className="service-evidence-card">
-                  <div className="sec-top">
-                    <span className="cs-meta-pill">{cs.label}</span>
-                    <span className="cs-meta-pill live">● {cs.badge || 'Live'}</span>
-                  </div>
-                  <h3 className="sec-title">{cs.title}</h3>
-                  <p className="sec-desc">{cs.subtitle || cs.description}</p>
-                  <div className="sec-meta-row">
-                    <span><b>Domain:</b> {cs.type}</span>
-                    <span className="sec-cta">View case study <ArrowUpRight size={14} /></span>
-                  </div>
+              </div>
+            </div>
+          )}
+          <div className="svc-link-group">
+            <span className="svc-link-label">Production work &amp; guides</span>
+            <div className="svc-link-row">
+              {(relatedCaseStudies.length > 0 ? relatedCaseStudies : work.slice(0, 2)).map((cs) => (
+                <Link key={cs.slug} to={`/work/${cs.slug}`} className="svc-inline-link">
+                  <span>{cs.title}</span> <ArrowUpRight size={14} />
+                </Link>
+              ))}
+              {relatedInsights.map((art) => (
+                <Link key={art.slug} to={`/insights/${art.slug}`} className="svc-inline-link">
+                  <span>{art.title}</span> <ArrowUpRight size={14} />
                 </Link>
               ))}
             </div>
           </div>
-        )}
-      </section>
-
-      {/* 5b. Related Engineering Insights */}
-      {relatedInsights.length > 0 && (
-        <section className="service-evidence-block" aria-label="Related Engineering Insights">
-          <span className="eyebrow">Insights</span>
-          <h2 className="service-section-h2">Further technical reading</h2>
-          <div className="service-evidence-grid">
-            {relatedInsights.map((art) => (
-              <Link key={art.slug} to={`/insights/${art.slug}`} className="service-evidence-card">
-                <div className="sec-top">
-                  <span className="cs-meta-pill">{art.category}</span>
-                  <span className="cs-meta-pill">{calculateReadingTime(art.sections)}</span>
-                </div>
-                <h3 className="sec-title">{art.title}</h3>
-                <p className="sec-desc">{art.excerpt}</p>
-                <div className="sec-meta-row">
-                  <span><b>Published:</b> {art.publishedAt}</span>
-                  <span className="sec-cta">Read article <ArrowUpRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
-          </div>
         </section>
       )}
 
-      {/* 5c. Service FAQs */}
+      {/* 4. Single-Column Interactive FAQ Accordion */}
       {service.faqs?.length > 0 && (
-        <section className="service-deliverables-block" aria-label={`${service.title} Frequently Asked Questions`}>
-          <span className="eyebrow">FAQ</span>
-          <h2 className="service-section-h2">Common questions before starting</h2>
-          <div className="service-deliverables-grid">
+        <section className="svc-section" aria-label={`${service.title} Frequently Asked Questions`}>
+          <h2 className="svc-section-h2" style={{ marginBottom: '24px' }}>Common questions</h2>
+          <div className="calc-faq-list">
             {service.faqs.map((faq, idx) => (
-              <div key={idx} className="service-deliv-card">
-                <h3 className="sec-title" style={{ fontSize: '1.05rem', marginBottom: '8px' }}>{faq.q}</h3>
-                <p className="sd-text">{faq.a}</p>
-              </div>
+              <details key={idx} className="calc-faq-item">
+                <summary>
+                  <span>{faq.q}</span>
+                  <Plus size={18} className="calc-acc-icon" aria-hidden="true" />
+                </summary>
+                <p>{faq.a}</p>
+              </details>
             ))}
           </div>
         </section>
       )}
 
-      {/* 6. Footer Navigation & Contact CTA */}
+      {/* Minimal Footer Navigation & CTA Banner */}
       <footer className="service-page-footer">
         <div className="cs-next-row">
           <span className="next-label">Next Discipline</span>
@@ -2499,21 +2356,6 @@ function ServiceLandingPage() {
           >
             Start a project <ArrowUpRight size={16} />
           </Link>
-          {(() => {
-            const calcLinks = {
-              websites: { q: 'website', label: 'Estimate website cost & timeline' },
-              'saas-development': { q: 'saas', label: 'Estimate SaaS MVP cost & timeline' },
-              'mobile-app-development': { q: 'marketplace', label: 'Estimate mobile app cost & timeline' },
-              'custom-crm-development': { q: 'crm', label: 'Estimate CRM portal cost & timeline' },
-              'ai-automation-systems': { q: 'ai', label: 'Estimate AI system cost & timeline' }
-            }
-            const link = calcLinks[service.slug]
-            return link ? (
-              <Link to={`/tools/saas-mvp-calculator?type=${link.q}`} className="button button-secondary cs-cta-btn">
-                {link.label} <ArrowUpRight size={16} />
-              </Link>
-            ) : null
-          })()}
         </div>
       </footer>
     </article>
@@ -2670,29 +2512,19 @@ function InsightArticle() {
 
   return (
     <article className="insight-article-page container">
-      {/* 1. Calm Editorial Header */}
+      {/* 1. Apple-Clean Editorial Header */}
       <header className="insight-article-header">
         <Link to="/insights" className="cs-back-link">
           <ArrowLeft size={16} /> <span>Back to all insights</span>
         </Link>
 
         <div className="insight-hero-titles">
-          <div className="cs-category-row">
-            <span className="cs-meta-pill">{article.category}</span>
-            <span className="cs-meta-pill"><Clock size={11} aria-hidden="true" /> {readingTime}</span>
-            <time dateTime={article.publishedAt} className="cs-meta-pill">{article.publishedAt}</time>
-          </div>
+          <p className="eyebrow">{article.category}</p>
           <h1 className="insight-article-h1">{article.title}</h1>
-        </div>
-
-        {/* Minimal inline metadata line */}
-        <div className="cs-inline-specs">
-          <span><b>Topic</b> {article.category}</span>
-          <span><b>Published</b> {article.publishedAt}</span>
-          {article.author && article.author.name && (
-            <span><b>Author</b> {article.author.name}</span>
-          )}
-          <span><b>Tags</b> {article.tags.join(' · ')}</span>
+          <p className="svc-hero-meta">
+            {readingTime}  ·  {article.publishedAt}
+            {article.author?.name ? `  ·  ${article.author.name}` : ''}
+          </p>
         </div>
       </header>
 
@@ -2709,39 +2541,23 @@ function InsightArticle() {
         </div>
       </div>
 
-      {/* 3. Related Capabilities & Evidence (Conditional) */}
+      {/* 3. Related Capabilities & Evidence (Quiet Hairline Links) */}
       {(relatedServices.length > 0 || relatedCaseStudies.length > 0) && (
-        <section className="insight-related-section" aria-label="Related Studio Capabilities">
-          <span className="eyebrow">Applied Engineering</span>
-          <h2 className="insight-section-h2">Related capabilities &amp; work</h2>
-          <div className="insight-related-grid">
-            {relatedServices.map(svc => (
-              <Link key={svc.slug} to={`/services/${svc.slug}`} className="service-evidence-card">
-                <div className="sec-top">
-                  <span className="cs-meta-pill">Service {svc.number}</span>
-                </div>
-                <h3 className="sec-title">{svc.title}</h3>
-                <p className="sec-desc">{svc.text}</p>
-                <div className="sec-meta-row">
-                  <span>Explore service</span>
-                  <span className="sec-cta"><ArrowUpRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
-            {relatedCaseStudies.map(cs => (
-              <Link key={cs.slug} to={`/work/${cs.slug}`} className="service-evidence-card">
-                <div className="sec-top">
-                  <span className="cs-meta-pill">{cs.label}</span>
-                  <span className="cs-meta-pill live">● Live</span>
-                </div>
-                <h3 className="sec-title">{cs.title}</h3>
-                <p className="sec-desc">{cs.subtitle || cs.description}</p>
-                <div className="sec-meta-row">
-                  <span>View case study</span>
-                  <span className="sec-cta"><ArrowUpRight size={14} /></span>
-                </div>
-              </Link>
-            ))}
+        <section className="svc-section svc-related-links" aria-label="Related Studio Capabilities">
+          <div className="svc-link-group">
+            <span className="svc-link-label">Related capabilities &amp; work</span>
+            <div className="svc-link-row">
+              {relatedServices.map(svc => (
+                <Link key={svc.slug} to={`/services/${svc.slug}`} className="svc-inline-link">
+                  <span>{svc.title}</span> <ArrowUpRight size={14} />
+                </Link>
+              ))}
+              {relatedCaseStudies.map(cs => (
+                <Link key={cs.slug} to={`/work/${cs.slug}`} className="svc-inline-link">
+                  <span>{cs.title}</span> <ArrowUpRight size={14} />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}
