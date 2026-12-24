@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy, FileText, Share2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy, FileText, Plus, Share2 } from 'lucide-react'
 import { SAAS_MVP_CALCULATOR_FAQS } from '../data/calculatorFaqs.js'
 
 export { SAAS_MVP_CALCULATOR_FAQS }
@@ -611,14 +611,9 @@ export default function SaasMvpCalculator() {
         </Link>
 
         <div className="service-hero-titles">
-          <div className="cs-category-row">
-            <span className="cs-meta-pill">Free Project Estimator</span>
-            <span className="cs-meta-pill">Zero Login</span>
-            <span className="cs-meta-pill">2026 Fixed-Price Benchmarks</span>
-          </div>
           <h1 className="service-editorial-h1">Website, App &amp; SaaS Cost Calculator</h1>
           <p className="service-editorial-sub">
-            Pick what you want to build, choose your setup, and add any optional extras—every base price already covers all essentials.
+            Fixed-price estimates. Essentials included.
           </p>
         </div>
       </header>
@@ -627,7 +622,7 @@ export default function SaasMvpCalculator() {
         {/* Left: Dynamic 3-Step Controls */}
         <div className="saas-calc-controls">
           <div className="calc-group">
-            <span className="cs-story-num">01 / WHAT ARE YOU LOOKING TO BUILD?</span>
+            <span className="cs-story-num">01 / WHAT ARE YOU BUILDING?</span>
             <div className="calc-option-grid">
               {PRODUCT_ORDER.map((id) => {
                 const item = PRODUCT_CONFIGS[id]
@@ -640,7 +635,6 @@ export default function SaasMvpCalculator() {
                     aria-pressed={productType === item.id}
                   >
                     <span className="calc-choice-title">{item.label}</span>
-                    <span className="calc-choice-desc">{item.desc}</span>
                     <small>From {usd.format(item.baseCost)}</small>
                   </button>
                 )
@@ -660,11 +654,8 @@ export default function SaasMvpCalculator() {
                   aria-pressed={platform === item.id}
                 >
                   <span className="calc-choice-title">{item.label}</span>
-                  <span className="calc-choice-desc">{item.desc}</span>
                   <small>
-                    {item.costAdd === 0
-                      ? 'Included'
-                      : `+${usd.format(item.costAdd)} · +${item.weeksAdd} wk${item.weeksAdd === 1 ? '' : 's'}`}
+                    {item.costAdd === 0 ? 'Included' : `+${usd.format(item.costAdd)}`}
                   </small>
                 </button>
               ))}
@@ -672,8 +663,8 @@ export default function SaasMvpCalculator() {
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">03 / OPTIONAL EXTRAS — SKIP IF NOT NEEDED</span>
-            <div className="calc-feature-list">
+            <span className="cs-story-num">03 / OPTIONAL EXTRAS</span>
+            <div className="calc-feature-grid">
               {activeConfig.step3Options.map((feat) => {
                 const checked = selectedFeatures.includes(feat.id)
                 return (
@@ -688,13 +679,8 @@ export default function SaasMvpCalculator() {
                     <span className={`calc-check-box ${checked ? 'is-checked' : ''}`} aria-hidden="true">
                       {checked && <Check size={14} strokeWidth={2.75} />}
                     </span>
-                    <span className="calc-feature-text">
-                      <span className="calc-feature-name">{feat.label}</span>
-                      <span className="calc-choice-desc">{feat.desc}</span>
-                    </span>
-                    <span className="calc-feature-weight">
-                      +{usd.format(feat.cost)} · +{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''}
-                    </span>
+                    <span className="calc-feature-name">{feat.label}</span>
+                    <span className="calc-feature-weight">+{usd.format(feat.cost)}</span>
                   </button>
                 )
               })}
@@ -717,25 +703,19 @@ export default function SaasMvpCalculator() {
               </div>
             </div>
 
-            {/* Itemized Price Breakdown */}
-            <div className="calc-breakdown-box">
-              <span className="calc-breakdown-title">How Your Estimate Is Calculated</span>
+            {/* Minimalist Hairline Breakdown */}
+            <div className="calc-breakdown-plain">
               <ul className="calc-breakdown-list">
                 <li>
                   <span>{activeConfig.baseTitle} ({activeConfig.baseWeeks} wks)</span>
                   <strong>{usd.format(activeConfig.baseCost)}</strong>
                 </li>
-                <li>
-                  <span>
-                    {estimate.platObj.label}
-                    {estimate.platObj.weeksAdd > 0 ? ` (+${estimate.platObj.weeksAdd} wks)` : ''}
-                  </span>
-                  <strong>
-                    {estimate.platObj.costAdd === 0
-                      ? 'Included ($0)'
-                      : `+${usd.format(estimate.platObj.costAdd)}`}
-                  </strong>
-                </li>
+                {estimate.platObj.costAdd > 0 && (
+                  <li>
+                    <span>{estimate.platObj.label} (+{estimate.platObj.weeksAdd} wks)</span>
+                    <strong>+{usd.format(estimate.platObj.costAdd)}</strong>
+                  </li>
+                )}
                 {estimate.activeFeatureObjs.map((feat) => (
                   <li key={feat.id}>
                     <span>{feat.label} (+{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''})</span>
@@ -743,116 +723,117 @@ export default function SaasMvpCalculator() {
                   </li>
                 ))}
                 <li className="calc-breakdown-total">
-                  <span>Estimated Midpoint ({usd.format(estimate.studioMidCost)}) → Fixed-Scope Range (-10% / +12%)</span>
+                  <span>Midpoint ({usd.format(estimate.studioMidCost)}) → Fixed-Scope Range</span>
                   <strong>{estimate.displayRange}</strong>
                 </li>
               </ul>
             </div>
 
-            <div className="calc-included-strip">
-              <span className="calc-included-title">Already Included in Your Base Price</span>
-              <div className="calc-included-list">
-                {activeConfig.includedInBase.map((item) => (
-                  <span key={item} className="calc-included-item">
-                    <Check size={14} className="sh-check" />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="calc-subblock">
-              <h3>How We Build It (Tech Stack)</h3>
-              <p className="calc-subnote">Modern, reliable tools with zero lock-in</p>
-              <div className="caps-row">
-                {estimate.stack.map((tech) => (
-                  <span key={tech} className="caps-pill glass-pill">{tech}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="calc-subblock">
-              <h3>Milestone Breakdown</h3>
-              <ul className="sh-deliv-list">
-                {estimate.milestones.map((ms) => (
-                  <li key={ms.window}>
-                    <Check size={14} className="sh-check" />
-                    <span><b>{ms.window} — {ms.title}:</b> {ms.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="calc-subblock">
-              <h3>How Yorven Compares</h3>
-              <p className="calc-subnote">
-                {productType === 'website'
-                  ? 'Same website with a traditional agency vs. DIY templates'
-                  : 'Same project with an hourly agency or full-time staff'}
-              </p>
-              <div className="service-comparison-wrap">
-                <table className="service-comparison-table">
-                  <thead>
-                    <tr>
-                      <th>Option</th>
-                      <th>Est. Cost</th>
-                      <th>First Working Version</th>
-                      <th>Ownership &amp; Billing</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Yorven (Fixed Price)</th>
-                      <td data-label="Est. Cost">{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
-                      <td data-label="First Working Version">Week 1</td>
-                      <td data-label="Ownership & Billing">You own 100% of the code</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Typical Hourly Agency</th>
-                      <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
-                      <td data-label="First Working Version">Weeks 4–6</td>
-                      <td data-label="Ownership & Billing">Billed by the hour (costs can grow)</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">{productType === 'website' ? 'DIY Templates (Wix / Webflow)' : 'Hiring Full-Time Staff (2 Developers)'}</th>
-                      <td data-label="Est. Cost">{productType === 'website' ? 'Ongoing monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
-                      <td data-label="First Working Version">{productType === 'website' ? 'Harder to customize & rank' : 'Weeks 6–10+'}</td>
-                      <td data-label="Ownership & Billing">{productType === 'website' ? 'Template limits & monthly subscriptions' : 'Monthly salaries + weeks spent hiring'}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="calc-utility-actions">
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => handleCopy('link', shareUrl)}
-              >
-                <Share2 size={15} />
-                <span>{copiedState === 'link' ? 'Shareable link copied' : 'Copy shareable link'}</span>
-              </button>
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => handleCopy('md', markdownSpec)}
-              >
-                <Copy size={15} />
-                <span>{copiedState === 'md' ? 'Markdown spec copied' : 'Copy Markdown spec'}</span>
-              </button>
-            </div>
-
             <div className="calc-primary-cta">
               <Link to={contactHref} className="button button-green cs-cta-btn">
-                Lock this scope with Yorven <ArrowUpRight size={16} />
+                Lock this scope <ArrowUpRight size={16} />
               </Link>
-              <div className="calc-inline-links">
-                <Link to={activeConfig.serviceLink}>{activeConfig.serviceLabel}</Link>
-                <Link to="/work/payper-ai">PayperAI case study</Link>
-                <Link to="/insights/saas-mvp-what-to-build-first">What to build first</Link>
+              <div className="calc-text-actions">
+                <button type="button" onClick={() => handleCopy('link', shareUrl)}>
+                  <Share2 size={14} />
+                  <span>{copiedState === 'link' ? 'Link copied' : 'Copy link'}</span>
+                </button>
+                <span aria-hidden="true">·</span>
+                <button type="button" onClick={() => handleCopy('md', markdownSpec)}>
+                  <Copy size={14} />
+                  <span>{copiedState === 'md' ? 'Spec copied' : 'Copy spec'}</span>
+                </button>
               </div>
             </div>
+
+            {/* 3 Minimal Collapsible Accordions (closed by default, in DOM for SEO) */}
+            <div className="calc-accordions">
+              <details className="calc-details">
+                <summary>
+                  <span>Included in base price ({activeConfig.includedInBase.length})</span>
+                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
+                </summary>
+                <div className="calc-details-body">
+                  <div className="calc-included-list">
+                    {activeConfig.includedInBase.map((item) => (
+                      <span key={item} className="calc-included-item">
+                        <Check size={14} className="sh-check" />
+                        <span>{item}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </details>
+
+              <details className="calc-details">
+                <summary>
+                  <span>Milestones &amp; tech stack</span>
+                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
+                </summary>
+                <div className="calc-details-body">
+                  <div className="caps-row" style={{ marginBottom: '1rem' }}>
+                    {estimate.stack.map((tech) => (
+                      <span key={tech} className="caps-pill glass-pill">{tech}</span>
+                    ))}
+                  </div>
+                  <ul className="sh-deliv-list">
+                    {estimate.milestones.map((ms) => (
+                      <li key={ms.window}>
+                        <Check size={14} className="sh-check" />
+                        <span><b>{ms.window} — {ms.title}:</b> {ms.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+
+              <details className="calc-details">
+                <summary>
+                  <span>How Yorven compares to agencies</span>
+                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
+                </summary>
+                <div className="calc-details-body">
+                  <div className="service-comparison-wrap">
+                    <table className="service-comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Option</th>
+                          <th>Est. Cost</th>
+                          <th>First Version</th>
+                          <th>Ownership</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Yorven (Fixed Price)</th>
+                          <td data-label="Est. Cost">{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
+                          <td data-label="First Version">Week 1</td>
+                          <td data-label="Ownership">100% yours</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Hourly Agency</th>
+                          <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
+                          <td data-label="First Version">Weeks 4–6</td>
+                          <td data-label="Ownership">Hourly billing</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">{productType === 'website' ? 'DIY Templates' : 'In-House (2 Devs)'}</th>
+                          <td data-label="Est. Cost">{productType === 'website' ? 'Monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
+                          <td data-label="First Version">{productType === 'website' ? 'Template limits' : 'Weeks 6–10+'}</td>
+                          <td data-label="Ownership">{productType === 'website' ? 'Platform lock-in' : 'Salaries + hiring'}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div className="calc-card-foot-links">
+            <Link to={activeConfig.serviceLink}>{activeConfig.serviceLabel}</Link>
+            <Link to="/work/payper-ai">PayperAI case study</Link>
+            <Link to="/insights/saas-mvp-what-to-build-first">What to build first</Link>
           </div>
         </aside>
       </section>
@@ -912,16 +893,19 @@ export default function SaasMvpCalculator() {
         </div>
       </section>
 
-      {/* 5 Buyer FAQs */}
+      {/* 5 Buyer FAQs — Minimal Single-Column Accordion */}
       <section className="service-deliverables-block" aria-label="Project Cost Calculator FAQs">
         <span className="eyebrow">FAQ</span>
         <h2 className="service-section-h2">Common budgeting &amp; scoping questions</h2>
-        <div className="service-deliverables-grid">
+        <div className="calc-faq-list">
           {SAAS_MVP_CALCULATOR_FAQS.map((faq, idx) => (
-            <div key={idx} className="service-deliv-card">
-              <h3 className="sec-title" style={{ fontSize: '1.05rem', marginBottom: '8px' }}>{faq.q}</h3>
-              <p className="sd-text">{faq.a}</p>
-            </div>
+            <details key={idx} className="calc-faq-item">
+              <summary>
+                <span>{faq.q}</span>
+                <Plus size={18} className="calc-acc-icon" aria-hidden="true" />
+              </summary>
+              <p>{faq.a}</p>
+            </details>
           ))}
         </div>
       </section>
@@ -930,9 +914,6 @@ export default function SaasMvpCalculator() {
         <div className="cs-contact-banner">
           <div>
             <h2>Need a fixed-price written plan for your project?</h2>
-            <p className="body-copy">
-              Share your goals and receive a clear milestone breakdown, timeline, and fixed USD quote before writing code.
-            </p>
           </div>
           <Link to={contactHref} className="button button-green cs-cta-btn">
             <FileText size={16} /> Book a scoping call <ArrowUpRight size={16} />

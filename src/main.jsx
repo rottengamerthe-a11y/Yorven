@@ -1949,9 +1949,6 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         <div className="cs-contact-banner">
           <div>
             <h2>Have an ambitious mobile learning product to build?</h2>
-            <p className="body-copy">
-              We partner with founders and institutions to engineer production software with craft, speed, and client code ownership.
-            </p>
           </div>
           <Link to="/contact" className="button button-lime cs-cta-btn">
             Start a project <ArrowUpRight size={16} />
@@ -2086,7 +2083,6 @@ function CaseStudy() {
           <div className="cs-contact-banner">
             <div>
               <h2>Have something ambitious to build?</h2>
-              <p className="body-copy">We partner with founders and product teams to engineer production software with craft and care.</p>
             </div>
             <Link to="/contact" className="button button-green cs-cta-btn">
               Start a project <ArrowUpRight size={16} />
@@ -2115,47 +2111,45 @@ function ServicesHub() {
       {/* 3 Core Discipline Cards */}
       <section className="services-hub-grid" aria-label="Core Services">
         {services.map((svc) => {
-          const Icon = svc.icon || Layers
+          const shortDeliverables = {
+            websites: [
+              'Custom responsive design',
+              'Technical SEO & fast loads',
+              '100% code ownership',
+            ],
+            'digital-products': [
+              'Full-stack web & mobile apps',
+              'Auth, billing & admin panels',
+              'Weekly working demos',
+            ],
+            systems: [
+              'AI & workflow automation',
+              'APIs, webhooks & data pipelines',
+              'Resilient cloud architecture',
+            ],
+          }[svc.slug] || (svc.deliverableList || []).slice(0, 3)
+
           return (
             <article key={svc.slug} className="service-hub-card">
               <div className="sh-card-top">
                 <span className="sh-number">{svc.number}</span>
-                <span className="sh-icon-box"><Icon size={20} strokeWidth={1.75} /></span>
+                <span className="sh-timeline">{svc.timeline}</span>
               </div>
               <h2 className="sh-card-title">{svc.title}</h2>
-              <p className="sh-card-desc">{svc.text}</p>
 
-              <div className="sh-spec-strip">
-                <div>
-                  <small>DELIVERY WINDOW</small>
-                  <strong>{svc.timeline}</strong>
-                </div>
-                <div>
-                  <small>CORE FOUNDATION</small>
-                  <strong>{svc.tech}</strong>
-                </div>
-              </div>
-
-              <div className="sh-deliverables-box">
-                <span className="sh-deliv-heading">Key Deliverables</span>
-                <ul className="sh-deliv-list">
-                  {(svc.deliverableList || []).slice(0, 4).map((item, idx) => (
-                    <li key={idx}>
-                      <Check size={14} className="sh-check" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="sh-deliv-list sh-deliv-list--minimal">
+                {shortDeliverables.map((item, idx) => (
+                  <li key={idx}>
+                    <Check size={14} className="sh-check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
               <div className="sh-card-actions">
-                <Link to={`/services/${svc.slug}`} className="button button-secondary sh-explore-btn">
+                <Link to={`/services/${svc.slug}`} className="sh-explore-link">
                   <span>Explore {svc.title.toLowerCase()}</span>
                   <ArrowUpRight size={15} />
-                </Link>
-                <Link to={`/contact?type=${encodeURIComponent(svc.contactType || svc.title)}`} className="sh-book-link">
-                  <span>Start a project</span>
-                  <ArrowRight size={13} />
                 </Link>
               </div>
             </article>
@@ -2169,17 +2163,10 @@ function ServicesHub() {
         <h2 className="service-section-h2">Dedicated engineering by product category</h2>
         <div className="service-evidence-grid">
           {specialistServices.map((svc) => (
-            <Link key={svc.slug} to={`/services/${svc.slug}`} className="service-evidence-card">
-              <div className="sec-top">
-                <span className="cs-meta-pill">Practice {svc.number}</span>
-                <span className="cs-meta-pill">Typical: {svc.timeline}</span>
-              </div>
-              <h3 className="sec-title">{svc.title}</h3>
-              <p className="sec-desc">{svc.text}</p>
-              <div className="sec-meta-row">
-                <span><b>Stack:</b> {svc.tech}</span>
-                <span className="sec-cta">Explore practice <ArrowUpRight size={14} /></span>
-              </div>
+            <Link key={svc.slug} to={`/services/${svc.slug}`} className="service-practice-tile">
+              <span className="spt-meta">{svc.number} · {svc.timeline}</span>
+              <h3 className="spt-title">{svc.title}</h3>
+              <span className="spt-cta">Explore <ArrowUpRight size={14} /></span>
             </Link>
           ))}
         </div>
@@ -2520,9 +2507,6 @@ function ServiceLandingPage() {
         <div className="cs-contact-banner">
           <div>
             <h2>Ready to discuss your {service.title.toLowerCase()} project?</h2>
-            <p className="body-copy">
-              Let's explore your requirements, architecture, and timeline with a senior studio engineer.
-            </p>
           </div>
           <Link
             to={`/contact?type=${encodeURIComponent(service.contactType || service.title)}`}
@@ -2789,7 +2773,6 @@ function InsightArticle() {
         <div className="cs-contact-banner">
           <div>
             <h2>Have something ambitious to build?</h2>
-            <p className="body-copy">We partner with founders and product teams to engineer production software with craft and care.</p>
           </div>
           <Link to="/contact" className="button button-green cs-cta-btn">
             Start a project <ArrowUpRight size={16} />
@@ -2816,8 +2799,7 @@ function About() {
     <PageShell eyebrow="A little about us" title={<>Good work starts{' '}<br /><span>with good questions</span></>}>
       <div className="about-layout">
         <div>
-          <p className="page-intro">Yorven is an independent digital product studio for businesses with something meaningful to build.</p>
-          <p className="body-copy">We believe technology should make things clearer, not more complicated. That means asking the right questions early, sweating the details, and building with enough care that the product keeps up with the people using it.</p>
+          <p className="page-intro">Yorven is an independent product studio building fast websites, SaaS apps, CRMs, and AI tools on fixed scopes.</p>
         </div>
         <div className="principles">
           {principles.map(([n, t, d]) => (

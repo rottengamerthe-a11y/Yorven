@@ -2396,6 +2396,11 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   letter-spacing: 0.08em;
 }
 
+.sh-timeline {
+  font: 600 13px/1.2 var(--sans);
+  color: var(--teal-soft);
+}
+
 .sh-icon-box {
   width: 36px;
   height: 36px;
@@ -2492,12 +2497,32 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   margin-top: 2px;
 }
 
+.sh-deliv-list--minimal {
+  margin: 18px 0 28px;
+  flex-grow: 1;
+}
+
 .sh-card-actions {
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+
+.sh-explore-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: 600 14px/1.3 var(--sans);
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.sh-explore-link:hover {
+  color: var(--green);
 }
 
 .button-secondary,
@@ -2773,6 +2798,48 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
 }
 
+.service-practice-tile {
+  background: var(--cream-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-practice-tile:hover {
+  border-color: var(--teal-soft);
+  transform: translateY(-2px);
+}
+
+.spt-meta {
+  font: 600 13px/1.3 var(--sans);
+  color: var(--teal-soft);
+  letter-spacing: 0.02em;
+}
+
+.spt-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--teal);
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.spt-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 600 14px/1.3 var(--sans);
+  color: var(--green);
+}
+
 .sec-top {
   display: flex;
   gap: 8px;
@@ -2987,18 +3054,27 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 
 /* SaaS MVP Calculator (/tools/saas-mvp-calculator) */
 .saas-calc-page {
+  padding-top: 24px;
   min-width: 0;
   max-width: 100%;
   overflow-x: clip;
   color: #f7faf9;
 }
 
+.saas-calc-page .service-page-header {
+  margin-bottom: 24px;
+}
+
+.saas-calc-page .service-hero-titles {
+  margin-bottom: 0;
+}
+
 .saas-calc-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 28px;
+  gap: 32px;
   align-items: start;
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .saas-calc-controls,
@@ -3094,24 +3170,24 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   background: rgba(10, 210, 160, 0.14);
 }
 
-.calc-feature-list {
-  display: flex;
-  flex-direction: column;
+.calc-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .calc-feature-btn {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  gap: 12px;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 10px;
   align-items: center;
   width: 100%;
   min-width: 0;
-  min-height: 56px;
-  padding: 13px 15px;
+  min-height: 54px;
+  padding: 12px 14px;
   border-radius: 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
   color: #f7faf9;
   text-align: left;
   cursor: pointer;
@@ -3184,11 +3260,158 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
   color: #7fe3c6;
 }
 
-.calc-breakdown-box {
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.calc-breakdown-plain {
+  padding-block: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-text-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: #A8BEB7;
+}
+
+.calc-text-action-btn,
+.calc-text-actions button {
+  background: none;
+  border: none;
+  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #C4D6D1;
+  font: 500 0.875rem/1.2 var(--sans);
+  cursor: pointer;
+}
+
+.calc-text-action-btn:hover,
+.calc-text-actions button:hover {
+  color: #7FE3C6;
+}
+
+.calc-accordions {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-details {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  cursor: pointer;
+  font: 600 0.92rem/1.3 var(--sans);
+  color: #F7FAF9;
+}
+
+.calc-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.calc-acc-icon {
+  flex-shrink: 0;
+  color: #A8BEB7;
+  transition: transform 0.2s ease;
+}
+
+.calc-details[open] .calc-acc-icon,
+.calc-faq-item[open] .calc-acc-icon {
+  transform: rotate(45deg);
+  color: #7FE3C6;
+}
+
+.calc-details-body {
+  padding: 0 0 16px;
+}
+
+.calc-stack-line {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  color: #A8BEB7;
+}
+
+.calc-details-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calc-details-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #E6EFEA;
+}
+
+.calc-card-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #A8BEB7;
+}
+
+.calc-card-foot-links a {
+  color: #C4D6D1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calc-card-foot-links a:hover {
+  color: #7FE3C6;
+}
+
+.calc-faq-list {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.calc-faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.calc-faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  cursor: pointer;
+  font: 600 1.05rem/1.4 var(--sans);
+  color: #F7FAF9;
+}
+
+.calc-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.calc-faq-item p {
+  margin: 0;
+  padding: 0 0 20px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #C4D6D1;
 }
 
 .calc-breakdown-title {
@@ -3364,6 +3587,7 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 
 @media (max-width: 640px) {
   .calc-option-grid,
+  .calc-feature-grid,
   .calc-kpi-pair {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3646,60 +3870,56 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 }
 
 .insight-card {
-  background: var(--cream-deep);
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.10);
   border-radius: 12px;
-  padding: 32px;
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
-  transition: border-color .2s, transform .2s, box-shadow .2s;
+  justify-content: space-between;
+  gap: 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s, transform .2s, background-color .2s;
 }
 
 .insight-card:hover {
   border-color: rgba(10, 210, 160, 0.45);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-2px);
 }
 
 .insight-card.is-featured {
   background: rgba(16, 36, 32, 0.92);
-  border: 1.5px solid rgba(10, 210, 160, 0.35);
-  padding: 36px;
+  border: 1px solid rgba(10, 210, 160, 0.30);
+  padding: 32px 36px;
 }
 
-.ic-header {
-  margin-bottom: 14px;
-}
-
-.ic-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.ic-meta-line {
+  font: 500 0.875rem/1.4 var(--sans);
+  color: #A8BEB7;
+  margin: 0;
 }
 
 .ic-title {
-  font-size: 20px;
+  font-size: clamp(20px, 2vw, 24px);
   font-weight: 700;
   color: #F7FAF9;
   letter-spacing: -0.02em;
   line-height: 1.3;
-  margin-bottom: 10px;
+  margin: 0;
 }
 
 .insight-card.is-featured .ic-title {
   font-size: clamp(22px, 2.4vw, 28px);
 }
 
-.ic-excerpt {
-  font-size: 16px;
-  line-height: 1.6;
-  color: #C4D6D1;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  margin-bottom: 24px;
+.ic-read-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 0.9rem/1.2 var(--sans);
+  color: #7FE3C6;
 }
 
 .ic-title-link:hover {
@@ -3920,14 +4140,19 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 
 /* Article Prose Typography */
 .insight-article-main {
-  max-width: 68ch;
+  max-width: 66ch;
 }
 
 .insight-prose {
-  max-width: 68ch;
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--teal);
+  max-width: 66ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #E6EFEA;
+}
+
+.insight-prose p,
+.insight-prose li {
+  color: #E6EFEA;
 }
 
 .insight-prose p {
@@ -3941,7 +4166,7 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 .prose-section-h2 {
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 800;
-  color: var(--teal);
+  color: #F7FAF9;
   letter-spacing: -0.03em;
   margin-top: 3rem;
   margin-bottom: 18px;
@@ -3952,7 +4177,7 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 
 .prose-anchor-link {
   font: 600 16px/1.2 var(--sans);
-  color: var(--line);
+  color: #A8BEB7;
   text-decoration: none;
   transition: color .2s ease;
 }
@@ -3964,7 +4189,7 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 .prose-h2 {
   font-size: clamp(24px, 2.8vw, 30px);
   font-weight: 800;
-  color: var(--teal);
+  color: #F7FAF9;
   letter-spacing: -0.03em;
   margin-top: 36px;
   margin-bottom: 16px;
@@ -3973,15 +4198,15 @@ html[data-motion="reduced"] .scroll-reveal, html[data-motion="reduced"] .stagger
 .prose-h3 {
   font-size: clamp(19px, 2.2vw, 22px);
   font-weight: 700;
-  color: var(--teal);
+  color: #F7FAF9;
   letter-spacing: -0.02em;
   margin-top: 28px;
   margin-bottom: 12px;
 }
 
 .prose-p {
-  margin-bottom: 22px;
-  color: #173836;
+  margin-bottom: 1.5rem;
+  color: #E6EFEA;
 }
 
 .prose-link {

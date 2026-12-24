@@ -1,52 +1,33 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, User } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { calculateReadingTime } from '../../data/insights.js'
+
+function formatShortMonth(isoDate) {
+  if (!isoDate) return ''
+  const parsed = new Date(`${isoDate}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return isoDate
+  return parsed.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
 
 export function InsightCard({ article, featured = false, headingLevel = 'h2' }) {
   if (!article) return null
 
   const HeadingTag = headingLevel === 'h3' ? 'h3' : 'h2'
   const readingTime = calculateReadingTime(article.sections)
+  const metaParts = [article.category, readingTime, formatShortMonth(article.publishedAt)].filter(Boolean)
 
   return (
-    <article className={`insight-card ${featured ? 'is-featured' : ''}`}>
-      <div className="ic-header">
-        <div className="ic-meta-row">
-          <span className="cs-meta-pill tag-category">{article.category}</span>
-          <span className="cs-meta-pill tag-time">
-            <Clock size={11} aria-hidden="true" />
-            <span>{readingTime}</span>
-          </span>
-          {article.publishedAt && (
-            <time dateTime={article.publishedAt} className="cs-meta-pill tag-date">
-              {article.publishedAt}
-            </time>
-          )}
-        </div>
-      </div>
+    <Link to={`/insights/${article.slug}`} className={`insight-card ${featured ? 'is-featured' : ''}`}>
+      <p className="ic-meta-line">{metaParts.join(' · ')}</p>
 
-      <HeadingTag className="ic-title">
-        <Link to={`/insights/${article.slug}`} className="ic-title-link">
-          {article.title}
-        </Link>
-      </HeadingTag>
+      <HeadingTag className="ic-title">{article.title}</HeadingTag>
 
-      <p className="ic-excerpt">{article.excerpt}</p>
-
-      <div className="ic-footer">
-        {article.author && article.author.name && (
-          <span className="ic-author">
-            <User size={13} aria-hidden="true" />
-            <span>{article.author.name}</span>
-          </span>
-        )}
-        <Link to={`/insights/${article.slug}`} className="ic-read-btn">
-          <span>Read insight</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
+      <span className="ic-read-indicator">
+        <span>Read</span>
+        <ArrowUpRight size={15} aria-hidden="true" />
+      </span>
+    </Link>
   )
 }
 
