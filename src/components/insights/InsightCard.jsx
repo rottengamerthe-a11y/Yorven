@@ -34,14 +34,6 @@ export function InsightCard({ article, featured = false, headingLevel = 'h2' }) 
 
       <p className="ic-excerpt">{article.excerpt}</p>
 
-      {Array.isArray(article.tags) && article.tags.length > 0 && (
-        <div className="ic-tags">
-          {article.tags.map((tag) => (
-            <span key={tag} className="ic-tag">#{tag}</span>
-          ))}
-        </div>
-      )}
-
       <div className="ic-footer">
         {article.author && article.author.name && (
           <span className="ic-author">

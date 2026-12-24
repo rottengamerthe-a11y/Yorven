@@ -11,7 +11,7 @@ export const services = [
     heroSub: 'High-performance marketing websites, SaaS launch sites, and accessible React + Vite design systems engineered for sub-second UX, prerendered technical SEO, and 100% client code ownership.',
     text: 'Fast, expressive sites that make a sharp first impression and turn attention into momentum.',
     deliverables: 'Strategy, content structure, design system, responsive build',
-    timeline: '2–6 weeks',
+    timeline: '1–5 weeks',
     tech: 'React, Vite, prerendered HTML, modern CSS',
     tags: ['Product website agency', 'React & Vite', 'Technical SEO'],
     whoItsFor: 'Startups, SaaS companies, and B2B teams outgrowing Wix, Webflow, or WordPress templates and needing a custom-engineered product website.',
@@ -30,10 +30,10 @@ export const services = [
       'Cross-device QA, reduced-motion verification, and full Git repository handover'
     ],
     deliverableList: [
-      'Information architecture, sitemap, and conversion-focused page structure',
-      'Custom responsive design system and typography tokens',
-      'Semantic, accessible React components with clean code structure',
-      'Prerendered HTML output, canonical metadata, and structured data setup',
+      'Clear page structure and conversion-focused copy hierarchy',
+      'Custom mobile-friendly design and typography system',
+      'Fast React & Vite build with full Google SEO setup',
+      'Analytics setup, launch checklist, and 100% code ownership',
       'Asset, font, and media optimization for sub-second loading UX',
       'Interactive motion and scroll animations with reduced-motion support'
     ],
@@ -83,7 +83,7 @@ export const services = [
     heroSub: 'Full-stack product engineering for SaaS platforms, web applications, and iOS & Android mobile apps. Shipped in weekly working milestones with fixed scope and 100% client code ownership.',
     text: 'Web and mobile applications shaped around the people who use them and the business behind them.',
     deliverables: 'Product framing, UX flows, interface design, full-stack engineering',
-    timeline: '4–12 weeks',
+    timeline: '3–9 weeks',
     tech: 'React, Node.js, PostgreSQL, Supabase, Flutter',
     tags: ['SaaS & MVP', 'Web apps', 'Mobile apps'],
     whoItsFor: 'Startups building a v1 SaaS MVP, founders turning internal workflows into customer-facing software, and teams modernizing legacy web or mobile products.',
@@ -102,11 +102,11 @@ export const services = [
       'Production deployment, error monitoring, and full repository + infrastructure handover'
     ],
     deliverableList: [
-      'Product framing, user journey mapping, and core workflow specifications',
-      'Full-stack web application and SaaS MVP development (React, Node.js, PostgreSQL / Supabase)',
-      'Cross-platform mobile application engineering (Flutter for Android & iOS)',
-      'Secure authentication, session handling, and role-based permissions',
-      'Payment integration, API webhooks, and telemetry instrumentation',
+      'Focused scope and user journey plan for your v1 launch',
+      'Full-stack web app or SaaS dashboard (React, Node.js & PostgreSQL)',
+      'Cross-platform Android & iOS mobile apps built with Flutter',
+      'User accounts, role permissions, Stripe/Razorpay billing & weekly demos',
+      'Payment integration, API webhooks, and error monitoring',
       'Automated testing, continuous deployment, and app store release support'
     ],
     faqs: [
@@ -144,7 +144,7 @@ export const services = [
     heroSub: 'High-throughput backend services, API integrations, distributed event loops, and database architecture designed for predictable latency, data integrity, and operational reliability.',
     text: 'The quiet, dependable infrastructure that connects teams, tools and ambitious ideas.',
     deliverables: 'Technical direction, automation, APIs, platform foundations',
-    timeline: '4–10 weeks',
+    timeline: '2–6 weeks',
     tech: 'Node.js, TypeScript, Redis, PostgreSQL, REST & Webhook APIs',
     tags: ['Backend & APIs', 'Automation', 'Systems architecture'],
     whoItsFor: 'Engineering-led businesses outgrowing brittle no-code zaps, monolithic bottlenecks, or unreliable third-party integrations.',
@@ -163,12 +163,12 @@ export const services = [
       'Observability, runbooks, and clean handover to your engineering or operations team'
     ],
     deliverableList: [
-      'Systems architecture, relational data modeling, and bounded service design',
-      'Custom REST/webhook APIs and third-party system integrations',
-      'Redis caching layers, distributed locking, and sharded event-loop processing',
-      'Database schema optimization, migrations, and row-level security policies',
+      'Custom backend APIs connecting your CRM, accounting, and messaging tools',
+      'AI document, invoice, and image workflows with reliable safety fallbacks',
+      'Fast caching, background job queues, and retry-safe webhook sync',
+      'Clean database design, automated tests, and full repository handover',
       'Background job runners, retry policies, and failure-compensation workflows',
-      'Automated test coverage, telemetry, and production deployment hardening'
+      'Automated test coverage, logs, and production deployment hardening'
     ],
     faqs: [
       {

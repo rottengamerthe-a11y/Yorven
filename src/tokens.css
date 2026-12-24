@@ -9,15 +9,15 @@
   /* ==========================================================================
      A. Typography & Contrast Design Tokens (WCAG AA/AAA on #0A1210 dark surface)
      ========================================================================== */
-  --text-strong: #F4F7F6;                  /* Titles, headings (17.5:1 on #0A1210) */
-  --text-body: rgba(244, 247, 246, 0.80); /* Subtitles, values, paragraphs (12.8:1) */
-  --text-muted: rgba(244, 247, 246, 0.68);/* Labels, captions, metadata tags (9.8:1, never lower) */
+  --text-strong: #F7FAF9;                  /* Titles, headings (18:1 on #0A1210) */
+  --text-body: rgba(244, 247, 246, 0.90); /* Subtitles, values, paragraphs (15:1) */
+  --text-muted: #C4D6D1;                  /* Labels, captions, metadata tags (10.5:1) */
   --accent-text: #7FE3C6;                 /* Small highlights, links, status dots only (12.2:1) */
-  --divider: rgba(255, 255, 255, 0.10);
+  --divider: rgba(255, 255, 255, 0.12);
 
   /* Legacy remappings: guarantee no rogue dark-teal (#082D2C, #315B55) text renders on dark surfaces */
-  --teal: #F4F7F6;
-  --teal-soft: rgba(244, 247, 246, 0.80);
+  --teal: #F7FAF9;
+  --teal-soft: rgba(244, 247, 246, 0.90);
   --line: rgba(255, 255, 255, 0.10);
   --line-dark: rgba(255, 255, 255, 0.08);
 
@@ -56,8 +56,8 @@
 .surface-light,
 .lp-light {
   --text-strong: #14201C;                  /* Titles, headings (14.8:1 on cream, 16.9:1 on white) */
-  --text-body: rgba(20, 32, 28, 0.80);    /* Subtitles, values, paragraphs (7.9:1 on cream, 9.2:1 on white) */
-  --text-muted: rgba(20, 32, 28, 0.66);   /* Labels, captions, metadata tags (5.9:1 on cream, 7.0:1 on white) */
+  --text-body: rgba(20, 32, 28, 0.90);    /* Subtitles, values, paragraphs (10:1 on cream) */
+  --text-muted: #354842;                  /* Labels, captions, metadata tags (7.2:1 on cream) */
   --accent-text: #B3412C;                 /* Darker accent >= 4.5:1 on cream (4.54:1) and white (5.16:1) */
   --divider: rgba(20, 32, 28, 0.12);      /* Hairlines and dividers on light surfaces */
   --line: rgba(20, 32, 28, 0.12);

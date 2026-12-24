@@ -7,12 +7,39 @@ export function CookieBanner() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    let interactedTimer = 0;
+    let shown = false;
+
+    const revealIfUnset = () => {
+      if (shown) return;
+      try {
+        if (getAnalyticsConsentState() === null) {
+          shown = true;
+          setVisible(true);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
     try {
       const state = getAnalyticsConsentState();
       setCurrentConsent(state);
-      // Show banner if visitor has not yet made a choice
       if (state === null) {
-        setVisible(true);
+        const onScroll = () => {
+          if (window.scrollY > 140) {
+            revealIfUnset();
+            window.removeEventListener('scroll', onScroll);
+          }
+        };
+        const onFirstInteract = () => {
+          interactedTimer = window.setTimeout(revealIfUnset, 1200);
+          window.removeEventListener('pointerdown', onFirstInteract);
+          window.removeEventListener('keydown', onFirstInteract);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('pointerdown', onFirstInteract, { passive: true });
+        window.addEventListener('keydown', onFirstInteract, { passive: true });
       }
     } catch {
       // Ignore storage errors
@@ -23,6 +50,7 @@ export function CookieBanner() {
     };
 
     const handleOpenPreferences = () => {
+      shown = true;
       setVisible(true);
     };
 
@@ -30,6 +58,7 @@ export function CookieBanner() {
     window.addEventListener('yorven_open_cookie_preferences', handleOpenPreferences);
 
     return () => {
+      window.clearTimeout(interactedTimer);
       window.removeEventListener('yorven_consent_change', handleConsentChange);
       window.removeEventListener('yorven_open_cookie_preferences', handleOpenPreferences);
     };
@@ -52,74 +81,32 @@ export function CookieBanner() {
       className="cookie-banner-wrap"
       role="region"
       aria-label="Cookie and Privacy Choices"
-      style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        zIndex: 9999,
-        background: '#0d1f1e',
-        borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-        padding: '16px 24px',
-        boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.3)',
-        color: '#e2e8f0',
-        fontSize: '14px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
-        gap: '16px'
-      }}
     >
-      <div style={{ maxWidth: '850px', lineHeight: '1.5' }}>
-        We use Google Analytics to measure aggregate visitor traffic and improve performance.
-        Under our Basic Consent policy, <strong>no analytics scripts or cookies load until you accept</strong>.
-        You can accept, decline, or change your mind at any time via the "Cookie Choices" link in the footer. See our{' '}
-        <a
-          href="/cookies"
-          style={{ color: '#a3e635', textDecoration: 'underline' }}
-        >
-          Cookie Policy
-        </a>{' '}
-        for full details.
+      <div className="cookie-banner-copy">
+        <span>
+          We only load analytics if you accept.{' '}
+          <a href="/cookies" className="cookie-banner-link">Cookie Policy</a>
+        </span>
         {currentConsent && (
-          <span style={{ display: 'block', marginTop: '4px', fontSize: '12px', color: '#94a3b8' }}>
+          <span className="cookie-banner-status">
             Current preference: <strong>{currentConsent.toUpperCase()}</strong>
           </span>
         )}
       </div>
-      <div style={{ display: 'flex', gap: '10px' }}>
+      <div className="cookie-banner-actions">
         <button
           type="button"
           onClick={handleDecline}
-          style={{
-            background: 'transparent',
-            border: '1px solid rgba(255, 255, 255, 0.25)',
-            color: '#e2e8f0',
-            padding: '8px 16px',
-            borderRadius: '6px',
-            cursor: 'pointer',
-            fontSize: '13px',
-            fontWeight: 500
-          }}
+          className="cookie-btn-decline"
         >
-          {currentConsent === 'granted' ? 'Withdraw / Decline' : 'Decline'}
+          {currentConsent === 'granted' ? 'Withdraw' : 'Decline'}
         </button>
         <button
           type="button"
           onClick={handleAccept}
-          style={{
-            background: '#a3e635',
-            border: 'none',
-            color: '#0a1210',
-            padding: '8px 18px',
-            borderRadius: '6px',
-            cursor: 'pointer',
-            fontSize: '13px',
-            fontWeight: 700
-          }}
+          className="cookie-btn-accept"
         >
-          Accept Analytics
+          Accept
         </button>
       </div>
     </div>

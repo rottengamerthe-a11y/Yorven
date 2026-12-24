@@ -112,13 +112,13 @@
 .cinematic-title-box {
   position: relative;
   width: 100%;
-  max-width: 1040px;
-  min-height: clamp(140px, 22vw, 290px);
+  max-width: 980px;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
   place-items: center;
-  margin: 0 auto;
+  margin: 0 auto 18px;
 }
 
 /* Real HTML Headline for SEO & Clean Typography (Hardware-composited, zero-jank) */
@@ -126,17 +126,13 @@
   grid-area: 1 / 1 / 2 / 2;
   margin: 0 auto;
   width: 100%;
-  max-width: 880px;
-  display: flex !important;
-  flex-wrap: wrap;
-  justify-content: center !important;
-  align-items: center;
+  max-width: 920px;
   font-family: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   font-weight: 800;
-  font-size: clamp(48px, 6.8vw, 86px); /* Original refined, balanced size */
-  line-height: 1.05;
+  font-size: clamp(32px, 4.4vw, 60px);
+  line-height: 1.08;
   letter-spacing: -0.025em;
-  color: #F4F7F6; /* Clean, crisp, high-contrast, premium text */
+  color: #F7FAF9;
   text-align: center;
   user-select: none;
   z-index: 6;

@@ -112,52 +112,32 @@ export function CinematicHero() {
       <div className="cinematic-stage">
         <div className="cinematic-title-box">
           <h1 className="hero-headline-real" data-no-split="true">
-            <span className="hero-word-reveal">Launch&nbsp;</span>
-            <span className="hero-word-reveal">your&nbsp;</span>
-            <span className="hero-word-reveal">product</span>
+            Websites, SaaS Apps, Custom CRMs &amp; AI Tools — Fixed Price
           </h1>
         </div>
 
         {/* Subline */}
         <p ref={sublineRef} className="cinematic-subline hero-sub">
-          Custom websites, SaaS MVPs, mobile apps &amp; backend systems — without guesswork, overruns or delays
+          Fixed scope, weekly working demos, and 100% code ownership—no hourly surprises or agency delays.
         </p>
 
         {/* Dual CTA Buttons */}
         <div ref={ctaGroupRef} className="cinematic-cta-group hero-actions">
-          <Link to="/contact" className="cinematic-btn-primary">
-            <span>Start a project</span>
+          <Link to="/tools/saas-mvp-calculator" className="cinematic-btn-primary">
+            <span>Calculate Your Project Cost</span>
             <span className="cinematic-btn-arrow" aria-hidden="true">
               <ArrowUpRight size={18} strokeWidth={2.4} />
             </span>
           </Link>
 
-          <a
-            href="#work"
-            className="cinematic-btn-secondary"
-            onClick={scrollToWork}
-          >
-            <span>Explore our work</span>
+          <Link to="/work" className="cinematic-btn-secondary">
+            <span>See Our Work</span>
             <span className="cinematic-btn-arrow" aria-hidden="true">
-              <ArrowDown size={15} strokeWidth={2.4} />
+              <ArrowUpRight size={16} strokeWidth={2.4} />
             </span>
-          </a>
+          </Link>
         </div>
       </div>
-
-      {/* 3) Bottom Scroll Cue */}
-      <a
-        ref={scrollCueRef}
-        href="#work"
-        onClick={scrollToWork}
-        className="cinematic-scroll-cue"
-        aria-label="Scroll to selected work section"
-      >
-        <div className="cinematic-scroll-pill" aria-hidden="true">
-          <div className="cinematic-scroll-dot" />
-        </div>
-        <span>Scroll to explore</span>
-      </a>
     </section>
   )
 }

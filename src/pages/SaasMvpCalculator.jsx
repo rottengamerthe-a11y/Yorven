@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Check, Copy, FileText, Share2 } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy, FileText, Share2 } from 'lucide-react'
 import { SAAS_MVP_CALCULATOR_FAQS } from '../data/calculatorFaqs.js'
 
 export { SAAS_MVP_CALCULATOR_FAQS }
@@ -8,8 +8,9 @@ export { SAAS_MVP_CALCULATOR_FAQS }
 export const PRODUCT_CONFIGS = {
   website: {
     id: 'website',
-    label: 'Business or Product Website',
-    desc: 'A fast, custom website that builds trust and turns visitors into leads',
+    label: 'Business Website',
+    desc: 'Company site, landing page, or online store',
+    baseTitle: 'Complete Website Base Build',
     baseCost: 1000,
     baseWeeks: 1.5,
     defaultStep2: 'business',
@@ -20,7 +21,7 @@ export const PRODUCT_CONFIGS = {
     includedInBase: [
       'Custom mobile-friendly design',
       'Contact & lead inquiry form',
-      'Google SEO & speed setup',
+      'Basic Google SEO & speed setup',
       'Analytics setup',
       'Live launch & 100% code ownership'
     ],
@@ -29,7 +30,7 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'landing',
         label: 'Single-Page Launch Site',
-        desc: '1 focused page built to explain your offer and get leads',
+        desc: '1 focused page built to capture leads',
         costAdd: 0,
         weeksAdd: 0
       },
@@ -43,7 +44,7 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'growth',
         label: 'Multi-Page Site + Blog / CMS (10+ Pages)',
-        desc: 'Includes an easy editor to publish blogs or updates yourself',
+        desc: 'Publish blogs and updates yourself anytime',
         costAdd: 1200,
         weeksAdd: 1.5
       }
@@ -52,14 +53,14 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'store',
         label: 'Online Store / Paid Checkout',
-        desc: 'Sell products or accept direct online orders',
+        desc: 'Accept direct online product orders and cards',
         cost: 700,
         weeks: 0.75
       },
       {
         id: 'booking',
         label: 'WhatsApp & Calendar Booking',
-        desc: 'Let visitors book calls or message you on WhatsApp',
+        desc: 'Let visitors book calls or message WhatsApp',
         cost: 250,
         weeks: 0.25
       },
@@ -73,14 +74,14 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'copy',
         label: 'Full Copywriting (We Write All Page Text)',
-        desc: 'Conversion-focused headlines and page copy',
+        desc: 'Clear headlines and conversion-focused page copy',
         cost: 400,
         weeks: 0.5
       },
       {
         id: 'lang',
         label: 'Multi-Language Support',
-        desc: 'Run your website in 2+ languages',
+        desc: 'Serve visitors in 2 or more languages',
         cost: 350,
         weeks: 0.5
       }
@@ -88,8 +89,9 @@ export const PRODUCT_CONFIGS = {
   },
   saas: {
     id: 'saas',
-    label: 'Customer Software / SaaS App',
-    desc: 'An online product customers sign up and pay to use',
+    label: 'Subscription Software (SaaS)',
+    desc: 'Web or mobile product customers pay to use',
+    baseTitle: 'Complete SaaS Base Build',
     baseCost: 4000,
     baseWeeks: 4.0,
     defaultStep2: 'web',
@@ -109,14 +111,14 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'web',
         label: 'Web App Only',
-        desc: 'Works in any phone or computer browser — fastest & most affordable',
+        desc: 'Runs in any phone or desktop browser',
         costAdd: 0,
         weeksAdd: 0
       },
       {
         id: 'web_mobile',
         label: 'Web + Mobile App (Android & iOS)',
-        desc: 'Includes a dedicated app for Google Play & Apple App Store',
+        desc: 'Adds Google Play & Apple App Store apps',
         costAdd: 3000,
         weeksAdd: 3.0
       }
@@ -125,28 +127,28 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'ai',
         label: 'AI Features (Smart Replies, Summaries or Doc Reading)',
-        desc: 'Add automated summaries, smart replies, or document extraction',
+        desc: 'Automated summaries, smart replies, or PDF extraction',
         cost: 1200,
         weeks: 1.0
       },
       {
         id: 'apis',
         label: 'Connect External Apps (WhatsApp, Accounting, CRM APIs)',
-        desc: 'Sync data cleanly with third-party tools your customers use',
+        desc: 'Sync data with tools your customers already use',
         cost: 800,
         weeks: 0.5
       },
       {
         id: 'chat',
         label: 'Live In-App Chat or Real-Time Tracking',
-        desc: 'Instant messaging, live status feeds, or real-time alerts',
+        desc: 'Instant messaging, live feeds, or status alerts',
         cost: 850,
         weeks: 0.5
       },
       {
         id: 'site',
         label: 'Separate Marketing Website',
-        desc: 'Dedicated SEO homepage to bring in new sign-ups',
+        desc: 'Dedicated SEO homepage to drive new sign-ups',
         cost: 750,
         weeks: 0.5
       }
@@ -155,7 +157,8 @@ export const PRODUCT_CONFIGS = {
   marketplace: {
     id: 'marketplace',
     label: 'Marketplace or Booking Platform',
-    desc: 'Connect buyers & sellers, or launch a dedicated Android & iOS app',
+    desc: 'Connect buyers and sellers, or book services',
+    baseTitle: 'Complete Marketplace Base Build',
     baseCost: 4800,
     baseWeeks: 5.0,
     defaultStep2: 'mobile_first',
@@ -182,14 +185,14 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'mobile_first',
         label: 'Mobile App (Android & iOS) + Web Admin',
-        desc: 'Dedicated Flutter app for Google Play & App Store plus admin panel',
+        desc: 'Flutter Play & App Store apps + admin',
         costAdd: 2000,
         weeksAdd: 2.0
       },
       {
         id: 'web_mobile',
         label: 'Full Web + Mobile App (Android & iOS)',
-        desc: 'Complete web platform alongside Android & iOS apps',
+        desc: 'Full browser marketplace plus Android & iOS apps',
         costAdd: 3200,
         weeksAdd: 3.0
       }
@@ -198,35 +201,35 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'maps',
         label: 'Maps, Nearby Search & GPS Tracking',
-        desc: 'Location-based discovery, pins, or GPS check-ins',
+        desc: 'Location discovery, map pins, or GPS check-ins',
         cost: 800,
         weeks: 0.5
       },
       {
         id: 'chat',
         label: 'Live Buyer–Seller Chat',
-        desc: 'Direct in-app messaging with instant push notifications',
+        desc: 'Direct in-app messaging with push notifications',
         cost: 850,
         weeks: 0.5
       },
       {
         id: 'ai_match',
         label: 'AI Smart Matching or Photo Scanning',
-        desc: 'Personalized matching or camera-based item verification',
+        desc: 'Smart matching or camera-based item verification',
         cost: 1200,
         weeks: 1.0
       },
       {
         id: 'currency',
         label: 'Multi-Currency / Multi-Language Support',
-        desc: 'Serve buyers and sellers across regions and currencies',
+        desc: 'Serve buyers and sellers across multiple regions',
         cost: 600,
         weeks: 0.5
       },
       {
         id: 'site',
         label: 'Separate Marketing Website',
-        desc: 'SEO landing site to attract buyers and onboard sellers',
+        desc: 'SEO landing site to attract new users',
         cost: 750,
         weeks: 0.5
       }
@@ -234,8 +237,9 @@ export const PRODUCT_CONFIGS = {
   },
   crm: {
     id: 'crm',
-    label: 'Business & Client Portal (CRM)',
-    desc: 'Track leads, invoices, staff, or daily operations in one place',
+    label: 'Internal CRM / Client Portal',
+    desc: 'Manage leads, invoices, jobs, and staff',
+    baseTitle: 'Complete CRM Portal Base Build',
     baseCost: 3500,
     baseWeeks: 3.5,
     defaultStep2: 'internal',
@@ -255,21 +259,21 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'internal',
         label: 'Internal Team Web Portal',
-        desc: 'Built for your staff and managers on desktop or phone browsers',
+        desc: 'Built for staff on desktop or phone browsers',
         costAdd: 0,
         weeksAdd: 0
       },
       {
         id: 'client_portal',
         label: 'Team Portal + Customer Login Portal',
-        desc: 'Let your clients log in to view orders, invoices, or status',
+        desc: 'Clients log in to track orders or invoices',
         costAdd: 1000,
         weeksAdd: 1.0
       },
       {
         id: 'field_app',
         label: 'Web Portal + Field Staff Mobile App (Android & iOS)',
-        desc: 'For on-site teams updating jobs or deliveries on mobile',
+        desc: 'On-site teams update jobs from mobile apps',
         costAdd: 2800,
         weeksAdd: 3.0
       }
@@ -278,28 +282,28 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'sync',
         label: 'WhatsApp, Email & Accounting Software Sync',
-        desc: 'Connect your portal to WhatsApp, Gmail, QuickBooks, or Xero',
+        desc: 'Connect WhatsApp, Gmail, QuickBooks, or Xero',
         cost: 850,
         weeks: 0.75
       },
       {
         id: 'migration',
         label: 'Import Old Data from Spreadsheets or Previous CRM',
-        desc: 'Cleanly migrate your existing customer and order history',
+        desc: 'Cleanly migrate existing customer and order history',
         cost: 500,
         weeks: 0.5
       },
       {
         id: 'ai_docs',
         label: 'AI Document / Bill Reading & Auto-Fill',
-        desc: 'Extract data from PDFs, bills, or emails automatically',
+        desc: 'Extract data from PDFs and bills automatically',
         cost: 1100,
         weeks: 1.0
       },
       {
         id: 'followups',
         label: 'Automated Payment Follow-Ups & Alerts',
-        desc: 'Send scheduled reminders for overdue invoices or pending tasks',
+        desc: 'Send scheduled reminders for overdue invoices',
         cost: 600,
         weeks: 0.5
       }
@@ -308,7 +312,8 @@ export const PRODUCT_CONFIGS = {
   ai: {
     id: 'ai',
     label: 'AI Tool & Automation',
-    desc: 'Automate repetitive tasks, scan documents, or run smart AI workflows',
+    desc: 'Automate documents, support, or repetitive ops',
+    baseTitle: 'Complete AI System Base Build',
     baseCost: 2200,
     baseWeeks: 2.5,
     defaultStep2: 'dashboard',
@@ -327,21 +332,21 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'backend',
         label: 'Background Automation Only',
-        desc: 'Runs automatically behind the scenes via email, WhatsApp, or webhooks',
+        desc: 'Runs behind the scenes via email or webhooks',
         costAdd: 0,
         weeksAdd: 0
       },
       {
         id: 'dashboard',
         label: 'Web Dashboard + AI Workflow',
-        desc: 'Upload files, review AI outputs, and adjust rules from a web screen',
+        desc: 'Upload files, review outputs, and adjust rules',
         costAdd: 900,
         weeksAdd: 1.0
       },
       {
         id: 'mobile_ai',
         label: 'Mobile + Web AI App (Android & iOS)',
-        desc: 'Dedicated app for camera scanning or on-the-go field AI',
+        desc: 'Dedicated app for camera or field AI',
         costAdd: 2800,
         weeksAdd: 2.5
       }
@@ -350,28 +355,28 @@ export const PRODUCT_CONFIGS = {
       {
         id: 'vision',
         label: 'Camera / Photo Vision Scanning',
-        desc: 'Inspect photos, verify items, or read labels automatically',
+        desc: 'Inspect photos, verify items, or read labels',
         cost: 1100,
         weeks: 1.0
       },
       {
         id: 'bot',
         label: 'WhatsApp or Customer Support AI Bot',
-        desc: 'Answer FAQs, qualify leads, or route requests 24/7',
+        desc: 'Answer FAQs and qualify leads 24/7',
         cost: 850,
         weeks: 0.75
       },
       {
         id: 'sync',
         label: 'Sync Outputs to Your Existing CRM / ERP / Slack',
-        desc: 'Push structured AI outputs straight into daily team tools',
+        desc: 'Push structured AI results into team tools',
         cost: 700,
         weeks: 0.5
       },
       {
         id: 'review',
         label: 'Human Approval Queue Before Actions Go Live',
-        desc: 'Let staff double-check low-confidence outputs in one click',
+        desc: 'Let staff approve uncertain outputs in 1 click',
         cost: 550,
         weeks: 0.5
       }
@@ -511,6 +516,7 @@ export default function SaasMvpCalculator() {
       cfg,
       platObj,
       activeFeatureObjs,
+      studioMidCost,
       studioLow,
       studioHigh,
       agencyLow,
@@ -539,13 +545,15 @@ export default function SaasMvpCalculator() {
   const markdownSpec = useMemo(() => {
     const baseItems = estimate.cfg.includedInBase.map((item) => `- ${item}`).join('\n')
     const feats = estimate.activeFeatureObjs.length
-      ? estimate.activeFeatureObjs.map((f) => `- ${f.label}`).join('\n')
+      ? estimate.activeFeatureObjs.map((f) => `- ${f.label} (+${usd.format(f.cost)})`).join('\n')
       : '- None (all essentials covered in base price)'
     return [
       `# Project Scope Estimate — ${estimate.cfg.label}`,
       '',
-      `- **Setup:** ${estimate.platObj.label}`,
-      `- **Yorven Fixed-Scope Estimate:** ${usd.format(estimate.studioLow)} – ${usd.format(estimate.studioHigh)} (${estimate.displayTimeline})`,
+      `- **Base Build:** ${estimate.cfg.baseTitle} (${usd.format(estimate.cfg.baseCost)})`,
+      `- **Setup:** ${estimate.platObj.label} (${estimate.platObj.costAdd === 0 ? 'Included' : `+${usd.format(estimate.platObj.costAdd)}`})`,
+      `- **Estimated Midpoint:** ${usd.format(estimate.studioMidCost)}`,
+      `- **Yorven Fixed-Scope Range (-10% / +12%):** ${usd.format(estimate.studioLow)} – ${usd.format(estimate.studioHigh)} (${estimate.displayTimeline})`,
       `- **Tech Stack:** ${estimate.stack.join(' · ')}`,
       `- **Related Service:** https://yorven.in${estimate.cfg.serviceLink}`,
       '',
@@ -584,6 +592,17 @@ export default function SaasMvpCalculator() {
     }
   }
 
+  const scrollToBreakdown = () => {
+    if (typeof document === 'undefined') return
+    const target = document.getElementById('calc-results-panel')
+    if (!target) return
+    if (window.__lenis) {
+      window.__lenis.scrollTo(target, { offset: -88, duration: 0.7 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <article className="service-page container saas-calc-page">
       <header className="service-page-header">
@@ -599,7 +618,7 @@ export default function SaasMvpCalculator() {
           </div>
           <h1 className="service-editorial-h1">Website, App &amp; SaaS Cost Calculator</h1>
           <p className="service-editorial-sub">
-            Pick what you want to build, choose your setup, and add any optional extras—every base price already covers all essentials with zero hidden fees.
+            Pick what you want to build, choose your setup, and add any optional extras—every base price already covers all essentials.
           </p>
         </div>
       </header>
@@ -620,7 +639,7 @@ export default function SaasMvpCalculator() {
                     onClick={() => handleSelectProduct(item.id)}
                     aria-pressed={productType === item.id}
                   >
-                    <span>{item.label}</span>
+                    <span className="calc-choice-title">{item.label}</span>
                     <span className="calc-choice-desc">{item.desc}</span>
                     <small>From {usd.format(item.baseCost)}</small>
                   </button>
@@ -640,7 +659,7 @@ export default function SaasMvpCalculator() {
                   onClick={() => setPlatform(item.id)}
                   aria-pressed={platform === item.id}
                 >
-                  <span>{item.label}</span>
+                  <span className="calc-choice-title">{item.label}</span>
                   <span className="calc-choice-desc">{item.desc}</span>
                   <small>
                     {item.costAdd === 0
@@ -658,12 +677,17 @@ export default function SaasMvpCalculator() {
               {activeConfig.step3Options.map((feat) => {
                 const checked = selectedFeatures.includes(feat.id)
                 return (
-                  <label key={feat.id} className={`calc-feature-row ${checked ? 'is-checked' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleFeature(feat.id)}
-                    />
+                  <button
+                    key={feat.id}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={checked}
+                    className={`calc-feature-btn ${checked ? 'is-checked' : ''}`}
+                    onClick={() => toggleFeature(feat.id)}
+                  >
+                    <span className={`calc-check-box ${checked ? 'is-checked' : ''}`} aria-hidden="true">
+                      {checked && <Check size={14} strokeWidth={2.75} />}
+                    </span>
                     <span className="calc-feature-text">
                       <span className="calc-feature-name">{feat.label}</span>
                       <span className="calc-choice-desc">{feat.desc}</span>
@@ -671,7 +695,7 @@ export default function SaasMvpCalculator() {
                     <span className="calc-feature-weight">
                       +{usd.format(feat.cost)} · +{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''}
                     </span>
-                  </label>
+                  </button>
                 )
               })}
             </div>
@@ -679,7 +703,7 @@ export default function SaasMvpCalculator() {
         </div>
 
         {/* Right: Live Output Panel */}
-        <aside className="saas-calc-output" aria-live="polite">
+        <aside id="calc-results-panel" className="saas-calc-output" aria-live="polite">
           <div className="calc-result-card">
             <span className="eyebrow">Yorven Fixed-Scope Estimate</span>
             <div className="calc-kpi-pair">
@@ -692,16 +716,45 @@ export default function SaasMvpCalculator() {
                 <strong className="calc-kpi-value">{estimate.displayTimeline}</strong>
               </div>
             </div>
-            <p className="calc-disclaimer">
-              Directional planning estimate based on fixed-scope milestones—never hourly surprises.
-            </p>
+
+            {/* Itemized Price Breakdown */}
+            <div className="calc-breakdown-box">
+              <span className="calc-breakdown-title">How Your Estimate Is Calculated</span>
+              <ul className="calc-breakdown-list">
+                <li>
+                  <span>{activeConfig.baseTitle} ({activeConfig.baseWeeks} wks)</span>
+                  <strong>{usd.format(activeConfig.baseCost)}</strong>
+                </li>
+                <li>
+                  <span>
+                    {estimate.platObj.label}
+                    {estimate.platObj.weeksAdd > 0 ? ` (+${estimate.platObj.weeksAdd} wks)` : ''}
+                  </span>
+                  <strong>
+                    {estimate.platObj.costAdd === 0
+                      ? 'Included ($0)'
+                      : `+${usd.format(estimate.platObj.costAdd)}`}
+                  </strong>
+                </li>
+                {estimate.activeFeatureObjs.map((feat) => (
+                  <li key={feat.id}>
+                    <span>{feat.label} (+{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''})</span>
+                    <strong>+{usd.format(feat.cost)}</strong>
+                  </li>
+                ))}
+                <li className="calc-breakdown-total">
+                  <span>Estimated Midpoint ({usd.format(estimate.studioMidCost)}) → Fixed-Scope Range (-10% / +12%)</span>
+                  <strong>{estimate.displayRange}</strong>
+                </li>
+              </ul>
+            </div>
 
             <div className="calc-included-strip">
               <span className="calc-included-title">Already Included in Your Base Price</span>
               <div className="calc-included-list">
                 {activeConfig.includedInBase.map((item) => (
                   <span key={item} className="calc-included-item">
-                    <Check size={13} className="sh-check" />
+                    <Check size={14} className="sh-check" />
                     <span>{item}</span>
                   </span>
                 ))}
@@ -734,8 +787,8 @@ export default function SaasMvpCalculator() {
               <h3>How Yorven Compares</h3>
               <p className="calc-subnote">
                 {productType === 'website'
-                  ? 'What the same website typically costs with a traditional agency vs. DIY templates'
-                  : 'What the same project typically costs if you hire an hourly agency or full-time staff instead'}
+                  ? 'Same website with a traditional agency vs. DIY templates'
+                  : 'Same project with an hourly agency or full-time staff'}
               </p>
               <div className="service-comparison-wrap">
                 <table className="service-comparison-table">
@@ -803,6 +856,22 @@ export default function SaasMvpCalculator() {
           </div>
         </aside>
       </section>
+
+      {/* Sticky Mobile Summary Bar (<= 980px only) */}
+      <div className="calc-mobile-sticky-bar" role="region" aria-label="Live Estimate Summary">
+        <div className="calc-mobile-sticky-meta">
+          <strong>{estimate.displayRange}</strong>
+          <span>{estimate.displayTimeline}</span>
+        </div>
+        <button
+          type="button"
+          className="button button-green calc-mobile-sticky-btn"
+          onClick={scrollToBreakdown}
+        >
+          <span>View Breakdown</span>
+          <ArrowDown size={15} />
+        </button>
+      </div>
 
       {/* Below-the-Fold Methodology Table (Static Prerendered HTML) */}
       <section className="service-deliverables-block" aria-label="Transparent Estimation Methodology">

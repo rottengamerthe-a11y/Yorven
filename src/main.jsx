@@ -490,11 +490,17 @@ function Layout({ children }) {
     ? 'services'
     : location.pathname.startsWith('/work')
     ? 'work'
+    : location.pathname.startsWith('/tools')
+    ? 'calculator'
     : location.pathname.startsWith('/insights')
     ? 'insights'
     : location.pathname.startsWith('/about')
     ? 'about'
     : null
+
+  useEffect(() => {
+    setOpen(false)
+  }, [location.pathname])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -599,13 +605,8 @@ function Layout({ children }) {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="scroll-progress" aria-hidden="true" />
       <div className={`nav-backdrop ${open ? 'is-open' : ''}`} onClick={close} aria-hidden="true" />
-      <header className={`nav-wrap floating-pill-nav ${navTheme === 'light' ? 'nav-theme-light' : 'nav-theme-dark'}`}>
-        <LiquidGlass
-          as="nav"
-          variant="frost"
-          shape="custom"
-          scale={-20}
-          chroma={0}
+      <header className="nav-wrap">
+        <nav
           className="nav container"
           aria-label="Primary navigation"
         >
@@ -656,6 +657,11 @@ function Layout({ children }) {
                 Work
               </NavLink>
             </MotionHighlightItem>
+            <MotionHighlightItem value="calculator">
+              <NavLink to="/tools/saas-mvp-calculator" onClick={() => setOpen(false)}>
+                Calculator
+              </NavLink>
+            </MotionHighlightItem>
             <MotionHighlightItem value="insights">
               <NavLink to="/insights" onClick={() => setOpen(false)}>Insights</NavLink>
             </MotionHighlightItem>
@@ -684,7 +690,7 @@ function Layout({ children }) {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </LiquidGlass>
+      </nav>
     </header>
       <main id="main-content">{children || <Outlet />}</main>
       <Footer />
@@ -703,7 +709,7 @@ function Footer() {
         <p className="footer-note">Thoughtful digital products<br />for what’s next.</p>
       </div>
       <div>
-        <p className="eyebrow">Explore</p>
+        <p className="eyebrow">Services</p>
         <Link to="/services">Services Hub</Link>
         <Link to="/services/websites">Websites</Link>
         <Link to="/services/saas-development">SaaS Development</Link>
@@ -712,14 +718,23 @@ function Footer() {
         <Link to="/services/ai-automation-systems">AI Automation</Link>
         <Link to="/services/digital-products">Digital Products</Link>
         <Link to="/services/systems">Systems &amp; Scale</Link>
-        <Link to="/tools/saas-mvp-calculator">SaaS MVP Calculator</Link>
+      </div>
+      <div>
+        <p className="eyebrow">Studio</p>
+        <Link to="/tools/saas-mvp-calculator">Cost Calculator</Link>
         <Link to="/work">Work</Link>
         <Link to="/insights">Insights</Link>
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
       </div>
-      <div><p className="eyebrow">Get in touch</p><a href="mailto:projects@yorven.in">projects@yorven.in</a>{whatsapp && <a href={whatsapp}>WhatsApp</a>}</div>
-      <div><p className="eyebrow">Elsewhere</p><a href="https://x.com/YORVENin?s=20" target="_blank" rel="noreferrer">X / Twitter</a><a href="https://www.instagram.com/yorven.in/" target="_blank" rel="noreferrer">Instagram</a><MotionToggle /></div>
+      <div>
+        <p className="eyebrow">Connect</p>
+        <a href="mailto:projects@yorven.in">projects@yorven.in</a>
+        {whatsapp && <a href={whatsapp}>WhatsApp</a>}
+        <a href="https://x.com/YORVENin?s=20" target="_blank" rel="noreferrer">X / Twitter</a>
+        <a href="https://www.instagram.com/yorven.in/" target="_blank" rel="noreferrer">Instagram</a>
+        <MotionToggle />
+      </div>
     </div>
     <div className="container footer-bottom">
       <span>© {new Date().getFullYear()} Yorven</span>
@@ -789,7 +804,6 @@ function Home() {
       <HowItWorks />
       <Faq />
       <FinalCta />
-      <StickyBottomCta label="Start a project" to="/contact" />
     </div>
   )
 }
@@ -1945,7 +1959,6 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         </div>
       </footer>
     </article>
-    <StickyBottomCta label="View on Google Play" href={item.liveUrl} />
   </div>
   )
 }
@@ -2787,7 +2800,60 @@ function InsightArticle() {
   )
 }
 
-function About() { return <PageShell eyebrow="A little about us" title={<>Good work starts{' '}<br /><span>with good questions</span></>}><div className="about-layout"><div><p className="page-intro">Yorven is an independent digital product studio for businesses with something meaningful to build.</p><p className="body-copy">We believe technology should make things clearer, not more complicated. That means asking the right questions early, sweating the details and building with enough care that the product can keep up with the people using it.</p></div><div className="principles">{[['01','Clarity over theatre'],['02','Craft in every layer'],['03','Progress, together']].map(([n, t]) => <div key={n}><span>{n}</span><h3>{t}</h3><p>Thoughtful decisions, made visible and shared along the way.</p></div>)}</div></div><section className="trust-todo"><p className="eyebrow">Trust</p><h2>Proof points — <em>TODO.</em></h2><p>We’ll add approved client, partner or delivery facts here when provided.</p></section></PageShell> }
+function About() {
+  const principles = [
+    ['01', 'Clarity over theatre', 'Plain-English scopes, transparent pricing, and honest trade-offs instead of bloated slide decks.'],
+    ['02', 'Craft in every layer', 'Fast frontends, reliable databases, and clean handovers built so your team can actually maintain them.'],
+    ['03', 'Progress, together', 'Direct access to the builders shipping your product, with working previews every week.']
+  ]
+  const proofFacts = [
+    ['Fixed-Scope Pricing', 'Clear budgets agreed upfront before engineering starts.'],
+    ['Weekly Working Demos', 'Live staging builds every week, never black-box agency updates.'],
+    ['100% Code Ownership', 'Clean repositories and full deployment handover from day one.'],
+    ['Shipped Production Work', 'Live Android Google Play apps, SaaS platforms, custom CRMs, and AI pipelines.']
+  ]
+  return (
+    <PageShell eyebrow="A little about us" title={<>Good work starts{' '}<br /><span>with good questions</span></>}>
+      <div className="about-layout">
+        <div>
+          <p className="page-intro">Yorven is an independent digital product studio for businesses with something meaningful to build.</p>
+          <p className="body-copy">We believe technology should make things clearer, not more complicated. That means asking the right questions early, sweating the details, and building with enough care that the product keeps up with the people using it.</p>
+        </div>
+        <div className="principles">
+          {principles.map(([n, t, d]) => (
+            <div key={n}>
+              <span>{n}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="about-proof-section" aria-label="How We Deliver">
+        <p className="eyebrow">How We Work</p>
+        <h2>Verified delivery standards</h2>
+        <div className="about-proof-grid">
+          {proofFacts.map(([title, desc]) => (
+            <div key={title} className="about-proof-item">
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="about-cta-row">
+        <Link to="/tools/saas-mvp-calculator" className="button button-green">
+          Calculate Your Project Cost <ArrowUpRight size={16} />
+        </Link>
+        <Link to="/contact" className="button button-secondary">
+          Start a project <ArrowUpRight size={16} />
+        </Link>
+      </div>
+    </PageShell>
+  )
+}
 function PageShell({ eyebrow, title, children }) { return <section className="page-shell container"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{children}</section> }
 
 function Contact() {
