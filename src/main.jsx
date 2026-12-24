@@ -1684,9 +1684,6 @@ function ModernClassesCaseStudy({ item, nextItem }) {
           <h1 className="mc-hero-h1">
             Modern Classes — <span className="mc-lime-accent">a learning app for board &amp; competitive exams</span>
           </h1>
-          <p className="svc-hero-summary">
-            {item.subtitle || item.description}
-          </p>
           <p className="svc-hero-meta">
             Android Application · Flutter
           </p>
@@ -1906,7 +1903,6 @@ function CaseStudy() {
           </Link>
 
           <h1 className="cs-editorial-h1">{item.title}</h1>
-          <p className="svc-hero-summary">{item.subtitle || item.description}</p>
           <p className="svc-hero-meta">
             {[
               ...((item.type || '').split(' · ').slice(-1)),
@@ -2245,7 +2241,6 @@ function ServiceLandingPage() {
         </Link>
 
         <h1 className="service-editorial-h1">{service.heroTitle || service.title}</h1>
-        <p className="svc-hero-summary">{meta.summary}</p>
         <p className="svc-hero-meta">{meta.ballpark}</p>
 
         <div className="svc-hero-actions">
@@ -2265,7 +2260,6 @@ function ServiceLandingPage() {
       <section className="svc-section svc-included-split" aria-label="What's included">
         <div className="svc-split-left">
           <h2 className="svc-section-h2">What&apos;s included</h2>
-          <p className="svc-split-note">Fixed scope. 100% code ownership.</p>
         </div>
         <ul className="svc-included-rows">
           {meta.deliverables.map((item, idx) => (

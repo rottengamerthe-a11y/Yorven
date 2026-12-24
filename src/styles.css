@@ -6216,6 +6216,276 @@ body,
   font-weight: 500;
 }
 
+/* ==========================================================================
+   H1 Anti-Clipping & Balanced Hero Spacing (Description-Free Heroes)
+   ========================================================================== */
+
+.service-editorial-h1,
+.cs-editorial-h1,
+.insight-article-h1,
+.services-hub-h1,
+.insights-h1,
+.mc-hero-h1,
+.page-shell h1 {
+  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  max-width: 22ch;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.svc-hero .service-editorial-h1,
+.cs-editorial-header .cs-editorial-h1,
+.insight-article-header .insight-article-h1,
+.mc-hero-editorial .mc-hero-h1 {
+  margin-top: 20px;
+  margin-bottom: 18px;
+}
+
+.svc-hero-meta {
+  margin: 0 0 28px;
+}
+
+.svc-hero-actions {
+  margin-top: 4px;
+}
+
+.saas-calc-page .service-hero-titles {
+  margin-bottom: 0;
+}
+
+.saas-calc-page .service-page-header {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ==========================================================================
+   Single-Column Staged Apple-Style Configurator (/tools/saas-mvp-calculator)
+   ========================================================================== */
+
+.calc-stage-page {
+  padding-top: clamp(4.5rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+.calc-stage-header {
+  max-width: 640px;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.calc-stage-h1 {
+  margin: 0 auto 10px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #F7FAF9;
+}
+
+.calc-stage-indicator {
+  margin: 0 auto;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #9EB3AC;
+}
+
+.calc-stage-shell {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+@keyframes calcStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calc-stage-view {
+  animation: calcStageIn 180ms ease;
+}
+
+.calc-stage-question {
+  margin: 0 0 18px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #F7FAF9;
+  letter-spacing: -0.015em;
+}
+
+.calc-stage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-stage-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  color: #F7FAF9;
+  text-align: left;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.calc-stage-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.calc-stage-row-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #F7FAF9;
+}
+
+.calc-stage-row-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.calc-stage-row-price {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #7FE3C6;
+  white-space: nowrap;
+}
+
+.calc-stage-row-time {
+  font-size: 0.8125rem;
+  color: #9EB3AC;
+  white-space: nowrap;
+}
+
+.calc-stage-row-arrow {
+  color: #9EB3AC;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.calc-stage-row:hover .calc-stage-row-arrow {
+  color: #7FE3C6;
+  transform: translateX(2px);
+}
+
+.calc-stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.calc-stage-nav-btn {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 0.875rem/1.2 var(--sans);
+  color: #9EB3AC;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.calc-stage-nav-btn:hover {
+  color: #7FE3C6;
+}
+
+.calc-stage-context {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #9EB3AC;
+}
+
+.calc-stage-summary {
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+  color: #9EB3AC;
+}
+
+.calc-stage-result {
+  padding: 36px;
+  gap: 22px;
+}
+
+.calc-stage-included {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-stage-footnote {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #9EB3AC;
+  text-align: center;
+}
+
+.calc-stage-faq {
+  max-width: 640px;
+  margin: 96px auto 0;
+  padding-top: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.calc-stage-faq .service-section-h2 {
+  margin-bottom: 24px;
+}
+
+.calc-stage-foot-links {
+  max-width: 640px;
+  margin: 48px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+}
+
+.calc-stage-foot-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #9EB3AC;
+  text-decoration: none;
+}
+
+.calc-stage-foot-links a:hover {
+  color: #7FE3C6;
+}
+
+@media (max-width: 560px) {
+  .calc-stage-row {
+    padding: 16px 18px;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .calc-stage-row-time {
+    display: none;
+  }
+
+  .calc-stage-result {
+    padding: 24px;
+  }
+}
+
 .page-shell,
 .services-hub-page,
 .insights-page,

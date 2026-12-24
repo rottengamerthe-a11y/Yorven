@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Check, Copy, FileText, Plus, Share2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Plus, Share2 } from 'lucide-react'
 import { SAAS_MVP_CALCULATOR_FAQS } from '../data/calculatorFaqs.js'
 
 export { SAAS_MVP_CALCULATOR_FAQS }
@@ -17,8 +17,8 @@ export const PRODUCT_CONFIGS = {
     contactType: 'Website Design & Development',
     includedInBase: [
       'Custom mobile-friendly design',
-      'Contact & lead inquiry form',
-      'Basic technical SEO & speed setup',
+      'Contact & lead form',
+      'Technical SEO & speed',
       'Analytics & live launch',
       '100% code ownership'
     ],
@@ -38,10 +38,10 @@ export const PRODUCT_CONFIGS = {
     serviceLabel: 'AI automation service',
     contactType: 'AI Automation System',
     includedInBase: [
-      'Core AI workflow (text, PDF, or data)',
+      'Core AI workflow',
       'Safety guardrails & fallbacks',
       'Usage logs & cost limits',
-      'API/webhook trigger & 100% code ownership'
+      'API trigger & code ownership'
     ],
     tiers: [
       { id: 'backend', label: 'Background Automation', low: 1000, high: 1500, timeline: '2–3 weeks', inHouseWeeks: 3 },
@@ -60,10 +60,10 @@ export const PRODUCT_CONFIGS = {
     contactType: 'Custom CRM / Operations Portal',
     includedInBase: [
       'Staff logins & permissions',
-      'Custom lead, client or order pipeline',
+      'Custom pipeline & tracking',
       'Invoicing & ops dashboard',
       'CSV / PDF report exports',
-      'Weekly demos & 100% code ownership'
+      'Weekly demos & code ownership'
     ],
     tiers: [
       { id: 'internal', label: 'Internal Team Portal', low: 1600, high: 2200, timeline: '3–4 weeks', inHouseWeeks: 4 },
@@ -81,11 +81,11 @@ export const PRODUCT_CONFIGS = {
     serviceLabel: 'SaaS development service',
     contactType: 'Web Application / SaaS MVP',
     includedInBase: [
-      'User accounts, logins & roles',
-      'Stripe / Razorpay subscriptions',
+      'Logins & user roles',
+      'Stripe / Razorpay billing',
       'Core product workflow',
       'Admin dashboard',
-      'Weekly demos & 100% code ownership'
+      'Weekly demos & code ownership'
     ],
     tiers: [
       { id: 'web', label: 'Web App Only', low: 2200, high: 3000, timeline: '4–6 weeks', inHouseWeeks: 5 },
@@ -103,10 +103,10 @@ export const PRODUCT_CONFIGS = {
     contactType: 'Mobile Application (iOS & Android)',
     includedInBase: [
       'Buyer & seller dashboards',
-      'Listings, search & booking flow',
-      'In-app checkout & seller payouts',
-      'Ratings, reviews & admin panel',
-      'Weekly demos & 100% code ownership'
+      'Listings, search & booking',
+      'Checkout & seller payouts',
+      'Reviews & admin panel',
+      'Weekly demos & code ownership'
     ],
     tiers: [
       { id: 'web', label: 'Web Platform Only', low: 2800, high: 3600, timeline: '5–7 weeks', inHouseWeeks: 6 },
@@ -131,6 +131,7 @@ const usd = new Intl.NumberFormat('en-US', {
 })
 
 export default function SaasMvpCalculator() {
+  const [stage, setStage] = useState(1)
   const [productType, setProductType] = useState('website')
   const [tier, setTier] = useState(PRODUCT_CONFIGS.website.defaultTier)
   const [copiedState, setCopiedState] = useState('')
@@ -140,26 +141,57 @@ export default function SaasMvpCalculator() {
     const params = new URLSearchParams(window.location.search)
     const rawType = params.get('type')
     const mappedType = LEGACY_TYPE_ALIASES[rawType] || rawType
-    const nextType = mappedType && PRODUCT_CONFIGS[mappedType] ? mappedType : 'website'
+    const hasValidType = Boolean(mappedType && PRODUCT_CONFIGS[mappedType])
+    const nextType = hasValidType ? mappedType : 'website'
     const cfg = PRODUCT_CONFIGS[nextType]
 
     setProductType(nextType)
 
     const pTier = params.get('tier') || params.get('platform')
-    if (pTier && cfg.tiers.some((t) => t.id === pTier)) {
+    const hasValidTier = Boolean(pTier && cfg.tiers.some((t) => t.id === pTier))
+    if (hasValidTier) {
       setTier(pTier)
     } else {
       setTier(cfg.defaultTier)
     }
+
+    if (hasValidType && hasValidTier) {
+      setStage(3)
+    } else if (hasValidType) {
+      setStage(2)
+    }
   }, [])
 
+  const syncUrlParams = (nextType, nextTier) => {
+    if (typeof window === 'undefined') return
+    if (!nextType || !nextTier) {
+      window.history.replaceState(null, '', window.location.pathname)
+      return
+    }
+    const params = new URLSearchParams()
+    params.set('type', nextType)
+    params.set('tier', nextTier)
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`)
+  }
+
   const handleSelectProduct = (nextType) => {
-    if (nextType === productType) return
     const nextCfg = PRODUCT_CONFIGS[nextType]
     if (!nextCfg) return
 
     setProductType(nextType)
     setTier(nextCfg.defaultTier)
+    setStage(2)
+  }
+
+  const handleSelectTier = (nextTier) => {
+    setTier(nextTier)
+    syncUrlParams(productType, nextTier)
+    setStage(3)
+  }
+
+  const handleStartOver = () => {
+    setStage(1)
+    syncUrlParams(null, null)
   }
 
   const activeConfig = PRODUCT_CONFIGS[productType] || PRODUCT_CONFIGS.website
@@ -199,14 +231,14 @@ export default function SaasMvpCalculator() {
       `# Rough Ballpark Estimate — ${estimate.cfg.label}`,
       '',
       `- **Setup:** ${estimate.tierObj.label}`,
-      `- **Rough Fixed-Scope Ballpark:** ${estimate.displayRange}`,
-      `- **Estimated Timeline:** ${estimate.displayTimeline}`,
+      `- **Rough Estimate:** ${estimate.displayRange}`,
+      `- **Timeline:** ${estimate.displayTimeline}`,
       `- **Related Service:** https://yorven.in${estimate.cfg.serviceLink}`,
       '',
       `## Included in your ${estimate.cfg.shortName}`,
       baseItems,
       '',
-      `Generated via Yorven Project Calculator: ${shareUrl}`
+      `Generated via Yorven Project Cost Calculator: ${shareUrl}`
     ].join('\n')
   }, [estimate, shareUrl])
 
@@ -217,9 +249,8 @@ export default function SaasMvpCalculator() {
 
   const handleCopy = async (kind, text) => {
     try {
-      if (kind === 'link' && typeof window !== 'undefined') {
-        const urlObj = new URL(shareUrl)
-        window.history.replaceState(null, '', `${urlObj.pathname}${urlObj.search}`)
+      if (kind === 'link') {
+        syncUrlParams(productType, tier)
       }
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(text)
@@ -232,239 +263,182 @@ export default function SaasMvpCalculator() {
     }
   }
 
-  const scrollToBreakdown = () => {
-    if (typeof document === 'undefined') return
-    const target = document.getElementById('calc-results-panel')
-    if (!target) return
-    if (window.__lenis) {
-      window.__lenis.scrollTo(target, { offset: -88, duration: 0.7 })
-    } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
+  const stepIndicator = stage === 1 ? 'Step 1 of 2' : stage === 2 ? 'Step 2 of 2' : 'Estimate'
 
   return (
-    <article className="service-page container saas-calc-page">
-      <header className="service-page-header">
-        <Link to={activeConfig.serviceLink} className="cs-back-link">
-          <ArrowLeft size={16} /> <span>Explore {activeConfig.serviceLabel}</span>
-        </Link>
-
-        <div className="service-hero-titles">
-          <h1 className="service-editorial-h1">Website, App &amp; SaaS Cost Calculator</h1>
-          <p className="service-editorial-sub">
-            Pick your project type and size for a rough fixed-scope ballpark.
-          </p>
-        </div>
+    <article className="service-page container saas-calc-page calc-stage-page">
+      <header className="calc-stage-header">
+        <h1 className="calc-stage-h1">Project Cost Calculator</h1>
+        <p className="calc-stage-indicator">{stepIndicator}</p>
       </header>
 
-      <section className="saas-calc-grid" aria-label="Interactive Project Cost Estimator">
-        {/* Left: Minimal 2-Step Controls */}
-        <div className="saas-calc-controls">
-          <div className="calc-group">
-            <span className="cs-story-num">01 / WHAT ARE YOU BUILDING?</span>
-            <div className="calc-option-grid">
+      <section className="calc-stage-shell" aria-label="Interactive Project Cost Estimator">
+        {stage === 1 && (
+          <div key="stage-1" className="calc-stage-view">
+            <h2 className="calc-stage-question">What are you building?</h2>
+            <div className="calc-stage-stack">
               {PRODUCT_ORDER.map((id) => {
                 const item = PRODUCT_CONFIGS[id]
                 return (
                   <button
                     key={item.id}
                     type="button"
-                    className={`calc-choice-btn ${productType === item.id ? 'is-selected' : ''}`}
+                    className="calc-stage-row"
                     onClick={() => handleSelectProduct(item.id)}
-                    aria-pressed={productType === item.id}
                   >
-                    <span className="calc-choice-title">{item.label}</span>
-                    <small>From {item.startingFrom}</small>
+                    <span className="calc-stage-row-title">{item.label}</span>
+                    <span className="calc-stage-row-right">
+                      <span className="calc-stage-row-price">From {item.startingFrom}</span>
+                      <ArrowRight size={16} className="calc-stage-row-arrow" aria-hidden="true" />
+                    </span>
                   </button>
                 )
               })}
             </div>
           </div>
+        )}
 
-          <div className="calc-group">
-            <span className="cs-story-num">02 / CHOOSE YOUR SETUP</span>
-            <div className={`calc-option-grid ${activeConfig.tiers.length === 2 ? 'cols-2' : ''}`}>
+        {stage === 2 && (
+          <div key="stage-2" className="calc-stage-view">
+            <div className="calc-stage-topbar">
+              <button type="button" className="calc-stage-nav-btn" onClick={() => setStage(1)}>
+                <ArrowLeft size={15} aria-hidden="true" />
+                <span>Back</span>
+              </button>
+              <span className="calc-stage-context">{activeConfig.label}</span>
+            </div>
+
+            <h2 className="calc-stage-question">Choose your setup</h2>
+            <div className="calc-stage-stack">
               {activeConfig.tiers.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`calc-choice-btn ${tier === item.id ? 'is-selected' : ''}`}
-                  onClick={() => setTier(item.id)}
-                  aria-pressed={tier === item.id}
+                  className="calc-stage-row"
+                  onClick={() => handleSelectTier(item.id)}
                 >
-                  <span className="calc-choice-title">{item.label}</span>
-                  <small>{usd.format(item.low)} – {usd.format(item.high)}</small>
+                  <span className="calc-stage-row-title">{item.label}</span>
+                  <span className="calc-stage-row-right">
+                    <span className="calc-stage-row-price">{usd.format(item.low)} – {usd.format(item.high)}</span>
+                    <span className="calc-stage-row-time">{item.timeline}</span>
+                    <ArrowRight size={16} className="calc-stage-row-arrow" aria-hidden="true" />
+                  </span>
                 </button>
               ))}
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Right: Ultra-Clean Hairline Results Panel */}
-        <aside id="calc-results-panel" className="saas-calc-output" aria-live="polite">
-          <div className="calc-result-card">
-            <div className="calc-kpi-pair">
-              <div>
-                <small>Rough Estimate</small>
-                <strong className="calc-kpi-value">{estimate.displayRange}</strong>
-              </div>
-              <div>
-                <small>Estimated Timeline</small>
-                <strong className="calc-kpi-value">{estimate.displayTimeline}</strong>
-              </div>
+        {stage === 3 && (
+          <div key="stage-3" className="calc-stage-view" aria-live="polite">
+            <div className="calc-stage-topbar">
+              <button type="button" className="calc-stage-nav-btn" onClick={() => setStage(2)}>
+                <ArrowLeft size={15} aria-hidden="true" />
+                <span>Change setup</span>
+              </button>
+              <button type="button" className="calc-stage-nav-btn" onClick={handleStartOver}>
+                <span>Start over</span>
+              </button>
             </div>
 
-            <p className="calc-rate-note calc-ballpark-note">
-              Rough fixed-scope ballpark. Final quote depends on your exact pages and requirements.
+            <p className="calc-stage-summary">
+              {activeConfig.label} · {estimate.tierObj.label}
             </p>
 
-            {/* Dynamic Product-Specific Base List */}
-            <div className="calc-included-plain">
-              <span className="calc-included-heading">Included in your {activeConfig.shortName}</span>
-              <div className="calc-included-list is-two-col">
-                {activeConfig.includedInBase.map((item) => (
-                  <span key={item} className="calc-included-item">
-                    <Check size={14} className="sh-check" />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="calc-primary-cta">
-              <Link to={contactHref} className="button button-green cs-cta-btn">
-                Get an exact quote <ArrowUpRight size={16} />
-              </Link>
-              <div className="calc-text-actions">
-                <button type="button" onClick={() => handleCopy('link', shareUrl)}>
-                  <Share2 size={14} />
-                  <span>{copiedState === 'link' ? 'Link copied' : 'Copy link'}</span>
-                </button>
-                <span aria-hidden="true">·</span>
-                <button type="button" onClick={() => handleCopy('md', markdownSummary)}>
-                  <Copy size={14} />
-                  <span>{copiedState === 'md' ? 'Summary copied' : 'Copy summary'}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Single Collapsed Accordion (closed by default, in DOM for SEO) */}
-            <div className="calc-accordions">
-              <details className="calc-details">
-                <summary>
-                  <span>Compare vs. traditional agencies</span>
-                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
-                </summary>
-                <div className="calc-details-body">
-                  <div className="service-comparison-wrap">
-                    <table className="service-comparison-table">
-                      <thead>
-                        <tr>
-                          <th>Option</th>
-                          <th>Est. Cost</th>
-                          <th>First Version</th>
-                          <th>Ownership</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row">Yorven (Fixed Price)</th>
-                          <td data-label="Est. Cost">{estimate.displayRange}</td>
-                          <td data-label="First Version">Week 1</td>
-                          <td data-label="Ownership">100% yours</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Traditional Agency</th>
-                          <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
-                          <td data-label="First Version">Weeks 4–6</td>
-                          <td data-label="Ownership">Hourly billing</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">{productType === 'website' ? 'DIY Templates' : 'In-House (2 Devs)'}</th>
-                          <td data-label="Est. Cost">{productType === 'website' ? 'Monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
-                          <td data-label="First Version">{productType === 'website' ? 'Template limits' : 'Weeks 6–10+'}</td>
-                          <td data-label="Ownership">{productType === 'website' ? 'Platform lock-in' : 'Salaries + hiring'}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+            <div className="calc-result-card calc-stage-result">
+              <div className="calc-kpi-pair">
+                <div>
+                  <small>Rough Estimate</small>
+                  <strong className="calc-kpi-value">{estimate.displayRange}</strong>
                 </div>
-              </details>
+                <div>
+                  <small>Timeline</small>
+                  <strong className="calc-kpi-value">{estimate.displayTimeline}</strong>
+                </div>
+              </div>
+
+              <div className="calc-included-plain calc-stage-included">
+                <span className="calc-included-heading">Included</span>
+                <div className="calc-included-list is-two-col">
+                  {activeConfig.includedInBase.map((item) => (
+                    <span key={item} className="calc-included-item">
+                      <Check size={14} className="sh-check" aria-hidden="true" />
+                      <span>{item}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="calc-primary-cta">
+                <Link to={contactHref} className="button button-green cs-cta-btn">
+                  Get an exact quote <ArrowUpRight size={16} />
+                </Link>
+                <div className="calc-text-actions">
+                  <button type="button" onClick={() => handleCopy('link', shareUrl)}>
+                    <Share2 size={14} aria-hidden="true" />
+                    <span>{copiedState === 'link' ? 'Link copied' : 'Copy link'}</span>
+                  </button>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" onClick={() => handleCopy('md', markdownSummary)}>
+                    <Copy size={14} aria-hidden="true" />
+                    <span>{copiedState === 'md' ? 'Summary copied' : 'Copy summary'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <p className="calc-stage-footnote">
+                Rough ballpark. Final fixed quote depends on exact scope.
+              </p>
+
+              <div className="calc-accordions">
+                <details className="calc-details">
+                  <summary>
+                    <span>Compare vs. traditional agencies</span>
+                    <Plus size={15} className="calc-details-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="calc-details-body">
+                    <div className="service-comparison-wrap">
+                      <table className="service-comparison-table">
+                        <thead>
+                          <tr>
+                            <th>Option</th>
+                            <th>Est. Cost</th>
+                            <th>First Version</th>
+                            <th>Ownership</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">Yorven (Fixed Price)</th>
+                            <td data-label="Est. Cost">{estimate.displayRange}</td>
+                            <td data-label="First Version">Week 1</td>
+                            <td data-label="Ownership">100% yours</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">Traditional Agency</th>
+                            <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
+                            <td data-label="First Version">Weeks 4–6</td>
+                            <td data-label="Ownership">Hourly billing</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">{productType === 'website' ? 'DIY Templates' : 'In-House (2 Devs)'}</th>
+                            <td data-label="Est. Cost">{productType === 'website' ? 'Monthly fees' : `${usd.format(estimate.inHouseLow)}–${usd.format(estimate.inHouseHigh)}`}</td>
+                            <td data-label="First Version">{productType === 'website' ? 'Template limits' : 'Weeks 6–10+'}</td>
+                            <td data-label="Ownership">{productType === 'website' ? 'Platform lock-in' : 'Salaries + hiring'}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
-
-          <div className="calc-card-foot-links">
-            <Link to={activeConfig.serviceLink}>{activeConfig.serviceLabel}</Link>
-            <Link to="/work/payper-ai">PayperAI case study</Link>
-            <Link to="/insights/saas-mvp-what-to-build-first">What to build first</Link>
-          </div>
-        </aside>
+        )}
       </section>
 
-      {/* Sticky Mobile Summary Bar (<= 980px only) */}
-      <div className="calc-mobile-sticky-bar" role="region" aria-label="Live Estimate Summary">
-        <div className="calc-mobile-sticky-meta">
-          <strong>{estimate.displayRange}</strong>
-          <span>{estimate.displayTimeline}</span>
-        </div>
-        <button
-          type="button"
-          className="button button-green calc-mobile-sticky-btn"
-          onClick={scrollToBreakdown}
-        >
-          <span>View Estimate</span>
-          <ArrowDown size={15} />
-        </button>
-      </div>
-
-      {/* Below-the-Fold Ballpark Guide Table (Static Prerendered HTML) */}
-      <section className="service-deliverables-block" aria-label="Typical Project Ballparks">
-        <span className="eyebrow">Benchmarks</span>
-        <h2 className="service-section-h2">Typical fixed-scope ballpark ranges</h2>
-        <div className="service-comparison-wrap">
-          <table className="service-comparison-table">
-            <thead>
-              <tr>
-                <th scope="col">Project Type</th>
-                <th scope="col">Typical Ballpark</th>
-                <th scope="col">What Is Included</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Business Website</th>
-                <td data-label="Typical Ballpark">$500 – $2,500</td>
-                <td data-label="What Is Included">Mobile-friendly custom design, contact form, basic technical SEO, analytics, and 100% code ownership.</td>
-              </tr>
-              <tr>
-                <th scope="row">AI Tool &amp; Automation</th>
-                <td data-label="Typical Ballpark">$1,000 – $3,600</td>
-                <td data-label="What Is Included">Core AI workflow, safety guardrails &amp; fallbacks, usage logs, and API/webhook triggers.</td>
-              </tr>
-              <tr>
-                <th scope="row">Internal CRM / Client Portal</th>
-                <td data-label="Typical Ballpark">$1,600 – $4,400</td>
-                <td data-label="What Is Included">Staff permissions, custom pipelines, invoicing/ops dashboard, and CSV/PDF report exports.</td>
-              </tr>
-              <tr>
-                <th scope="row">Subscription Software (SaaS)</th>
-                <td data-label="Typical Ballpark">$2,200 – $5,200</td>
-                <td data-label="What Is Included">Logins &amp; roles, Stripe/Razorpay subscriptions, core workflow, admin panel, and weekly demos.</td>
-              </tr>
-              <tr>
-                <th scope="row">Marketplace or Booking Platform</th>
-                <td data-label="Typical Ballpark">$2,800 – $6,000</td>
-                <td data-label="What Is Included">Buyer/seller dashboards, listings &amp; search, checkout &amp; payouts, reviews, and admin panel.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 5 Buyer FAQs — Minimal Single-Column Accordion */}
-      <section className="service-deliverables-block" aria-label="Project Cost Calculator FAQs">
-        <span className="eyebrow">FAQ</span>
+      {/* Below-the-Fold FAQ Accordion (Centered max-width 640px, generous top margin) */}
+      <section className="calc-stage-faq" aria-label="Project Cost Calculator FAQs">
         <h2 className="service-section-h2">Common budgeting &amp; scoping questions</h2>
         <div className="calc-faq-list">
           {SAAS_MVP_CALCULATOR_FAQS.map((faq, idx) => (
@@ -479,16 +453,11 @@ export default function SaasMvpCalculator() {
         </div>
       </section>
 
-      <footer className="service-page-footer">
-        <div className="cs-contact-banner">
-          <div>
-            <h2>Need a fixed-price written plan for your project?</h2>
-          </div>
-          <Link to={contactHref} className="button button-green cs-cta-btn">
-            <FileText size={16} /> Book a scoping call <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </footer>
+      <nav className="calc-stage-foot-links" aria-label="Related resources">
+        <Link to={activeConfig.serviceLink}>{activeConfig.serviceLabel}</Link>
+        <Link to="/work/payper-ai">PayperAI case study</Link>
+        <Link to="/insights/saas-mvp-what-to-build-first">What to build first</Link>
+      </nav>
     </article>
   )
 }
