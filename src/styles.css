@@ -6093,6 +6093,129 @@ h2, h3, h4,
   color: #7FE3C6;
 }
 
+/* ==========================================================================
+   Seamless Canvas, Centered Hero Headers, Card Vertical Centering & Pure Editorial
+   ========================================================================== */
+
+:root {
+  --bg: #0a1210;
+}
+
+body,
+.home-page-wrap,
+.lp-dark,
+.services-section,
+.process-section,
+.page-shell,
+.services-hub-page,
+.insights-page,
+.service-page,
+.cs-editorial-page,
+.insight-article-page {
+  background: var(--bg);
+}
+
+.insights-header,
+.services-hub-header {
+  text-align: center;
+  margin-inline: auto;
+  padding: clamp(5rem, 9vw, 8rem) 0 clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: 0;
+}
+
+.insights-h1,
+.services-hub-h1 {
+  margin-inline: auto;
+}
+
+.service-practice-tile,
+.insight-card,
+.calc-choice-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding-block: 36px;
+}
+
+.service-practice-tile .spt-title,
+.insight-card .ic-title {
+  margin-bottom: 0;
+}
+
+.service-practice-tile .spt-cta,
+.insight-card .ic-read-indicator {
+  margin-top: 18px;
+}
+
+.cs-contact-banner,
+.insights-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 36px;
+}
+
+.cs-contact-banner h2,
+.insights-footer-cta h2 {
+  margin: 0;
+}
+
+.insight-article-page {
+  padding-top: clamp(5rem, 9vw, 8rem);
+}
+
+.insight-article-header,
+.insight-article-layout,
+.insight-related-strip {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.insight-article-header {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.insight-article-meta {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  color: #9EB3AC;
+}
+
+.insight-prose .prose-section-h2 {
+  margin-top: 3rem;
+  margin-bottom: 1.125rem;
+  font-weight: 600;
+  color: #F7FAF9;
+}
+
+.insight-prose .prose-p {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  color: #E6EFEA;
+}
+
+.insight-related-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 24px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.875rem;
+  color: #9EB3AC;
+}
+
+.insight-related-label {
+  color: #9EB3AC;
+  font-weight: 500;
+}
+
 .page-shell,
 .services-hub-page,
 .insights-page,

@@ -2368,18 +2368,11 @@ function ServiceLandingPage() {
 }
 
 function InsightsListing() {
-  const [selectedCategory, setSelectedCategory] = useState('All')
   const publishedArticles = getPublishedInsights()
-  const categories = ['All', ...INSIGHT_CATEGORIES]
-
-  const filteredArticles = selectedCategory === 'All'
-    ? publishedArticles
-    : publishedArticles.filter(a => a.category === selectedCategory)
-
   const featuredArticle = publishedArticles.find(a => a.featured)
   const nonFeaturedArticles = featuredArticle
-    ? filteredArticles.filter(a => a.slug !== featuredArticle.slug)
-    : filteredArticles
+    ? publishedArticles.filter(a => a.slug !== featuredArticle.slug)
+    : publishedArticles
 
   return (
     <div className="insights-page container">
@@ -2389,25 +2382,6 @@ function InsightsListing() {
           Perspectives on software craft,{' '}<br /><span>systems, and product momentum</span>
         </h1>
       </header>
-
-      {/* Category filter toolbar */}
-      <div className="insights-filters-bar" role="toolbar" aria-label="Filter insights by discipline">
-        <span className="if-label">Topic:</span>
-        <div className="insights-filters" role="tablist">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === cat}
-              className={`insight-filter-btn ${selectedCategory === cat ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {/* Content Rendering: Empty State vs Article Grid */}
       {publishedArticles.length === 0 ? (
@@ -2420,9 +2394,6 @@ function InsightsListing() {
             <p className="iec-body">
               We are curating technical deep-dives on full-stack architecture, design systems, and distributed infrastructure drawn from our active client and internal engineering.
             </p>
-            <p className="iec-sub">
-              In the meantime, explore our applied engineering across our published product case studies and core studio capabilities.
-            </p>
             <div className="iec-actions">
               <Link to="/work" className="button button-secondary">
                 <span>Explore Selected Work</span>
@@ -2434,40 +2405,11 @@ function InsightsListing() {
               </Link>
             </div>
           </div>
-
-          {/* Core Writing Pillars */}
-          <div className="insights-pillars-wrap">
-            <span className="eyebrow">Editorial Pillars</span>
-            <div className="insights-pillars-grid">
-              <div className="ip-card">
-                <span className="ip-num">01</span>
-                <h3>Systems Architecture</h3>
-                <p>High-throughput event loops, Redis state synchronization, resilient database schemas, and lease fencing under concurrency.</p>
-              </div>
-              <div className="ip-card">
-                <span className="ip-num">02</span>
-                <h3>Product Engineering</h3>
-                <p>Translating user journeys into fast, accessible, full-stack software with verifiable weekly milestones and zero agency telephone games.</p>
-              </div>
-              <div className="ip-card">
-                <span className="ip-num">03</span>
-                <h3>Front-End Craft</h3>
-                <p>Semantic HTML trees, responsive design token systems, fluid layout scaling, and zero layout shift without bloated JavaScript dependencies.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : filteredArticles.length === 0 ? (
-        <section className="insights-no-results">
-          <p className="body-copy">No published insights found in category "{selectedCategory}".</p>
-          <button type="button" className="button button-secondary" onClick={() => setSelectedCategory('All')}>
-            View all insights
-          </button>
         </section>
       ) : (
         <section className="insights-content-grid" aria-label="Published Insights">
           {/* Featured Article Presentation */}
-          {selectedCategory === 'All' && featuredArticle && (
+          {featuredArticle && (
             <div className="insights-featured-row">
               <InsightCard article={featuredArticle} featured={true} />
             </div>
@@ -2510,25 +2452,29 @@ function InsightArticle() {
     )
   }
 
-  const tocItems = extractTableOfContents(article)
   const readingTime = calculateReadingTime(article.sections)
   const relatedServices = services.filter(s => (article.relatedServiceSlugs || []).includes(s.slug))
   const relatedCaseStudies = work.filter(w => (article.relatedCaseStudySlugs || []).includes(w.slug))
+  const publishedMonthYear = article.publishedAt
+    ? new Date(`${article.publishedAt}T00:00:00Z`).toLocaleDateString('en-US', {
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : ''
 
   return (
     <article className="insight-article-page container">
-      {/* 1. Apple-Clean Editorial Header */}
+      {/* 1. Pure Editorial Header */}
       <header className="insight-article-header">
         <Link to="/insights" className="cs-back-link">
           <ArrowLeft size={16} /> <span>Back to all insights</span>
         </Link>
 
         <div className="insight-hero-titles">
-          <p className="eyebrow">{article.category}</p>
           <h1 className="insight-article-h1">{article.title}</h1>
-          <p className="svc-hero-meta">
-            {readingTime}  ·  {article.publishedAt}
-            {article.author?.name ? `  ·  ${article.author.name}` : ''}
+          <p className="insight-article-meta">
+            {[article.category, readingTime, publishedMonthYear].filter(Boolean).join(' · ')}
           </p>
         </div>
       </header>
@@ -2540,32 +2486,34 @@ function InsightArticle() {
         </div>
       </div>
 
-      {/* 3. Related Capabilities & Evidence (Quiet Hairline Links) */}
+      {/* 3. Single-Line Quiet Related Strip */}
       {(relatedServices.length > 0 || relatedCaseStudies.length > 0) && (
-        <section className="svc-section svc-related-links" aria-label="Related Studio Capabilities">
-          <div className="svc-link-group">
-            <span className="svc-link-label">Related capabilities &amp; work</span>
-            <div className="svc-link-row">
-              {relatedServices.map(svc => (
-                <Link key={svc.slug} to={`/services/${svc.slug}`} className="svc-inline-link">
-                  <span>{svc.title}</span> <ArrowUpRight size={14} />
-                </Link>
-              ))}
-              {relatedCaseStudies.map(cs => (
-                <Link key={cs.slug} to={`/work/${cs.slug}`} className="svc-inline-link">
-                  <span>{cs.title}</span> <ArrowUpRight size={14} />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <div className="insight-related-strip" aria-label="Related Studio Capabilities">
+          <span className="insight-related-label">Related:</span>
+          {relatedServices.map((svc, idx) => (
+            <React.Fragment key={svc.slug}>
+              {idx > 0 && <span aria-hidden="true">·</span>}
+              <Link to={`/services/${svc.slug}`} className="svc-inline-link">
+                <span>{svc.title}</span> <ArrowUpRight size={13} />
+              </Link>
+            </React.Fragment>
+          ))}
+          {relatedCaseStudies.map((cs, idx) => (
+            <React.Fragment key={cs.slug}>
+              {(relatedServices.length > 0 || idx > 0) && <span aria-hidden="true">·</span>}
+              <Link to={`/work/${cs.slug}`} className="svc-inline-link">
+                <span>{cs.title}</span> <ArrowUpRight size={13} />
+              </Link>
+            </React.Fragment>
+          ))}
+        </div>
       )}
 
       {/* 4. Footer CTA */}
       <footer className="insight-article-footer">
         <div className="cs-contact-banner">
           <div>
-            <h2>Have something ambitious to build?</h2>
+            <h2>Have something meaningful to build?</h2>
           </div>
           <Link to="/contact" className="button button-green cs-cta-btn">
             Start a project <ArrowUpRight size={16} />
