@@ -135,9 +135,6 @@ export function ArticleProse({ sections }) {
         <section key={section.id} id={section.id} className="prose-section">
           {section.heading && (
             <h2 className="prose-section-h2">
-              <a href={`#${section.id}`} className="prose-anchor-link" aria-label={`Link to section: ${section.heading}`}>
-                #
-              </a>
               <span>{section.heading}</span>
             </h2>
           )}

@@ -1688,7 +1688,7 @@ function ModernClassesCaseStudy({ item, nextItem }) {
             {item.subtitle || item.description}
           </p>
           <p className="svc-hero-meta">
-            Android Application · {item.stack}
+            Android Application · Flutter
           </p>
 
           {/* Action Row */}
@@ -1907,7 +1907,12 @@ function CaseStudy() {
 
           <h1 className="cs-editorial-h1">{item.title}</h1>
           <p className="svc-hero-summary">{item.subtitle || item.description}</p>
-          <p className="svc-hero-meta">{item.type} · {item.stack}</p>
+          <p className="svc-hero-meta">
+            {[
+              ...((item.type || '').split(' · ').slice(-1)),
+              ...((item.stack || '').split(' · ').slice(0, 2))
+            ].filter(Boolean).slice(0, 3).join(' · ')}
+          </p>
         </header>
 
         {/* 2. Primary Focal Showcase */}
@@ -2528,14 +2533,8 @@ function InsightArticle() {
         </div>
       </header>
 
-      {/* 2. Article Layout: TOC Sidebar + Prose Body */}
+      {/* 2. Calm Single-Column Article Body */}
       <div className="insight-article-layout">
-        {tocItems.length > 0 && (
-          <aside className="insight-article-sidebar">
-            <TableOfContents items={tocItems} />
-          </aside>
-        )}
-
         <div className="insight-article-main">
           <ArticleProse sections={article.sections} />
         </div>

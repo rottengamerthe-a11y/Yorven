@@ -73,7 +73,7 @@ export const SOLUTION = {
     { visual: 'own', title: 'You own what we build', text: 'Code, designs and accounts are handed over in full.', benefit: 'No lock-in. You can take it anywhere, any time.' }, // CONFIRM
     { visual: 'last', title: 'Built to last', text: 'Clean, documented code on dependable foundations.', benefit: 'Small changes stay small, and the product grows with your business.' }
   ],
-  servicesEyebrow: 'Where we put it to work'
+  servicesEyebrow: 'What we build'
 }
 
 /* 5. HOW IT WORKS -------------------------------------------------------------------------- */
