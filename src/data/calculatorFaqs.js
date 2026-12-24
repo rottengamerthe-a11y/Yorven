@@ -1,7 +1,7 @@
 export const SAAS_MVP_CALCULATOR_FAQS = [
   {
     q: 'How much does a website, SaaS MVP, or custom app cost in 2026?',
-    a: 'Every base price includes all essentials to launch: custom websites start at $1,000 ($1,500 for 5–8 pages with SEO & analytics), web SaaS MVPs start at $4,000 (with logins, subscription billing, and admin dashboard), custom CRM portals start at $3,500 (with pipelines, invoicing, and reports), marketplaces start at $4,800 ($6,800 with Flutter mobile apps), and AI automation tools start at $2,200.'
+    a: 'Rough fixed-scope ballparks with essentials included: custom websites start from $500 ($1,300–$1,700 for a full 5–10 page custom site), AI automation tools start from $1,000 ($1,600–$2,200 with a web dashboard), internal CRM portals start from $1,600, web SaaS MVPs start from $2,200 ($4,000–$5,200 with Android & iOS apps), and marketplaces start from $2,800 ($4,200–$5,200 with mobile apps).'
   },
   {
     q: 'What usually causes SaaS MVP budgets and timelines to overrun?',

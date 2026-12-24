@@ -1339,7 +1339,6 @@ function WorkCard({ item }) {
 function Work() { 
   return (
     <PageShell eyebrow="Selected work" title={<>Featured Products &amp;{' '}<br /><span>Platforms</span></>}>
-      <p className="page-intro">Real-world applications, mobile software, and high-scale systems engineered by our studio.</p>
       <div className="work-grid work-page-grid">{allProjects.map((item) => <WorkCard key={item.slug} item={item} />)}</div>
     </PageShell>
   ) 
@@ -1697,11 +1696,6 @@ function ModernClassesCaseStudy({ item, nextItem }) {
             Modern Classes — <span className="mc-lime-accent">a learning app for board &amp; competitive exams</span>
           </h1>
 
-          {/* Shortened 2-line intro */}
-          <p className="mc-hero-intro">
-            {item.subtitle || item.description}
-          </p>
-
           {/* Action Row */}
           <div className="mc-action-row">
             <div className="mc-action-buttons">
@@ -2003,7 +1997,6 @@ function CaseStudy() {
               <span className="cs-meta-pill glass-pill">{item.timeline || '2026'}</span>
             </div>
             <h1 className="cs-editorial-h1">{item.title}</h1>
-            <p className="cs-editorial-sub">{item.subtitle || item.description}</p>
           </div>
 
           {/* Minimal inline metadata line (uncluttered glass bar) */}
@@ -2102,10 +2095,6 @@ function ServicesHub() {
         <h1 className="services-hub-h1">
           Thoughtful digital services,{' '}<br /><span>engineered with clarity and craft</span>
         </h1>
-        <p className="page-intro">
-          We partner with founders and product teams to design, engineer, and scale modern software.
-          Our work spans high-performance web platforms, full-stack digital applications, and resilient backend systems.
-        </p>
       </header>
 
       {/* 3 Core Discipline Cards */}
@@ -2182,9 +2171,6 @@ function ServicesHub() {
         <div className="sp-header">
           <span className="eyebrow">Engagement Model</span>
           <h2 className="sp-title">How we engineer together</h2>
-          <p className="body-copy">
-            Direct access to senior builders from day one. We replace bureaucratic agency handoffs with working software milestones, transparent architecture, and weekly shipping cadence.
-          </p>
         </div>
 
         <div className="services-process-grid">
@@ -2263,7 +2249,6 @@ function ServiceLandingPage() {
             <span className="cs-meta-pill">Typical: {service.timeline}</span>
           </div>
           <h1 className="service-editorial-h1">{service.heroTitle || service.title}</h1>
-          <p className="service-editorial-sub">{service.heroSub || service.text}</p>
         </div>
 
         {/* Inline Specs Strip */}
@@ -2556,9 +2541,6 @@ function InsightsListing() {
         <h1 className="insights-h1">
           Perspectives on software craft,{' '}<br /><span>systems, and product momentum</span>
         </h1>
-        <p className="page-intro">
-          Notes, architecture teardowns, and engineering disciplines from our independent product studio.
-        </p>
       </header>
 
       {/* Category filter toolbar */}
@@ -2657,9 +2639,6 @@ function InsightsListing() {
       <section className="insights-footer-cta">
         <div>
           <h2>Have something meaningful to build?</h2>
-          <p className="body-copy">
-            We partner with founders and product teams to engineer production software with craft and care.
-          </p>
         </div>
         <Link to="/contact" className="button button-lime">
           Start a project <ArrowUpRight size={16} />
@@ -2704,7 +2683,6 @@ function InsightArticle() {
             <time dateTime={article.publishedAt} className="cs-meta-pill">{article.publishedAt}</time>
           </div>
           <h1 className="insight-article-h1">{article.title}</h1>
-          <p className="insight-article-sub">{article.excerpt}</p>
         </div>
 
         {/* Minimal inline metadata line */}

@@ -9,382 +9,114 @@ export const PRODUCT_CONFIGS = {
   website: {
     id: 'website',
     label: 'Business Website',
-    desc: 'Company site, landing page, or online store',
-    baseTitle: 'Complete Website Base Build',
-    baseCost: 1000,
-    baseWeeks: 1.5,
-    defaultStep2: 'business',
+    shortName: 'Business Website',
+    startingFrom: '$500',
+    defaultTier: 'business',
     serviceLink: '/services/websites',
     serviceLabel: 'Custom website service',
     contactType: 'Website Design & Development',
-    stackSummary: ['React + Vite', 'Responsive Mobile UI', 'Technical SEO & Schema'],
     includedInBase: [
       'Custom mobile-friendly design',
       'Contact & lead inquiry form',
-      'Basic Google SEO & speed setup',
-      'Analytics setup',
-      'Live launch & 100% code ownership'
+      'Basic technical SEO & speed setup',
+      'Analytics & live launch',
+      '100% code ownership'
     ],
-    step2Heading: '02 / HOW MANY PAGES DO YOU NEED?',
-    step2Options: [
-      {
-        id: 'landing',
-        label: 'Single-Page Launch Site',
-        desc: '1 focused page built to capture leads',
-        costAdd: 0,
-        weeksAdd: 0
-      },
-      {
-        id: 'business',
-        label: 'Full Business Website (5–8 Pages)',
-        desc: 'Home, Services, About, Work & Contact pages',
-        costAdd: 500,
-        weeksAdd: 0.5
-      },
-      {
-        id: 'growth',
-        label: 'Multi-Page Site + Blog / CMS (10+ Pages)',
-        desc: 'Publish blogs and updates yourself anytime',
-        costAdd: 1200,
-        weeksAdd: 1.5
-      }
-    ],
-    step3Options: [
-      {
-        id: 'store',
-        label: 'Online Store / Paid Checkout',
-        desc: 'Accept direct online product orders and cards',
-        cost: 700,
-        weeks: 0.75
-      },
-      {
-        id: 'booking',
-        label: 'WhatsApp & Calendar Booking',
-        desc: 'Let visitors book calls or message WhatsApp',
-        cost: 250,
-        weeks: 0.25
-      },
-      {
-        id: 'motion',
-        label: 'Custom Animations & Interactive Visuals',
-        desc: 'Polished scroll transitions and interactive sections',
-        cost: 450,
-        weeks: 0.5
-      },
-      {
-        id: 'copy',
-        label: 'Full Copywriting (We Write All Page Text)',
-        desc: 'Clear headlines and conversion-focused page copy',
-        cost: 400,
-        weeks: 0.5
-      },
-      {
-        id: 'lang',
-        label: 'Multi-Language Support',
-        desc: 'Serve visitors in 2 or more languages',
-        cost: 350,
-        weeks: 0.5
-      }
-    ]
-  },
-  saas: {
-    id: 'saas',
-    label: 'Subscription Software (SaaS)',
-    desc: 'Web or mobile product customers pay to use',
-    baseTitle: 'Complete SaaS Base Build',
-    baseCost: 4000,
-    baseWeeks: 4.0,
-    defaultStep2: 'web',
-    serviceLink: '/services/saas-development',
-    serviceLabel: 'SaaS development service',
-    contactType: 'Web Application / SaaS MVP',
-    stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
-    includedInBase: [
-      'User sign-up, logins & team roles',
-      'Online payments & monthly subscriptions (Stripe / Razorpay)',
-      'Your main product workflow',
-      'Admin dashboard',
-      'Weekly working demos & 100% code ownership'
-    ],
-    step2Heading: '02 / WHERE WILL PEOPLE USE IT?',
-    step2Options: [
-      {
-        id: 'web',
-        label: 'Web App Only',
-        desc: 'Runs in any phone or desktop browser',
-        costAdd: 0,
-        weeksAdd: 0
-      },
-      {
-        id: 'web_mobile',
-        label: 'Web + Mobile App (Android & iOS)',
-        desc: 'Adds Google Play & Apple App Store apps',
-        costAdd: 3000,
-        weeksAdd: 3.0
-      }
-    ],
-    step3Options: [
-      {
-        id: 'ai',
-        label: 'AI Features (Smart Replies, Summaries or Doc Reading)',
-        desc: 'Automated summaries, smart replies, or PDF extraction',
-        cost: 1200,
-        weeks: 1.0
-      },
-      {
-        id: 'apis',
-        label: 'Connect External Apps (WhatsApp, Accounting, CRM APIs)',
-        desc: 'Sync data with tools your customers already use',
-        cost: 800,
-        weeks: 0.5
-      },
-      {
-        id: 'chat',
-        label: 'Live In-App Chat or Real-Time Tracking',
-        desc: 'Instant messaging, live feeds, or status alerts',
-        cost: 850,
-        weeks: 0.5
-      },
-      {
-        id: 'site',
-        label: 'Separate Marketing Website',
-        desc: 'Dedicated SEO homepage to drive new sign-ups',
-        cost: 750,
-        weeks: 0.5
-      }
-    ]
-  },
-  marketplace: {
-    id: 'marketplace',
-    label: 'Marketplace or Booking Platform',
-    desc: 'Connect buyers and sellers, or book services',
-    baseTitle: 'Complete Marketplace Base Build',
-    baseCost: 4800,
-    baseWeeks: 5.0,
-    defaultStep2: 'mobile_first',
-    serviceLink: '/services/mobile-app-development',
-    serviceLabel: 'Mobile app service',
-    contactType: 'Mobile Application (iOS & Android)',
-    stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
-    includedInBase: [
-      'Separate buyer & seller accounts and dashboards',
-      'Listings, search & booking/order flow',
-      'In-app checkout & seller payouts',
-      'Ratings, reviews & admin panel',
-      'Weekly demos & 100% code ownership'
-    ],
-    step2Heading: '02 / WHERE WILL PEOPLE USE IT?',
-    step2Options: [
-      {
-        id: 'web',
-        label: 'Web Platform Only',
-        desc: 'Mobile-friendly browser marketplace for buyers & sellers',
-        costAdd: 0,
-        weeksAdd: 0
-      },
-      {
-        id: 'mobile_first',
-        label: 'Mobile App (Android & iOS) + Web Admin',
-        desc: 'Flutter Play & App Store apps + admin',
-        costAdd: 2000,
-        weeksAdd: 2.0
-      },
-      {
-        id: 'web_mobile',
-        label: 'Full Web + Mobile App (Android & iOS)',
-        desc: 'Full browser marketplace plus Android & iOS apps',
-        costAdd: 3200,
-        weeksAdd: 3.0
-      }
-    ],
-    step3Options: [
-      {
-        id: 'maps',
-        label: 'Maps, Nearby Search & GPS Tracking',
-        desc: 'Location discovery, map pins, or GPS check-ins',
-        cost: 800,
-        weeks: 0.5
-      },
-      {
-        id: 'chat',
-        label: 'Live Buyer–Seller Chat',
-        desc: 'Direct in-app messaging with push notifications',
-        cost: 850,
-        weeks: 0.5
-      },
-      {
-        id: 'ai_match',
-        label: 'AI Smart Matching or Photo Scanning',
-        desc: 'Smart matching or camera-based item verification',
-        cost: 1200,
-        weeks: 1.0
-      },
-      {
-        id: 'currency',
-        label: 'Multi-Currency / Multi-Language Support',
-        desc: 'Serve buyers and sellers across multiple regions',
-        cost: 600,
-        weeks: 0.5
-      },
-      {
-        id: 'site',
-        label: 'Separate Marketing Website',
-        desc: 'SEO landing site to attract new users',
-        cost: 750,
-        weeks: 0.5
-      }
-    ]
-  },
-  crm: {
-    id: 'crm',
-    label: 'Internal CRM / Client Portal',
-    desc: 'Manage leads, invoices, jobs, and staff',
-    baseTitle: 'Complete CRM Portal Base Build',
-    baseCost: 3500,
-    baseWeeks: 3.5,
-    defaultStep2: 'internal',
-    serviceLink: '/services/custom-crm-development',
-    serviceLabel: 'Custom CRM service',
-    contactType: 'Custom CRM / Operations Portal',
-    stackSummary: ['React + Vite', 'Node.js APIs', 'PostgreSQL / Supabase'],
-    includedInBase: [
-      'Staff logins & role permissions',
-      'Custom lead, client or order pipeline',
-      'Invoicing & daily operations dashboard',
-      'Exportable CSV / PDF reports',
-      'Weekly demos & 100% code ownership'
-    ],
-    step2Heading: '02 / WHO WILL LOG IN TO THIS PORTAL?',
-    step2Options: [
-      {
-        id: 'internal',
-        label: 'Internal Team Web Portal',
-        desc: 'Built for staff on desktop or phone browsers',
-        costAdd: 0,
-        weeksAdd: 0
-      },
-      {
-        id: 'client_portal',
-        label: 'Team Portal + Customer Login Portal',
-        desc: 'Clients log in to track orders or invoices',
-        costAdd: 1000,
-        weeksAdd: 1.0
-      },
-      {
-        id: 'field_app',
-        label: 'Web Portal + Field Staff Mobile App (Android & iOS)',
-        desc: 'On-site teams update jobs from mobile apps',
-        costAdd: 2800,
-        weeksAdd: 3.0
-      }
-    ],
-    step3Options: [
-      {
-        id: 'sync',
-        label: 'WhatsApp, Email & Accounting Software Sync',
-        desc: 'Connect WhatsApp, Gmail, QuickBooks, or Xero',
-        cost: 850,
-        weeks: 0.75
-      },
-      {
-        id: 'migration',
-        label: 'Import Old Data from Spreadsheets or Previous CRM',
-        desc: 'Cleanly migrate existing customer and order history',
-        cost: 500,
-        weeks: 0.5
-      },
-      {
-        id: 'ai_docs',
-        label: 'AI Document / Bill Reading & Auto-Fill',
-        desc: 'Extract data from PDFs and bills automatically',
-        cost: 1100,
-        weeks: 1.0
-      },
-      {
-        id: 'followups',
-        label: 'Automated Payment Follow-Ups & Alerts',
-        desc: 'Send scheduled reminders for overdue invoices',
-        cost: 600,
-        weeks: 0.5
-      }
+    tiers: [
+      { id: 'landing', label: 'Simple Site (1–4 pages)', low: 500, high: 800, timeline: '10–15 days', inHouseWeeks: 2 },
+      { id: 'business', label: 'Full Custom Website (5–10 pages)', low: 1300, high: 1700, timeline: '2–4 weeks', inHouseWeeks: 3 },
+      { id: 'growth', label: 'Multi-Page Site + Blog / Store', low: 1800, high: 2500, timeline: '3–5 weeks', inHouseWeeks: 4 }
     ]
   },
   ai: {
     id: 'ai',
     label: 'AI Tool & Automation',
-    desc: 'Automate documents, support, or repetitive ops',
-    baseTitle: 'Complete AI System Base Build',
-    baseCost: 2200,
-    baseWeeks: 2.5,
-    defaultStep2: 'dashboard',
+    shortName: 'AI Tool',
+    startingFrom: '$1,000',
+    defaultTier: 'dashboard',
     serviceLink: '/services/ai-automation-systems',
     serviceLabel: 'AI automation service',
     contactType: 'AI Automation System',
-    stackSummary: ['Node.js Workers', 'LLM / Vision Pipeline', 'PostgreSQL + Redis'],
     includedInBase: [
-      'Complete core AI workflow (text, PDF, or data processing)',
-      'Safety guardrails & reliable fallbacks',
-      'Usage logs & cost controls',
-      'Live API/webhook trigger & 100% code ownership'
+      'Core AI workflow (text, PDF, or data)',
+      'Safety guardrails & fallbacks',
+      'Usage logs & cost limits',
+      'API/webhook trigger & 100% code ownership'
     ],
-    step2Heading: '02 / HOW SHOULD YOUR TEAM USE THE AI?',
-    step2Options: [
-      {
-        id: 'backend',
-        label: 'Background Automation Only',
-        desc: 'Runs behind the scenes via email or webhooks',
-        costAdd: 0,
-        weeksAdd: 0
-      },
-      {
-        id: 'dashboard',
-        label: 'Web Dashboard + AI Workflow',
-        desc: 'Upload files, review outputs, and adjust rules',
-        costAdd: 900,
-        weeksAdd: 1.0
-      },
-      {
-        id: 'mobile_ai',
-        label: 'Mobile + Web AI App (Android & iOS)',
-        desc: 'Dedicated app for camera or field AI',
-        costAdd: 2800,
-        weeksAdd: 2.5
-      }
+    tiers: [
+      { id: 'backend', label: 'Background Automation', low: 1000, high: 1500, timeline: '2–3 weeks', inHouseWeeks: 3 },
+      { id: 'dashboard', label: 'Web Dashboard + AI Workflow', low: 1600, high: 2200, timeline: '3–4 weeks', inHouseWeeks: 4 },
+      { id: 'mobile_ai', label: 'Web + Mobile AI App (Android & iOS)', low: 2800, high: 3600, timeline: '5–7 weeks', inHouseWeeks: 6 }
+    ]
+  },
+  crm: {
+    id: 'crm',
+    label: 'Internal CRM / Client Portal',
+    shortName: 'CRM',
+    startingFrom: '$1,600',
+    defaultTier: 'internal',
+    serviceLink: '/services/custom-crm-development',
+    serviceLabel: 'Custom CRM service',
+    contactType: 'Custom CRM / Operations Portal',
+    includedInBase: [
+      'Staff logins & permissions',
+      'Custom lead, client or order pipeline',
+      'Invoicing & ops dashboard',
+      'CSV / PDF report exports',
+      'Weekly demos & 100% code ownership'
     ],
-    step3Options: [
-      {
-        id: 'vision',
-        label: 'Camera / Photo Vision Scanning',
-        desc: 'Inspect photos, verify items, or read labels',
-        cost: 1100,
-        weeks: 1.0
-      },
-      {
-        id: 'bot',
-        label: 'WhatsApp or Customer Support AI Bot',
-        desc: 'Answer FAQs and qualify leads 24/7',
-        cost: 850,
-        weeks: 0.75
-      },
-      {
-        id: 'sync',
-        label: 'Sync Outputs to Your Existing CRM / ERP / Slack',
-        desc: 'Push structured AI results into team tools',
-        cost: 700,
-        weeks: 0.5
-      },
-      {
-        id: 'review',
-        label: 'Human Approval Queue Before Actions Go Live',
-        desc: 'Let staff approve uncertain outputs in 1 click',
-        cost: 550,
-        weeks: 0.5
-      }
+    tiers: [
+      { id: 'internal', label: 'Internal Team Portal', low: 1600, high: 2200, timeline: '3–4 weeks', inHouseWeeks: 4 },
+      { id: 'client_portal', label: 'Team + Customer Login Portal', low: 2300, high: 3000, timeline: '4–5 weeks', inHouseWeeks: 5 },
+      { id: 'field_app', label: 'Web Portal + Field Mobile App (Android & iOS)', low: 3400, high: 4400, timeline: '6–8 weeks', inHouseWeeks: 7 }
+    ]
+  },
+  saas: {
+    id: 'saas',
+    label: 'Subscription Software (SaaS)',
+    shortName: 'SaaS',
+    startingFrom: '$2,200',
+    defaultTier: 'web',
+    serviceLink: '/services/saas-development',
+    serviceLabel: 'SaaS development service',
+    contactType: 'Web Application / SaaS MVP',
+    includedInBase: [
+      'User accounts, logins & roles',
+      'Stripe / Razorpay subscriptions',
+      'Core product workflow',
+      'Admin dashboard',
+      'Weekly demos & 100% code ownership'
+    ],
+    tiers: [
+      { id: 'web', label: 'Web App Only', low: 2200, high: 3000, timeline: '4–6 weeks', inHouseWeeks: 5 },
+      { id: 'web_mobile', label: 'Web + Mobile App (Android & iOS)', low: 4000, high: 5200, timeline: '7–9 weeks', inHouseWeeks: 8 }
+    ]
+  },
+  marketplace: {
+    id: 'marketplace',
+    label: 'Marketplace or Booking Platform',
+    shortName: 'Marketplace',
+    startingFrom: '$2,800',
+    defaultTier: 'mobile_first',
+    serviceLink: '/services/mobile-app-development',
+    serviceLabel: 'Mobile app service',
+    contactType: 'Mobile Application (iOS & Android)',
+    includedInBase: [
+      'Buyer & seller dashboards',
+      'Listings, search & booking flow',
+      'In-app checkout & seller payouts',
+      'Ratings, reviews & admin panel',
+      'Weekly demos & 100% code ownership'
+    ],
+    tiers: [
+      { id: 'web', label: 'Web Platform Only', low: 2800, high: 3600, timeline: '5–7 weeks', inHouseWeeks: 6 },
+      { id: 'mobile_first', label: 'Mobile App (Android & iOS) + Web Admin', low: 4200, high: 5200, timeline: '7–9 weeks', inHouseWeeks: 8 },
+      { id: 'web_mobile', label: 'Full Web + Mobile App (Android & iOS)', low: 4800, high: 6000, timeline: '8–10 weeks', inHouseWeeks: 9 }
     ]
   }
 }
 
-const PRODUCT_ORDER = ['website', 'saas', 'marketplace', 'crm', 'ai']
+const PRODUCT_ORDER = ['website', 'ai', 'crm', 'saas', 'marketplace']
 
 const LEGACY_TYPE_ALIASES = {
   'b2b-saas': 'saas',
@@ -399,9 +131,8 @@ const usd = new Intl.NumberFormat('en-US', {
 })
 
 export default function SaasMvpCalculator() {
-  const [productType, setProductType] = useState('saas')
-  const [platform, setPlatform] = useState(PRODUCT_CONFIGS.saas.defaultStep2)
-  const [selectedFeatures, setSelectedFeatures] = useState([])
+  const [productType, setProductType] = useState('website')
+  const [tier, setTier] = useState(PRODUCT_CONFIGS.website.defaultTier)
   const [copiedState, setCopiedState] = useState('')
 
   useEffect(() => {
@@ -409,25 +140,16 @@ export default function SaasMvpCalculator() {
     const params = new URLSearchParams(window.location.search)
     const rawType = params.get('type')
     const mappedType = LEGACY_TYPE_ALIASES[rawType] || rawType
-    const nextType = mappedType && PRODUCT_CONFIGS[mappedType] ? mappedType : 'saas'
+    const nextType = mappedType && PRODUCT_CONFIGS[mappedType] ? mappedType : 'website'
     const cfg = PRODUCT_CONFIGS[nextType]
 
     setProductType(nextType)
 
-    const pPlat = params.get('platform')
-    if (pPlat && cfg.step2Options.some((o) => o.id === pPlat)) {
-      setPlatform(pPlat)
+    const pTier = params.get('tier') || params.get('platform')
+    if (pTier && cfg.tiers.some((t) => t.id === pTier)) {
+      setTier(pTier)
     } else {
-      setPlatform(cfg.defaultStep2)
-    }
-
-    const pFeat = params.get('features')
-    if (pFeat !== null) {
-      const validIds = new Set(cfg.step3Options.map((f) => f.id))
-      const parsed = pFeat.split(',').map((s) => s.trim()).filter((id) => validIds.has(id))
-      setSelectedFeatures(parsed)
-    } else {
-      setSelectedFeatures([])
+      setTier(cfg.defaultTier)
     }
   }, [])
 
@@ -437,141 +159,59 @@ export default function SaasMvpCalculator() {
     if (!nextCfg) return
 
     setProductType(nextType)
-    setPlatform(nextCfg.defaultStep2)
-    setSelectedFeatures([])
+    setTier(nextCfg.defaultTier)
   }
 
-  const toggleFeature = (id) => {
-    setSelectedFeatures((prev) => (
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    ))
-  }
-
-  const activeConfig = PRODUCT_CONFIGS[productType] || PRODUCT_CONFIGS.saas
+  const activeConfig = PRODUCT_CONFIGS[productType] || PRODUCT_CONFIGS.website
 
   const estimate = useMemo(() => {
     const cfg = activeConfig
-    const platObj = cfg.step2Options.find((p) => p.id === platform) || cfg.step2Options[0]
-    const activeFeatureObjs = cfg.step3Options.filter((f) => selectedFeatures.includes(f.id))
+    const tierObj = cfg.tiers.find((t) => t.id === tier) || cfg.tiers[0]
+    const mid = (tierObj.low + tierObj.high) / 2
 
-    const featureCost = activeFeatureObjs.reduce((sum, f) => sum + f.cost, 0)
-    const featureWeeks = activeFeatureObjs.reduce((sum, f) => sum + f.weeks, 0)
-
-    const studioMidCost = cfg.baseCost + platObj.costAdd + featureCost
-    const studioLow = Math.round((studioMidCost * 0.90) / 50) * 50
-    const studioHigh = Math.round((studioMidCost * 1.12) / 50) * 50
-
-    const rawWeeks = cfg.baseWeeks + platObj.weeksAdd + featureWeeks
-    const totalWeeks = Math.max(1, Math.round(rawWeeks))
-    const weekLow = Math.max(1, Math.round(rawWeeks - 0.5))
-    const weekHigh = Math.max(weekLow + 1, Math.round(rawWeeks + 1.0))
-
-    const agencyLow = Math.round((studioMidCost * 2.5) / 250) * 250
-    const agencyHigh = Math.round((studioMidCost * 3.5) / 250) * 250
-    const inHouseLow = Math.round((totalWeeks * 3500 + 6000) / 500) * 500
-    const inHouseHigh = Math.round((totalWeeks * 5000 + 10000) / 500) * 500
-
-    const stack = [...cfg.stackSummary]
-    if (
-      (platform === 'web_mobile' || platform === 'mobile_first' || platform === 'field_app' || platform === 'mobile_ai') &&
-      !stack.includes('Flutter (Android & iOS)')
-    ) {
-      stack.push('Flutter (Android & iOS)')
-    }
-    if (cfg.id === 'saas' || cfg.id === 'marketplace' || selectedFeatures.includes('store')) {
-      stack.push('Stripe / Razorpay Payments')
-    }
-    if (selectedFeatures.includes('chat')) {
-      stack.push('Redis Live Events')
-    }
-    if (
-      (selectedFeatures.includes('ai') || selectedFeatures.includes('ai_match') || selectedFeatures.includes('ai_docs') || selectedFeatures.includes('vision')) &&
-      !stack.includes('LLM / Vision Pipeline')
-    ) {
-      stack.push('LLM / Vision Pipeline')
-    }
-
-    const midEnd = Math.max(2, totalWeeks - 1)
-    const milestones = [
-      {
-        window: 'Week 1',
-        title: cfg.id === 'website' ? 'Design Direction & Live Staging Link' : 'Architecture, Data Model & Staging Setup',
-        detail: cfg.id === 'website'
-          ? `Lock ${platObj.label.toLowerCase()}, mobile layout, and interactive staging preview.`
-          : `Lock ${platObj.label.toLowerCase()}, database schema, user permissions, and live staging URL.`
-      },
-      {
-        window: totalWeeks <= 2 ? 'Week 1–2' : totalWeeks <= 4 ? 'Weeks 2–3' : `Weeks 2–${midEnd}`,
-        title: 'Core Build & Weekly Demos',
-        detail: `Build ${cfg.label} with ${activeFeatureObjs.length > 0 ? activeFeatureObjs.map((f) => f.label).slice(0, 2).join(' + ') : 'your complete base build'}, reviewed in weekly working demos.`
-      },
-      {
-        window: `Week ${totalWeeks}`,
-        title: 'QA Polish & Full Ownership Handover',
-        detail: 'Cross-device testing, launch checklist, and 100% source code + cloud account transfer.'
-      }
-    ]
+    const agencyLow = Math.round((mid * 2.5) / 250) * 250
+    const agencyHigh = Math.round((mid * 3.5) / 250) * 250
+    const inHouseLow = Math.round((tierObj.inHouseWeeks * 3500 + 6000) / 500) * 500
+    const inHouseHigh = Math.round((tierObj.inHouseWeeks * 5000 + 10000) / 500) * 500
 
     return {
       cfg,
-      platObj,
-      activeFeatureObjs,
-      studioMidCost,
-      studioLow,
-      studioHigh,
+      tierObj,
       agencyLow,
       agencyHigh,
       inHouseLow,
       inHouseHigh,
-      weekLow,
-      weekHigh,
-      displayRange: `${usd.format(studioLow)} – ${usd.format(studioHigh)}`,
-      displayTimeline: `${weekLow} – ${weekHigh} ${weekHigh === 1 ? 'week' : 'weeks'}`,
-      stack,
-      milestones
+      displayRange: `${usd.format(tierObj.low)} – ${usd.format(tierObj.high)}`,
+      displayTimeline: tierObj.timeline
     }
-  }, [activeConfig, platform, selectedFeatures])
+  }, [activeConfig, tier])
 
   const shareUrl = useMemo(() => {
     const params = new URLSearchParams()
     params.set('type', productType)
-    params.set('platform', platform)
-    if (selectedFeatures.length > 0) {
-      params.set('features', selectedFeatures.join(','))
-    }
+    params.set('tier', tier)
     return `https://yorven.in/tools/saas-mvp-calculator?${params.toString()}`
-  }, [productType, platform, selectedFeatures])
+  }, [productType, tier])
 
-  const markdownSpec = useMemo(() => {
+  const markdownSummary = useMemo(() => {
     const baseItems = estimate.cfg.includedInBase.map((item) => `- ${item}`).join('\n')
-    const feats = estimate.activeFeatureObjs.length
-      ? estimate.activeFeatureObjs.map((f) => `- ${f.label} (+${usd.format(f.cost)})`).join('\n')
-      : '- None (all essentials covered in base price)'
     return [
-      `# Project Scope Estimate — ${estimate.cfg.label}`,
+      `# Rough Ballpark Estimate — ${estimate.cfg.label}`,
       '',
-      `- **Base Build:** ${estimate.cfg.baseTitle} (${usd.format(estimate.cfg.baseCost)})`,
-      `- **Setup:** ${estimate.platObj.label} (${estimate.platObj.costAdd === 0 ? 'Included' : `+${usd.format(estimate.platObj.costAdd)}`})`,
-      `- **Estimated Midpoint:** ${usd.format(estimate.studioMidCost)}`,
-      `- **Yorven Fixed-Scope Range (-10% / +12%):** ${usd.format(estimate.studioLow)} – ${usd.format(estimate.studioHigh)} (${estimate.displayTimeline})`,
-      `- **Tech Stack:** ${estimate.stack.join(' · ')}`,
+      `- **Setup:** ${estimate.tierObj.label}`,
+      `- **Rough Fixed-Scope Ballpark:** ${estimate.displayRange}`,
+      `- **Estimated Timeline:** ${estimate.displayTimeline}`,
       `- **Related Service:** https://yorven.in${estimate.cfg.serviceLink}`,
       '',
-      '## Already Included in Base Price',
+      `## Included in your ${estimate.cfg.shortName}`,
       baseItems,
-      '',
-      '## Optional Extras Selected',
-      feats,
       '',
       `Generated via Yorven Project Calculator: ${shareUrl}`
     ].join('\n')
   }, [estimate, shareUrl])
 
   const contactHref = useMemo(() => {
-    const featSummary = estimate.activeFeatureObjs.length > 0
-      ? ` Extras: ${estimate.activeFeatureObjs.map((f) => f.label).join(', ')}.`
-      : ''
-    const summary = `Estimated via Yorven Calculator: ${estimate.cfg.label} (${estimate.platObj.label}).${featSummary} Benchmark: ${usd.format(estimate.studioLow)}-${usd.format(estimate.studioHigh)}, ${estimate.displayTimeline}.`
+    const summary = `Rough ballpark via Yorven Calculator: ${estimate.cfg.label} (${estimate.tierObj.label}) — ${estimate.displayRange}, ${estimate.displayTimeline}.`
     return `/contact?type=${encodeURIComponent(estimate.cfg.contactType)}&summary=${encodeURIComponent(summary)}`
   }, [estimate])
 
@@ -613,13 +253,13 @@ export default function SaasMvpCalculator() {
         <div className="service-hero-titles">
           <h1 className="service-editorial-h1">Website, App &amp; SaaS Cost Calculator</h1>
           <p className="service-editorial-sub">
-            Fixed-price estimates. Essentials included.
+            Pick your project type and size for a rough fixed-scope ballpark.
           </p>
         </div>
       </header>
 
       <section className="saas-calc-grid" aria-label="Interactive Project Cost Estimator">
-        {/* Left: Dynamic 3-Step Controls */}
+        {/* Left: Minimal 2-Step Controls */}
         <div className="saas-calc-controls">
           <div className="calc-group">
             <span className="cs-story-num">01 / WHAT ARE YOU BUILDING?</span>
@@ -635,7 +275,7 @@ export default function SaasMvpCalculator() {
                     aria-pressed={productType === item.id}
                   >
                     <span className="calc-choice-title">{item.label}</span>
-                    <small>From {usd.format(item.baseCost)}</small>
+                    <small>From {item.startingFrom}</small>
                   </button>
                 )
               })}
@@ -643,58 +283,30 @@ export default function SaasMvpCalculator() {
           </div>
 
           <div className="calc-group">
-            <span className="cs-story-num">{activeConfig.step2Heading}</span>
-            <div className={`calc-option-grid ${activeConfig.step2Options.length === 2 ? 'cols-2' : ''}`}>
-              {activeConfig.step2Options.map((item) => (
+            <span className="cs-story-num">02 / CHOOSE YOUR SETUP</span>
+            <div className={`calc-option-grid ${activeConfig.tiers.length === 2 ? 'cols-2' : ''}`}>
+              {activeConfig.tiers.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={`calc-choice-btn ${platform === item.id ? 'is-selected' : ''}`}
-                  onClick={() => setPlatform(item.id)}
-                  aria-pressed={platform === item.id}
+                  className={`calc-choice-btn ${tier === item.id ? 'is-selected' : ''}`}
+                  onClick={() => setTier(item.id)}
+                  aria-pressed={tier === item.id}
                 >
                   <span className="calc-choice-title">{item.label}</span>
-                  <small>
-                    {item.costAdd === 0 ? 'Included' : `+${usd.format(item.costAdd)}`}
-                  </small>
+                  <small>{usd.format(item.low)} – {usd.format(item.high)}</small>
                 </button>
               ))}
             </div>
           </div>
-
-          <div className="calc-group">
-            <span className="cs-story-num">03 / OPTIONAL EXTRAS</span>
-            <div className="calc-feature-grid">
-              {activeConfig.step3Options.map((feat) => {
-                const checked = selectedFeatures.includes(feat.id)
-                return (
-                  <button
-                    key={feat.id}
-                    type="button"
-                    role="checkbox"
-                    aria-checked={checked}
-                    className={`calc-feature-btn ${checked ? 'is-checked' : ''}`}
-                    onClick={() => toggleFeature(feat.id)}
-                  >
-                    <span className={`calc-check-box ${checked ? 'is-checked' : ''}`} aria-hidden="true">
-                      {checked && <Check size={14} strokeWidth={2.75} />}
-                    </span>
-                    <span className="calc-feature-name">{feat.label}</span>
-                    <span className="calc-feature-weight">+{usd.format(feat.cost)}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
         </div>
 
-        {/* Right: Live Output Panel */}
+        {/* Right: Ultra-Clean Hairline Results Panel */}
         <aside id="calc-results-panel" className="saas-calc-output" aria-live="polite">
           <div className="calc-result-card">
-            <span className="eyebrow">Yorven Fixed-Scope Estimate</span>
             <div className="calc-kpi-pair">
               <div>
-                <small>Estimated Budget (USD)</small>
+                <small>Rough Estimate</small>
                 <strong className="calc-kpi-value">{estimate.displayRange}</strong>
               </div>
               <div>
@@ -703,35 +315,26 @@ export default function SaasMvpCalculator() {
               </div>
             </div>
 
-            {/* Minimalist Hairline Breakdown */}
-            <div className="calc-breakdown-plain">
-              <ul className="calc-breakdown-list">
-                <li>
-                  <span>{activeConfig.baseTitle} ({activeConfig.baseWeeks} wks)</span>
-                  <strong>{usd.format(activeConfig.baseCost)}</strong>
-                </li>
-                {estimate.platObj.costAdd > 0 && (
-                  <li>
-                    <span>{estimate.platObj.label} (+{estimate.platObj.weeksAdd} wks)</span>
-                    <strong>+{usd.format(estimate.platObj.costAdd)}</strong>
-                  </li>
-                )}
-                {estimate.activeFeatureObjs.map((feat) => (
-                  <li key={feat.id}>
-                    <span>{feat.label} (+{feat.weeks} wk{feat.weeks !== 1 ? 's' : ''})</span>
-                    <strong>+{usd.format(feat.cost)}</strong>
-                  </li>
+            <p className="calc-rate-note calc-ballpark-note">
+              Rough fixed-scope ballpark. Final quote depends on your exact pages and requirements.
+            </p>
+
+            {/* Dynamic Product-Specific Base List */}
+            <div className="calc-included-plain">
+              <span className="calc-included-heading">Included in your {activeConfig.shortName}</span>
+              <div className="calc-included-list is-two-col">
+                {activeConfig.includedInBase.map((item) => (
+                  <span key={item} className="calc-included-item">
+                    <Check size={14} className="sh-check" />
+                    <span>{item}</span>
+                  </span>
                 ))}
-                <li className="calc-breakdown-total">
-                  <span>Midpoint ({usd.format(estimate.studioMidCost)}) → Fixed-Scope Range</span>
-                  <strong>{estimate.displayRange}</strong>
-                </li>
-              </ul>
+              </div>
             </div>
 
             <div className="calc-primary-cta">
               <Link to={contactHref} className="button button-green cs-cta-btn">
-                Lock this scope <ArrowUpRight size={16} />
+                Get an exact quote <ArrowUpRight size={16} />
               </Link>
               <div className="calc-text-actions">
                 <button type="button" onClick={() => handleCopy('link', shareUrl)}>
@@ -739,57 +342,18 @@ export default function SaasMvpCalculator() {
                   <span>{copiedState === 'link' ? 'Link copied' : 'Copy link'}</span>
                 </button>
                 <span aria-hidden="true">·</span>
-                <button type="button" onClick={() => handleCopy('md', markdownSpec)}>
+                <button type="button" onClick={() => handleCopy('md', markdownSummary)}>
                   <Copy size={14} />
-                  <span>{copiedState === 'md' ? 'Spec copied' : 'Copy spec'}</span>
+                  <span>{copiedState === 'md' ? 'Summary copied' : 'Copy summary'}</span>
                 </button>
               </div>
             </div>
 
-            {/* 3 Minimal Collapsible Accordions (closed by default, in DOM for SEO) */}
+            {/* Single Collapsed Accordion (closed by default, in DOM for SEO) */}
             <div className="calc-accordions">
               <details className="calc-details">
                 <summary>
-                  <span>Included in base price ({activeConfig.includedInBase.length})</span>
-                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
-                </summary>
-                <div className="calc-details-body">
-                  <div className="calc-included-list">
-                    {activeConfig.includedInBase.map((item) => (
-                      <span key={item} className="calc-included-item">
-                        <Check size={14} className="sh-check" />
-                        <span>{item}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </details>
-
-              <details className="calc-details">
-                <summary>
-                  <span>Milestones &amp; tech stack</span>
-                  <Plus size={15} className="calc-details-icon" aria-hidden="true" />
-                </summary>
-                <div className="calc-details-body">
-                  <div className="caps-row" style={{ marginBottom: '1rem' }}>
-                    {estimate.stack.map((tech) => (
-                      <span key={tech} className="caps-pill glass-pill">{tech}</span>
-                    ))}
-                  </div>
-                  <ul className="sh-deliv-list">
-                    {estimate.milestones.map((ms) => (
-                      <li key={ms.window}>
-                        <Check size={14} className="sh-check" />
-                        <span><b>{ms.window} — {ms.title}:</b> {ms.detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </details>
-
-              <details className="calc-details">
-                <summary>
-                  <span>How Yorven compares to agencies</span>
+                  <span>Compare vs. traditional agencies</span>
                   <Plus size={15} className="calc-details-icon" aria-hidden="true" />
                 </summary>
                 <div className="calc-details-body">
@@ -806,12 +370,12 @@ export default function SaasMvpCalculator() {
                       <tbody>
                         <tr>
                           <th scope="row">Yorven (Fixed Price)</th>
-                          <td data-label="Est. Cost">{usd.format(estimate.studioLow)}–{usd.format(estimate.studioHigh)}</td>
+                          <td data-label="Est. Cost">{estimate.displayRange}</td>
                           <td data-label="First Version">Week 1</td>
                           <td data-label="Ownership">100% yours</td>
                         </tr>
                         <tr>
-                          <th scope="row">Hourly Agency</th>
+                          <th scope="row">Traditional Agency</th>
                           <td data-label="Est. Cost">{usd.format(estimate.agencyLow)}–{usd.format(estimate.agencyHigh)}</td>
                           <td data-label="First Version">Weeks 4–6</td>
                           <td data-label="Ownership">Hourly billing</td>
@@ -849,44 +413,49 @@ export default function SaasMvpCalculator() {
           className="button button-green calc-mobile-sticky-btn"
           onClick={scrollToBreakdown}
         >
-          <span>View Breakdown</span>
+          <span>View Estimate</span>
           <ArrowDown size={15} />
         </button>
       </div>
 
-      {/* Below-the-Fold Methodology Table (Static Prerendered HTML) */}
-      <section className="service-deliverables-block" aria-label="Transparent Estimation Methodology">
-        <span className="eyebrow">Methodology</span>
-        <h2 className="service-section-h2">How complete base builds and optional extras shape cost</h2>
+      {/* Below-the-Fold Ballpark Guide Table (Static Prerendered HTML) */}
+      <section className="service-deliverables-block" aria-label="Typical Project Ballparks">
+        <span className="eyebrow">Benchmarks</span>
+        <h2 className="service-section-h2">Typical fixed-scope ballpark ranges</h2>
         <div className="service-comparison-wrap">
           <table className="service-comparison-table">
             <thead>
               <tr>
-                <th scope="col">Cost Driver</th>
-                <th scope="col">Typical Impact</th>
-                <th scope="col">What Is Already Included vs. Optional</th>
+                <th scope="col">Project Type</th>
+                <th scope="col">Typical Ballpark</th>
+                <th scope="col">What Is Included</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Business Website vs. SaaS Web App</th>
-                <td data-label="Typical Impact">From $1,000 vs. $4,000+</td>
-                <td data-label="Included vs. Optional">Websites include SEO, forms &amp; analytics; SaaS base builds include logins, Stripe/Razorpay billing &amp; admin.</td>
+                <th scope="row">Business Website</th>
+                <td data-label="Typical Ballpark">$500 – $2,500</td>
+                <td data-label="What Is Included">Mobile-friendly custom design, contact form, basic technical SEO, analytics, and 100% code ownership.</td>
               </tr>
               <tr>
-                <th scope="row">Web Browser vs. Android &amp; iOS Mobile App</th>
-                <td data-label="Typical Impact">+$2,000–$3,200 · +2.0–3.0 wks</td>
-                <td data-label="Included vs. Optional">Mobile apps require compiled Flutter screens, offline caching, device permissions, and store releases.</td>
+                <th scope="row">AI Tool &amp; Automation</th>
+                <td data-label="Typical Ballpark">$1,000 – $3,600</td>
+                <td data-label="What Is Included">Core AI workflow, safety guardrails &amp; fallbacks, usage logs, and API/webhook triggers.</td>
               </tr>
               <tr>
-                <th scope="row">Marketplace &amp; Custom CRM Bases</th>
-                <td data-label="Typical Impact">$4,800 vs. $3,500 base</td>
-                <td data-label="Included vs. Optional">Marketplaces include buyer/seller payouts &amp; reviews; CRMs include pipelines, invoicing &amp; CSV/PDF exports.</td>
+                <th scope="row">Internal CRM / Client Portal</th>
+                <td data-label="Typical Ballpark">$1,600 – $4,400</td>
+                <td data-label="What Is Included">Staff permissions, custom pipelines, invoicing/ops dashboard, and CSV/PDF report exports.</td>
               </tr>
               <tr>
-                <th scope="row">Optional AI &amp; Vision Add-Ons</th>
-                <td data-label="Typical Impact">+$1,100–$1,200 · +1.0 wk</td>
-                <td data-label="Included vs. Optional">Requires structured schema parsing, prompt/vision guardrails, latency tuning, and deterministic fallbacks.</td>
+                <th scope="row">Subscription Software (SaaS)</th>
+                <td data-label="Typical Ballpark">$2,200 – $5,200</td>
+                <td data-label="What Is Included">Logins &amp; roles, Stripe/Razorpay subscriptions, core workflow, admin panel, and weekly demos.</td>
+              </tr>
+              <tr>
+                <th scope="row">Marketplace or Booking Platform</th>
+                <td data-label="Typical Ballpark">$2,800 – $6,000</td>
+                <td data-label="What Is Included">Buyer/seller dashboards, listings &amp; search, checkout &amp; payouts, reviews, and admin panel.</td>
               </tr>
             </tbody>
           </table>
