@@ -1126,7 +1126,7 @@ export function ReelFluxCarousel({
         {projects.map((p) => (
           <li key={p.id}>
             <Link to={p.href}>
-              <span>{p.title} — {p.category} ({p.year})</span>
+              <span>{p.title} - {p.category} ({p.year})</span>
               <p>{p.tagline || p.description}</p>
               <img src={p.media} alt={p.alt || p.title} width={p.width} height={p.height} />
             </Link>

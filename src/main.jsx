@@ -13,7 +13,6 @@ import { TableOfContents } from './components/insights/TableOfContents'
 import { assembleParticles } from './components/particleAssemble'
 import './tokens.css'
 import './styles.css'
-import { MotionHighlight, MotionHighlightItem } from './components/ui/motion-highlight'
 import { ButtonRounded } from './components/ui/button-rounded'
 import { CountryCombobox } from './components/ui/country-combobox'
 import { FormSelect } from './components/ui/form-select'
@@ -24,11 +23,8 @@ import SlideCommit from './components/SlideCommit'
 import SEOHead from './components/seo/SEOHead'
 import { SafeImage } from './components/ui/SafeImage'
 import { PrivacyPolicy, TermsOfService, CookiePolicy } from './components/legal/LegalPages'
-import { CookieBanner } from './components/ui/CookieBanner'
-import { initGA, trackPageView } from './services/analytics'
+import { Analytics } from '@vercel/analytics/react'
 import { AuthProvider } from './dashboard/context/AuthContext'
-import Lenis from 'lenis'
-import 'lenis/dist/lenis.css'
 import { LiquidGlass } from './components/LiquidGlass'
 
 const DashboardLayout = React.lazy(() => import('./dashboard/components/DashboardLayout').then(m => ({ default: m.DashboardLayout })))
@@ -66,17 +62,8 @@ function ScrollToTop() {
         const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 96)
         if (immediate) {
           window.scrollTo(0, top)
-          if (window.__lenis) {
-            window.__lenis.resize()
-            window.__lenis.scrollTo(top, { immediate: true })
-          }
         } else {
-          if (window.__lenis) {
-            window.__lenis.resize()
-            window.__lenis.scrollTo(el, { offset: -96, duration: 1.2 })
-          } else {
-            window.scrollTo({ top, behavior: 'smooth' })
-          }
+          window.scrollTo({ top, behavior: 'smooth' })
         }
         return true
       }
@@ -94,12 +81,7 @@ function ScrollToTop() {
       }
     } else {
       prevPathRef.current = pathname
-      if (window.__lenis) {
-        window.__lenis.resize()
-        window.__lenis.scrollTo(0, { immediate: true })
-      } else {
-        window.scrollTo(0, 0)
-      }
+      window.scrollTo(0, 0)
     }
   }, [pathname, hash])
   return null
@@ -109,181 +91,15 @@ function ScrollToTop() {
 
 function useScrollMotion() {
   useEffect(() => {
-    const forceFull = new URLSearchParams(window.location.search).get('motion') === 'full'
-    const reduced = !forceFull && (window.matchMedia('(prefers-reduced-motion: reduce)').matches || localStorage.getItem('yorven-motion') === 'reduced')
     const root = document.documentElement
-    root.classList.add('motion-ready')
-    root.classList.toggle('motion-reduced', reduced)
-
-    const observer = reduced ? null : new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
-    document.querySelectorAll('.scroll-reveal, .stagger-reveal, .process-grid').forEach((element) => observer ? observer.observe(element) : element.classList.add('is-visible'))
     const onScroll = () => {
       root.classList.toggle('nav-scrolled', window.scrollY > 24)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     onScroll()
-    if (reduced) return () => { window.removeEventListener('scroll', onScroll); root.classList.remove('motion-ready', 'motion-reduced', 'nav-scrolled') }
-
-    const cleanups = []
-    const revealTimer = window.setTimeout(() => {
-      document.querySelectorAll('.scroll-reveal, .stagger-reveal, .masked-heading').forEach((element) => element.classList.add('is-visible'))
-    }, 2000)
-    let ctx = null
-    let disposed = false
-    const refresh = () => {
-      if (!disposed) ScrollTrigger.refresh()
-    }
-    const initRaf = window.requestAnimationFrame(() => {
-      if (disposed) return
-      ctx = gsap.context(() => {
-      const splitText = (element) => {
-        if (element.classList.contains('hero-headline-real') || element.closest('.hero-headline-real') || element.dataset.noSplit) return
-        if (!element.dataset.splitSource) element.dataset.splitSource = element.innerHTML
-        element.innerHTML = element.dataset.splitSource
-        const label = element.getAttribute('aria-label') || element.textContent.trim()
-        if (label) element.setAttribute('aria-label', label)
-        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
-        const nodes = []
-        while (walker.nextNode()) nodes.push(walker.currentNode)
-        nodes.forEach((node) => {
-          if (node.parentElement?.closest('.headline-mark')) return
-          const tokens = node.textContent.match(/\s+|[^\s]+/g) || []
-          const fragment = document.createDocumentFragment()
-          tokens.forEach((token) => {
-            if (/^\s+$/.test(token)) {
-              fragment.appendChild(document.createTextNode(token))
-              return
-            }
-            const word = document.createElement('span')
-            word.className = 'motion-word'
-            word.setAttribute('aria-hidden', 'true')
-            Array.from(token).forEach((character) => {
-              const char = document.createElement('span')
-              char.className = 'motion-char'
-              char.textContent = character
-              word.appendChild(char)
-            })
-            fragment.appendChild(word)
-          })
-          node.parentNode.replaceChild(fragment, node)
-        })
-        element.dataset.split = 'true'
-      }
-
-      const textTargets = document.querySelectorAll('h1:not(.hero-headline-real):not([data-no-split]), h2:not([data-no-split])')
-      textTargets.forEach(splitText)
-      const resplitText = () => {
-        textTargets.forEach((element) => {
-          if (element.classList.contains('hero-headline-real') || element.closest('.hero-headline-real') || element.dataset.noSplit) return
-          if (!element.dataset.splitSource) return
-          element.innerHTML = element.dataset.splitSource
-          element.dataset.split = 'false'
-          splitText(element)
-        })
-        ScrollTrigger.refresh()
-      }
-      let resizeTimer
-      const onResize = () => {
-        window.clearTimeout(resizeTimer)
-        resizeTimer = window.setTimeout(resplitText, 180)
-      }
-      window.addEventListener('resize', onResize, { passive: true })
-      document.fonts?.ready.then(resplitText)
-      cleanups.push(() => {
-        window.clearTimeout(resizeTimer)
-        window.removeEventListener('resize', onResize)
-      })
-      document.querySelectorAll('.eyebrow').forEach((element) => {
-        const label = element.textContent.trim()
-        element.dataset.scrambleLabel = label
-        element.setAttribute('aria-label', label)
-        const onEnter = () => scramble(element)
-        element.addEventListener('mouseenter', onEnter)
-        cleanups.push(() => {
-          element.removeEventListener('mouseenter', onEnter)
-          if (element.dataset.scrambleLabel) {
-            element.textContent = element.dataset.scrambleLabel
-            element.dataset.scrambling = 'false'
-          }
-        })
-      })
-      document.querySelectorAll('.button, .text-link, .nav-links a').forEach((element) => {
-        if (!element.dataset.roll) element.dataset.roll = element.textContent.trim()
-        element.setAttribute('aria-label', element.dataset.roll)
-      })
-
-      const headings = gsap.utils.toArray('h1:not(.hero-headline-real):not([data-no-split]), h2:not([data-no-split])')
-      headings.forEach((heading) => {
-        const chars = heading.querySelectorAll('.motion-char')
-        gsap.set(chars, { yPercent: 110, rotate: 6, transformOrigin: '0 100%' })
-        const trigger = heading.closest('.hero') ? undefined : { trigger: heading, start: 'top 88%', once: true }
-        gsap.to(chars, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.025, ease: 'expo.out', delay: heading.closest('.hero') ? 0.1 : 0, clearProps: 'transform', scrollTrigger: trigger })
-      })
-
-      gsap.utils.toArray('.lede, .body-copy, .section-intro, .page-intro, .hero-actions:not(.cinematic-cta-group)').forEach((element) => {
-        gsap.fromTo(element, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: element, start: 'top 88%', once: true } })
-      })
-
-      const manifesto = document.querySelector('.manifesto-copy')
-      if (manifesto) {
-        splitWords(manifesto)
-        gsap.fromTo(manifesto.querySelectorAll('.motion-word'), { opacity: 0.15 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: manifesto, start: 'top 78%', end: 'top 40%', scrub: true } })
-      }
-
-      document.querySelectorAll('.headline-mark path').forEach((path) => {
-        const length = path.getTotalLength()
-        gsap.set(path, { strokeDasharray: length, strokeDashoffset: length })
-        gsap.to(path, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out', delay: 0.55 })
-      })
-
-      const hero = document.querySelector('.hero')
-      const heroChars = hero?.querySelectorAll('h1 .motion-char')
-      if (hero && heroChars?.length) {
-        const quickY = Array.from(heroChars).map((char) => gsap.quickTo(char, 'y', { duration: 0.6, ease: 'elastic.out(1, .55)' }))
-        const quickSkew = Array.from(heroChars).map((char) => gsap.quickTo(char, 'skewX', { duration: 0.6, ease: 'elastic.out(1, .55)' }))
-        const centersX = []
-        const centersY = []
-        const updateCenters = () => heroChars.forEach((char, index) => {
-          const rect = char.getBoundingClientRect()
-          centersX[index] = rect.left + rect.width / 2
-          centersY[index] = rect.top + rect.height / 2
-        })
-        updateCenters()
-        const onPointerMove = (event) => {
-          heroChars.forEach((char, index) => {
-            const distance = Math.hypot(event.clientX - centersX[index], event.clientY - centersY[index])
-            const influence = Math.max(0, 1 - distance / 120)
-            quickY[index](-8 * influence)
-            quickSkew[index](6 * influence)
-            gsap.to(char, { color: influence > 0.02 ? 'var(--green)' : '', duration: 0.2, overwrite: true })
-          })
-        }
-        const resetPointer = () => heroChars.forEach((char, index) => { quickY[index](0); quickSkew[index](0); gsap.to(char, { color: '', duration: 0.6, overwrite: true }) })
-        window.addEventListener('resize', updateCenters, { passive: true })
-        hero.addEventListener('pointermove', onPointerMove, { passive: true })
-        hero.addEventListener('pointerleave', resetPointer)
-        cleanups.push(() => { window.removeEventListener('resize', updateCenters); hero.removeEventListener('pointermove', onPointerMove); hero.removeEventListener('pointerleave', resetPointer) })
-      }
-
-      })
-      document.fonts?.ready.then(refresh)
-      window.addEventListener('load', refresh, { once: true })
-    })
     return () => {
-      disposed = true
-      window.cancelAnimationFrame(initRaf)
-      window.clearTimeout(revealTimer)
-      cleanups.forEach((cleanup) => cleanup())
-      ctx?.revert()
-      observer?.disconnect()
-      window.removeEventListener('load', refresh)
       window.removeEventListener('scroll', onScroll)
-      root.classList.remove('motion-ready', 'motion-reduced', 'nav-scrolled')
+      root.classList.remove('nav-scrolled')
     }
   }, [])
 }
@@ -325,39 +141,6 @@ function splitWords(element) {
     if (index < words.length - 1) element.appendChild(document.createTextNode(' '))
   })
   element.dataset.splitWords = 'true'
-}
-
-function MotionToggle() {
-  const [forceFull, setForceFull] = useState(false)
-  const [reduced, setReduced] = useState(false)
-
-  useEffect(() => {
-    const isForceFull = new URLSearchParams(window.location.search).get('motion') === 'full'
-    const isReduced = !isForceFull && localStorage.getItem('yorven-motion') === 'reduced'
-    setForceFull(isForceFull)
-    setReduced(isReduced)
-    document.documentElement.dataset.motion = isForceFull ? 'full' : isReduced ? 'reduced' : 'full'
-  }, [])
-
-  const handleToggle = () => {
-    setReduced((prev) => {
-      const next = !prev
-      localStorage.setItem('yorven-motion', next ? 'reduced' : 'full')
-      document.documentElement.dataset.motion = forceFull ? 'full' : next ? 'reduced' : 'full'
-      return next
-    })
-  }
-
-  return (
-    <button
-      className="motion-toggle"
-      type="button"
-      aria-pressed={forceFull || reduced}
-      onClick={handleToggle}
-    >
-      {forceFull ? 'Full motion preview' : reduced ? 'Motion reduced' : 'Reduce motion'}
-    </button>
-  )
 }
 
 function MarqueeRow({ items, reverse = false }) {
@@ -464,11 +247,11 @@ function StickyBottomCta({ label = 'Start a project', to = '/contact', href }) {
       >
         {href ? (
           <a href={href} target="_blank" rel="noopener noreferrer" className="button button-lime sticky-btn">
-            {label} <ArrowUpRight size={16} />
+            {label}
           </a>
         ) : (
           <Link to={to} className="button button-lime sticky-btn">
-            {label} <ArrowUpRight size={16} />
+            {label}
           </Link>
         )}
       </LiquidGlass>
@@ -592,11 +375,27 @@ function Layout({ children }) {
     }
     document.addEventListener('keydown', onKey)
     document.body.classList.add('menu-open')
+    const savedScrollY = window.scrollY
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${savedScrollY}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
     // Give focus to first item after opening
     setTimeout(() => firstEl?.focus(), 50)
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.classList.remove('menu-open')
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.left = ''
+      document.body.style.right = ''
+      document.body.style.width = ''
+      window.scrollTo(0, savedScrollY)
     }
   }, [open])
 
@@ -646,34 +445,24 @@ function Layout({ children }) {
               <X size={20} />
             </button>
           </div>
-          <MotionHighlight activeValue={activeRoute} className="nav-highlight-group">
-            <MotionHighlightItem value="services">
-              <NavLink to="/services" onClick={() => setOpen(false)}>
-                Services
-              </NavLink>
-            </MotionHighlightItem>
-            <MotionHighlightItem value="work">
-              <NavLink to="/work" onClick={() => setOpen(false)}>
-                Work
-              </NavLink>
-            </MotionHighlightItem>
-            <MotionHighlightItem value="calculator">
-              <NavLink to="/tools/saas-mvp-calculator" onClick={() => setOpen(false)}>
-                Calculator
-              </NavLink>
-            </MotionHighlightItem>
-            <MotionHighlightItem value="insights">
-              <NavLink to="/insights" onClick={() => setOpen(false)}>Insights</NavLink>
-            </MotionHighlightItem>
-            <MotionHighlightItem value="about">
-              <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
-            </MotionHighlightItem>
-          </MotionHighlight>
+          <div className="nav-highlight-group">
+            <NavLink to="/services" onClick={() => setOpen(false)}>
+              Services
+            </NavLink>
+            <NavLink to="/work" onClick={() => setOpen(false)}>
+              Work
+            </NavLink>
+            <NavLink to="/tools/saas-mvp-calculator" onClick={() => setOpen(false)}>
+              Calculator
+            </NavLink>
+            <NavLink to="/insights" onClick={() => setOpen(false)}>Insights</NavLink>
+            <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
+          </div>
           <ButtonRounded
             variant="accent"
             size="sm"
             to="/contact"
-            arrow="up-right"
+            arrow="none"
             className="nav-contact-btn"
             onClick={() => setOpen(false)}
           >
@@ -706,7 +495,7 @@ function Footer() {
         <Link className="logo" to="/" aria-label="Yorven Home">
           <YorvenWordmark className="logo-svg" width={112} height={24} />
         </Link>
-        <p className="footer-note">Thoughtful digital products<br />for what’s next.</p>
+        <p className="footer-note">Fixed-price websites and custom software<br />by Anshuman Sharma.</p>
       </div>
       <div>
         <p className="eyebrow">Services</p>
@@ -733,7 +522,6 @@ function Footer() {
         {whatsapp && <a href={whatsapp}>WhatsApp</a>}
         <a href="https://x.com/YORVENin?s=20" target="_blank" rel="noreferrer">X / Twitter</a>
         <a href="https://www.instagram.com/yorven.in/" target="_blank" rel="noreferrer">Instagram</a>
-        <MotionToggle />
       </div>
     </div>
     <div className="container footer-bottom">
@@ -742,52 +530,38 @@ function Footer() {
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
         <Link to="/cookies">Cookies</Link>
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof window !== 'undefined') {
-              window.dispatchEvent(new CustomEvent('yorven_open_cookie_preferences'))
-            }
-          }}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'inherit',
-            font: 'inherit',
-            cursor: 'pointer',
-            padding: 0,
-            textDecoration: 'underline'
-          }}
-        >
-          Cookie Choices
-        </button>
       </div>
     </div>
   </footer>
 }
 
 function ServiceCards() {
-  const [active, setActive] = useState(null)
-  const listRef = useRef(null)
-  useEffect(() => {
-    const list = listRef.current
-    if (!list) return undefined
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { setActive((current) => (current === null ? 0 : current)); io.disconnect() }
-    }, { threshold: 0.45 })
-    io.observe(list)
-    return () => io.disconnect()
-  }, [])
+  const pillars = [
+    {
+      title: 'Websites',
+      desc: 'Fast, clean sites built for mobile and Google search. From $500.',
+      to: '/services/websites',
+    },
+    {
+      title: 'Web & Mobile Apps',
+      desc: 'SaaS products, custom CRMs, and Android/iOS apps. From $1,600.',
+      to: '/services/digital-products',
+    },
+    {
+      title: 'Backend & AI Tools',
+      desc: 'Custom APIs, database systems, and practical AI workflows. From $1,000.',
+      to: '/services/systems',
+    },
+  ]
+
   return (
-    <div className="service-list" ref={listRef}>
-      {services.map((service, i) => (
-        <ServiceRow
-          key={service.number}
-          service={service}
-          open={active === i}
-          onToggle={() => setActive(active === i ? null : i)}
-          index={i}
-        />
+    <div className="lp-services-row-3">
+      {pillars.map((item) => (
+        <Link key={item.to} to={item.to} className="lp-service-tile">
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <span className="lp-service-cta">Explore</span>
+        </Link>
       ))}
     </div>
   )
@@ -799,7 +573,6 @@ function Home() {
     <div className="home-page-wrap">
       <Hero />
       <ReelFluxCarousel />
-      <Problem />
       <Solution servicesSlot={<ServiceCards />} />
       <HowItWorks />
       <Faq />
@@ -811,327 +584,6 @@ function Home() {
 
 
 
-function ServiceVisual({ number }) {
-  if (number === '01') {
-    return (
-      <div className="service-visual-box website-visual" aria-hidden="true">
-        <div className="sv-browser-bar">
-          <div className="sv-dots">
-            <span className="sv-dot dot-red" />
-            <span className="sv-dot dot-yellow" />
-            <span className="sv-dot dot-green" />
-          </div>
-          <span className="sv-url">
-            <Lock size={10} /> platform.yorven.studio
-          </span>
-          <span className="sv-score-pill">
-            <Sparkles size={10} /> Fast &amp; Accessible
-          </span>
-        </div>
-        <div className="sv-browser-body">
-          <div className="sv-mock-hero">
-            <div className="sv-mock-h1" />
-            <div className="sv-mock-sub" />
-          </div>
-          <div className="sv-mock-features">
-            <span className="sv-mfeat">Fluid Motion</span>
-            <span className="sv-mfeat">Design System</span>
-            <span className="sv-mfeat">Zero Layout Shift</span>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (number === '02') {
-    return (
-      <div className="service-visual-box product-visual" aria-hidden="true">
-        <div className="sv-app-bar">
-          <div className="sv-app-title">
-            <LayoutDashboard size={12} /> app.yorven.io
-          </div>
-          <span className="sv-status-pill green">
-            <span className="sv-pulse-dot" /> Live Session
-          </span>
-        </div>
-        <div className="sv-app-body">
-          <div className="sv-kpi-grid">
-            <div className="sv-kpi-card">
-              <small>ACTIVE USERS</small>
-              <strong>14,820</strong>
-              <span className="sv-trend">+18.4%</span>
-            </div>
-            <div className="sv-kpi-card">
-              <small>API LATENCY</small>
-              <strong>24ms</strong>
-              <span className="sv-trend">Real-time</span>
-            </div>
-          </div>
-          <div className="sv-flow-row">
-            <span className="sv-flow-node">Auth</span>
-            <span className="sv-flow-arrow">→</span>
-            <span className="sv-flow-node">Realtime DB</span>
-            <span className="sv-flow-arrow">→</span>
-            <span className="sv-flow-node active">Reactive UI</span>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="service-visual-box systems-visual" aria-hidden="true">
-      <div className="sv-term-bar">
-        <div className="sv-term-title">
-          <Terminal size={12} /> api.engine.internal
-        </div>
-        <span className="sv-status-pill cyan">
-          <Cpu size={11} /> 16 Shards
-        </span>
-      </div>
-      <div className="sv-term-body">
-        <div className="sv-log-line">
-          <span className="sv-log-status">[200 OK]</span>
-          <span className="sv-log-method">POST</span>
-          <span className="sv-log-path">/v1/telemetry</span>
-          <span className="sv-log-time">12ms</span>
-        </div>
-        <div className="sv-log-line">
-          <span className="sv-log-status queue">[QUEUE]</span>
-          <span className="sv-log-msg">Worker ACK job #8921</span>
-          <span className="sv-log-time">0.8ms</span>
-        </div>
-        <div className="sv-uptime-row">
-          <span>UPTIME 99.99%</span>
-          <div className="sv-uptime-bars">
-            <span className="bar active" /><span className="bar active" /><span className="bar active" /><span className="bar active" /><span className="bar active" />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ServiceRow({ service, open, onToggle, index }) {
-  const Icon = service.icon
-  const articleRef = useRef(null)
-  const triggerRef = useRef(null)
-  const detailRef = useRef(null)
-  const innerRef = useRef(null)
-  const canvasRef = useRef(null)
-  const timelineRef = useRef(null)
-  const [built, setBuilt] = useState(false)
-
-  const detailId = `service-detail-${service.number}`
-
-  // 1) Make room: the card grows downward smoothly
-  useEffect(() => {
-    const panel = detailRef.current
-    if (!panel) return
-
-    timelineRef.current?.kill()
-
-    const contentHeight = panel.scrollHeight
-
-    if (open) {
-      gsap.set(panel, { height: 0, opacity: 1, overflow: 'hidden' })
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          gsap.set(panel, { height: 'auto', overflow: 'visible' })
-          ScrollTrigger.refresh()
-        }
-      })
-      timelineRef.current = tl
-      tl.to(panel, { height: contentHeight, duration: 0.55, ease: 'power3.out' })
-    } else {
-      const currentHeight = panel.getBoundingClientRect().height
-
-      gsap.set(panel, { height: currentHeight, overflow: 'hidden' })
-
-      const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() })
-      timelineRef.current = tl
-      tl.to(panel, { height: 0, duration: 0.45, ease: 'power3.inOut' })
-    }
-
-    return () => {
-      timelineRef.current?.kill()
-      timelineRef.current = null
-    }
-  }, [open])
-
-  // 2) Build it: dust particle assembly ("reverse snap" integration/disintegration)
-  useIsomorphicLayoutEffect(() => {
-    const inner = innerRef.current
-    if (!inner) return
-
-    const reveal = (px) => {
-      const feather = 32
-      const mask = `linear-gradient(to bottom, #000 ${Math.max(0, px - feather)}px, transparent ${px}px)`
-      inner.style.maskImage = mask
-      inner.style.webkitMaskImage = mask
-    }
-    const showAll = () => {
-      inner.style.maskImage = ''
-      inner.style.webkitMaskImage = ''
-    }
-
-    if (!open) {
-      showAll()
-      setBuilt(false)
-      return undefined
-    }
-    const mode = document.documentElement.dataset.motion
-    const reduced = mode === 'reduced' || (mode !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    if (reduced) {
-      inner.style.opacity = '1'
-      showAll()
-      setBuilt(true)
-      return undefined
-    }
-
-    inner.style.transition = 'none'
-    inner.style.opacity = '1'
-    reveal(0)
-
-    const PAD = 48
-    const art = articleRef.current.getBoundingClientRect()
-    const trigger = triggerRef.current.getBoundingClientRect()
-    const box = inner.getBoundingClientRect()
-    const rel = (r) => ({ x: r.left - art.left + PAD, y: r.top - art.top + PAD, w: r.width, h: r.height })
-    const width = art.width + PAD * 2
-    const height = box.bottom - art.top + PAD * 2
-    const canvas = canvasRef.current
-    if (!canvas) return
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-
-    return assembleParticles(canvas, {
-      source: rel(trigger),
-      target: rel(box),
-      width,
-      height,
-      palette: [
-        ['#14504a', 0.52],
-        ['#104641', 0.2],
-        ['#1a5a53', 0.12],
-        ['#0d3a37', 0.06],
-        ['#d7ed83', 0.05],
-        ['#c9ebaa', 0.03],
-        ['#087c48', 0.02]
-      ],
-      onProgress: reveal,
-      onSettled: () => {
-        showAll()
-        setBuilt(true)
-      }
-    })
-  }, [open])
-
-  // Parse deliverables into clean capitalized list items
-  const deliverableItems = service.deliverables
-    ? service.deliverables.split(', ').map((str) => str.charAt(0).toUpperCase() + str.slice(1))
-    : []
-
-  return (
-    <article
-      ref={articleRef}
-      className={`service-row stagger-reveal ${open ? 'active' : ''}`}
-      style={{ '--i': index }}
-    >
-      <button
-        ref={triggerRef}
-        type="button"
-        className="service-trigger"
-        aria-expanded={open}
-        aria-controls={detailId}
-        onClick={onToggle}
-      >
-        <div className="service-trigger-top">
-          <span className="service-number">{service.number}</span>
-          <Icon className="service-icon" size={24} strokeWidth={1.5} />
-        </div>
-
-        <span className="service-main">
-          <strong>{service.title}</strong>
-          <span>{service.text}</span>
-        </span>
-
-        <ServiceVisual number={service.number} />
-
-        <div className="service-footer-row">
-          <span className="service-tags">
-            {service.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </span>
-
-          <span className="service-expand-hint">
-            {open ? 'Hide details' : 'Deliverables & timeline'}
-            <ChevronDown className={`row-arrow ${open ? 'is-open' : ''}`} size={16} />
-          </span>
-        </div>
-      </button>
-
-      <div
-        id={detailId}
-        ref={detailRef}
-        className="service-detail"
-        aria-hidden={!open}
-        style={{ height: 0, overflow: 'hidden' }}
-      >
-        <div ref={innerRef} className={`service-detail-inner ${built ? 'is-built' : ''}`}>
-          {/* Micro Spec Bar: Timeline & Stack */}
-          <div className="s-spec-bar">
-            <div className="s-spec-cell">
-              <span className="s-spec-label">Timeline</span>
-              <strong className="s-spec-val highlight">{service.timeline}</strong>
-            </div>
-            <div className="s-spec-divider" />
-            <div className="s-spec-cell">
-              <span className="s-spec-label">Technology</span>
-              <span className="s-spec-val">{service.tech}</span>
-            </div>
-          </div>
-
-          {/* Key Deliverables Structured Checklist */}
-          <div className="s-deliverables-section">
-            <span className="s-spec-label">What We Ship</span>
-            <ul className="s-deliverables-grid">
-              {deliverableItems.map((item) => (
-                <li key={item}>
-                  <Check size={13} className="s-check-icon" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Action CTA inside drawer */}
-          <div className="s-drawer-action">
-            <Link to={`/contact?type=${encodeURIComponent(service.contactType || service.title)}`} className="s-book-call-btn">
-              <span>Book a free call for {service.title.toLowerCase()}</span>
-              <ArrowUpRight size={14} />
-            </Link>
-            {service.slug && (
-              <Link to={`/services/${service.slug}`} className="s-explore-link">
-                <span>Explore {service.title.toLowerCase()} service</span>
-                <ArrowUpRight size={14} />
-              </Link>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <canvas
-        ref={canvasRef}
-        className={`particle-canvas ${open && !built ? 'is-live' : ''} ${built ? 'is-done' : ''}`}
-        style={{ left: -48, top: -48 }}
-        aria-hidden="true"
-      />
-    </article>
-  )
-}
 function WorkVisualContent({ item }) {
   if (item.slug === 'payper-ai') {
     return (
@@ -1317,14 +769,13 @@ function WorkVisualContent({ item }) {
 
 function WorkCard({ item }) {
   return (
-    <Link className="work-card parallax-card" to={'/work/' + item.slug} aria-label={item.title + ' — ' + item.type}>
+    <Link className="work-card parallax-card" to={'/work/' + item.slug} aria-label={`${item.title} - ${item.type}`}>
       <article className="work-card-inner">
         <div className="work-meta">
           <div>
             <h3>{item.title}</h3>
             <p>{item.type}</p>
           </div>
-          <span className="work-arrow"><ArrowUpRight size={18} /></span>
         </div>
         <div className={'work-visual ' + item.className}>
           <div className="visual-content">
@@ -1484,7 +935,7 @@ function AurixShowcase({ item }) {
               <span className="df-hash">#</span>
               <strong>aurix-lounge</strong>
             </div>
-            <span className="df-status">● 16 Shards Active</span>
+            <span className="df-status">16 worker processes active</span>
           </div>
 
           <div className="discord-frame-body">
@@ -1548,7 +999,7 @@ function AurixShowcase({ item }) {
             </div>
             <div>
               <small>CONCURRENCY</small>
-              <strong>16 Shards</strong>
+              <strong>16 worker processes</strong>
             </div>
             <div>
               <small>INFLATION DRIFT</small>
@@ -1682,8 +1133,13 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         <div className="mc-hero-editorial">
           {/* Main Headline */}
           <h1 className="mc-hero-h1">
-            Modern Classes — <span className="mc-lime-accent">a learning app for board &amp; competitive exams</span>
+            Modern Classes, <span>a learning app for board &amp; competitive exams</span>
           </h1>
+          {item.liveUrl && (
+            <a href={item.liveUrl} target="_blank" rel="noreferrer" className="cs-live-btn">
+              Visit live site <ArrowUpRight size={15} />
+            </a>
+          )}
           <p className="svc-hero-meta">
             Android Application · Flutter
           </p>
@@ -1834,13 +1290,13 @@ function ModernClassesCaseStudy({ item, nextItem }) {
               <span className="svc-link-label">Related service &amp; guides</span>
               <div className="svc-link-row">
                 <Link to={`/services/${item.serviceSlug}`} className="svc-inline-link">
-                  <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
+                  <span>Explore {item.serviceLabel || item.serviceSlug}</span>
                 </Link>
                 {getPublishedInsights()
                   .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
                   .map((a) => (
                     <Link key={a.slug} to={`/insights/${a.slug}`} className="svc-inline-link">
-                      <span>{a.title}</span> <ArrowUpRight size={14} />
+                      <span>{a.title}</span>
                     </Link>
                   ))}
               </div>
@@ -1851,16 +1307,16 @@ function ModernClassesCaseStudy({ item, nextItem }) {
         <div className="cs-next-row">
           <span className="next-label">Next Project</span>
           <Link to={'/work/' + nextItem.slug} className="next-project-link">
-            <span>{nextItem.title}</span> <ArrowUpRight size={24} />
+            <span>{nextItem.title}</span>
           </Link>
         </div>
 
         <div className="cs-contact-banner">
           <div>
-            <h2>Have an ambitious mobile learning product to build?</h2>
+            <h2>Have a mobile app in mind?</h2>
           </div>
           <Link to="/contact" className="button button-lime cs-cta-btn">
-            Start a project <ArrowUpRight size={16} />
+            Start a project
           </Link>
         </div>
       </footer>
@@ -1875,7 +1331,7 @@ function CaseStudy() {
   if (!item) {
     return (
       <PageShell eyebrow="404" title={<>Product not{' '}<br /><span>found</span></>}>
-        <Link className="button button-lime" to="/work">Back to all work <ArrowUpRight size={17} /></Link>
+        <Link className="button button-lime" to="/work">Back to all work</Link>
       </PageShell>
     );
   }
@@ -1909,6 +1365,11 @@ function CaseStudy() {
               ...((item.stack || '').split(' · ').slice(0, 2))
             ].filter(Boolean).slice(0, 3).join(' · ')}
           </p>
+          {item.liveUrl && (
+            <a href={item.liveUrl} target="_blank" rel="noreferrer" className="cs-live-btn">
+              Visit live site <ArrowUpRight size={15} />
+            </a>
+          )}
         </header>
 
         {/* 2. Primary Focal Showcase */}
@@ -1950,14 +1411,14 @@ function CaseStudy() {
                 <div className="svc-link-row">
                   {item.serviceSlug && (
                     <Link to={`/services/${item.serviceSlug}`} className="svc-inline-link">
-                      <span>Explore {item.serviceLabel || item.serviceSlug}</span> <ArrowUpRight size={14} />
+                      <span>Explore {item.serviceLabel || item.serviceSlug}</span>
                     </Link>
                   )}
                   {getPublishedInsights()
                     .filter((a) => (item.relatedInsightSlugs || []).includes(a.slug))
                     .map((a) => (
                       <Link key={a.slug} to={`/insights/${a.slug}`} className="svc-inline-link">
-                        <span>{a.title}</span> <ArrowUpRight size={14} />
+                        <span>{a.title}</span>
                       </Link>
                     ))}
                 </div>
@@ -1968,16 +1429,16 @@ function CaseStudy() {
           <div className="cs-next-row">
             <span className="next-label">Next Project</span>
             <Link to={'/work/' + nextItem.slug} className="next-project-link">
-              <span>{nextItem.title}</span> <ArrowUpRight size={24} />
+              <span>{nextItem.title}</span>
             </Link>
           </div>
 
           <div className="cs-contact-banner">
             <div>
-              <h2>Have something ambitious to build?</h2>
+              <h2>Have a project in mind?</h2>
             </div>
             <Link to="/contact" className="button button-green cs-cta-btn">
-              Start a project <ArrowUpRight size={16} />
+              Start a project
             </Link>
           </div>
         </footer>
@@ -1992,7 +1453,7 @@ function ServicesHub() {
       <header className="services-hub-header">
         <span className="eyebrow">Studio Capabilities</span>
         <h1 className="services-hub-h1">
-          Thoughtful digital services,{' '}<br /><span>engineered with clarity and craft</span>
+          Websites, apps, and custom software{' '}<br /><span>built for a fixed price</span>
         </h1>
       </header>
 
@@ -2020,7 +1481,6 @@ function ServicesHub() {
           return (
             <article key={svc.slug} className="service-hub-card">
               <div className="sh-card-top">
-                <span className="sh-number">{svc.number}</span>
                 <span className="sh-timeline">{svc.timeline}</span>
               </div>
               <h2 className="sh-card-title">{svc.title}</h2>
@@ -2036,8 +1496,7 @@ function ServicesHub() {
 
               <div className="sh-card-actions">
                 <Link to={`/services/${svc.slug}`} className="sh-explore-link">
-                  <span>Explore {svc.title.toLowerCase()}</span>
-                  <ArrowUpRight size={15} />
+                  <span>View {svc.title.toLowerCase()}</span>
                 </Link>
               </div>
             </article>
@@ -2052,15 +1511,15 @@ function ServicesHub() {
         <div className="service-evidence-grid">
           {specialistServices.map((svc) => (
             <Link key={svc.slug} to={`/services/${svc.slug}`} className="service-practice-tile">
-              <span className="spt-meta">{svc.number} · {svc.timeline}</span>
+              <span className="spt-meta">{svc.timeline}</span>
               <h3 className="spt-title">{svc.title}</h3>
-              <span className="spt-cta">Explore <ArrowUpRight size={14} /></span>
+              <span className="spt-cta">View service</span>
             </Link>
           ))}
         </div>
         <div className="lp-section-cta" style={{ marginTop: '24px' }}>
           <Link to="/tools/saas-mvp-calculator" className="button button-secondary">
-            <span>Estimate cost &amp; timeline with our SaaS MVP Calculator</span> <ArrowUpRight size={15} />
+            <span>Estimate cost &amp; timeline with our SaaS MVP Calculator</span>
           </Link>
         </div>
       </section>
@@ -2099,13 +1558,13 @@ function ServicesHub() {
       {/* Services Hub Bottom CTA */}
       <section className="services-hub-cta">
         <div>
-          <h2>Ready to build something meaningful?</h2>
+          <h2>Have a project in mind?</h2>
           <p className="body-copy">
             Tell us about your product goals, technical parameters, and launch timeline. We will review your brief and follow up within 24 hours.
           </p>
         </div>
         <Link to="/contact" className="button button-lime">
-          Start a project <ArrowUpRight size={16} />
+          Start a project
         </Link>
       </section>
     </div>
@@ -2215,7 +1674,7 @@ function ServiceLandingPage() {
       <PageShell eyebrow="404" title={<>Service not{' '}<br /><span>found</span></>}>
         <p className="body-copy">The requested service discipline could not be found.</p>
         <Link className="button button-lime" to="/services">
-          View all services <ArrowUpRight size={16} />
+          View all services
         </Link>
       </PageShell>
     )
@@ -2245,13 +1704,13 @@ function ServiceLandingPage() {
 
         <div className="svc-hero-actions">
           <Link to={`/tools/saas-mvp-calculator?type=${meta.calcType}`} className="button button-green">
-            Estimate cost <ArrowUpRight size={16} />
+            Estimate cost
           </Link>
           <Link
             to={`/contact?type=${encodeURIComponent(service.contactType || service.title)}`}
             className="button button-secondary"
           >
-            Start a project <ArrowUpRight size={16} />
+            Start a project
           </Link>
         </div>
       </header>
@@ -2294,7 +1753,7 @@ function ServiceLandingPage() {
               <div className="svc-link-row">
                 {service.specialistLinks.map((sp) => (
                   <Link key={sp.slug} to={`/services/${sp.slug}`} className="svc-inline-link">
-                    <span>{sp.title}</span> <ArrowUpRight size={14} />
+                    <span>{sp.title}</span>
                   </Link>
                 ))}
               </div>
@@ -2305,12 +1764,12 @@ function ServiceLandingPage() {
             <div className="svc-link-row">
               {(relatedCaseStudies.length > 0 ? relatedCaseStudies : work.slice(0, 2)).map((cs) => (
                 <Link key={cs.slug} to={`/work/${cs.slug}`} className="svc-inline-link">
-                  <span>{cs.title}</span> <ArrowUpRight size={14} />
+                  <span>{cs.title}</span>
                 </Link>
               ))}
               {relatedInsights.map((art) => (
                 <Link key={art.slug} to={`/insights/${art.slug}`} className="svc-inline-link">
-                  <span>{art.title}</span> <ArrowUpRight size={14} />
+                  <span>{art.title}</span>
                 </Link>
               ))}
             </div>
@@ -2341,7 +1800,7 @@ function ServiceLandingPage() {
         <div className="cs-next-row">
           <span className="next-label">Next Discipline</span>
           <Link to={`/services/${nextService.slug}`} className="next-project-link">
-            <span>{nextService.title}</span> <ArrowUpRight size={24} />
+            <span>{nextService.title}</span>
           </Link>
         </div>
 
@@ -2353,7 +1812,7 @@ function ServiceLandingPage() {
             to={`/contact?type=${encodeURIComponent(service.contactType || service.title)}`}
             className="button button-green cs-cta-btn"
           >
-            Start a project <ArrowUpRight size={16} />
+            Start a project
           </Link>
         </div>
       </footer>
@@ -2391,11 +1850,11 @@ function InsightsListing() {
             <div className="iec-actions">
               <Link to="/work" className="button button-secondary">
                 <span>Explore Selected Work</span>
-                <ArrowUpRight size={15} />
+
               </Link>
               <Link to="/services" className="button button-lime">
                 <span>View Studio Capabilities</span>
-                <ArrowUpRight size={15} />
+
               </Link>
             </div>
           </div>
@@ -2421,10 +1880,10 @@ function InsightsListing() {
       {/* Bottom CTA Banner */}
       <section className="insights-footer-cta">
         <div>
-          <h2>Have something meaningful to build?</h2>
+          <h2>Have a project in mind?</h2>
         </div>
         <Link to="/contact" className="button button-lime">
-          Start a project <ArrowUpRight size={16} />
+          Start a project
         </Link>
       </section>
     </div>
@@ -2440,7 +1899,7 @@ function InsightArticle() {
       <PageShell eyebrow="404" title={<>Article not{' '}<br /><span>found</span></>}>
         <p className="body-copy">The requested insight does not exist or has not been published yet.</p>
         <Link className="button button-lime" to="/insights">
-          Back to all insights <ArrowUpRight size={16} />
+          Back to all insights
         </Link>
       </PageShell>
     )
@@ -2488,7 +1947,7 @@ function InsightArticle() {
             <React.Fragment key={svc.slug}>
               {idx > 0 && <span aria-hidden="true">·</span>}
               <Link to={`/services/${svc.slug}`} className="svc-inline-link">
-                <span>{svc.title}</span> <ArrowUpRight size={13} />
+                <span>{svc.title}</span>
               </Link>
             </React.Fragment>
           ))}
@@ -2496,7 +1955,7 @@ function InsightArticle() {
             <React.Fragment key={cs.slug}>
               {(relatedServices.length > 0 || idx > 0) && <span aria-hidden="true">·</span>}
               <Link to={`/work/${cs.slug}`} className="svc-inline-link">
-                <span>{cs.title}</span> <ArrowUpRight size={13} />
+                <span>{cs.title}</span>
               </Link>
             </React.Fragment>
           ))}
@@ -2507,10 +1966,10 @@ function InsightArticle() {
       <footer className="insight-article-footer">
         <div className="cs-contact-banner">
           <div>
-            <h2>Have something meaningful to build?</h2>
+            <h2>Have a project in mind?</h2>
           </div>
           <Link to="/contact" className="button button-green cs-cta-btn">
-            Start a project <ArrowUpRight size={16} />
+            Start a project
           </Link>
         </div>
       </footer>
@@ -2520,9 +1979,9 @@ function InsightArticle() {
 
 function About() {
   const principles = [
-    ['01', 'Clarity over theatre', 'Plain-English scopes, transparent pricing, and honest trade-offs instead of bloated slide decks.'],
-    ['02', 'Craft in every layer', 'Fast frontends, reliable databases, and clean handovers built so your team can actually maintain them.'],
-    ['03', 'Progress, together', 'Direct access to the builders shipping your product, with working previews every week.']
+    ['Plain scoping', 'Clear written scopes, fixed pricing, and honest trade-offs instead of bloated slide decks.'],
+    ['Clean code handovers', 'Fast frontends, reliable databases, and clean repositories your team can actually maintain.'],
+    ['Weekly working demos', 'You work directly with the founder building your product and test real links every week.']
   ]
   const proofFacts = [
     ['Fixed-Scope Pricing', 'Clear budgets agreed upfront before engineering starts.'],
@@ -2534,12 +1993,11 @@ function About() {
     <PageShell eyebrow="A little about us" title={<>Good work starts{' '}<br /><span>with good questions</span></>}>
       <div className="about-layout">
         <div>
-          <p className="page-intro">Yorven is an independent product studio building fast websites, SaaS apps, CRMs, and AI tools on fixed scopes.</p>
+          <p className="page-intro">I&apos;m Anshuman Sharma, founder of Yorven. I build fast websites, custom CRMs, mobile apps, and practical AI tools on fixed scopes with full code ownership.</p>
         </div>
         <div className="principles">
-          {principles.map(([n, t, d]) => (
-            <div key={n}>
-              <span>{n}</span>
+          {principles.map(([t, d]) => (
+            <div key={t}>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>
@@ -2562,10 +2020,10 @@ function About() {
 
       <div className="about-cta-row">
         <Link to="/tools/saas-mvp-calculator" className="button button-green">
-          Calculate Your Project Cost <ArrowUpRight size={16} />
+          Calculate Your Project Cost
         </Link>
         <Link to="/contact" className="button button-secondary">
-          Start a project <ArrowUpRight size={16} />
+          Start a project
         </Link>
       </div>
     </PageShell>
@@ -2574,16 +2032,11 @@ function About() {
 function PageShell({ eyebrow, title, children }) { return <section className="page-shell container"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{children}</section> }
 
 function Contact() {
-  const [step, setStep] = useState(1)
   const [formData, setFormData] = useState({
     name: '',
-    business: '',
-    country: '',
     email: '',
-    type: '',
-    budget: '',
-    timeline: '',
     description: '',
+    type: '',
     website: ''
   })
   const [sent, setSent] = useState(false)
@@ -2598,35 +2051,13 @@ function Contact() {
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.search) {
       const params = new URLSearchParams(window.location.search)
-      const requestedType = params.get('type')
-      if (requestedType) {
-        const validOptions = [
-          'Website / Marketing Platform',
-          'Web Application / SaaS MVP',
-          'Mobile Application (iOS & Android)',
-          'Systems & Custom Infrastructure',
-          'Something else'
-        ]
-        const paramAliases = {
-          web: 'Web Application / SaaS MVP',
-          saas: 'Web Application / SaaS MVP',
-          mvp: 'Web Application / SaaS MVP',
-          website: 'Website / Marketing Platform',
-          websites: 'Website / Marketing Platform',
-          mobile: 'Mobile Application (iOS & Android)',
-          systems: 'Systems & Custom Infrastructure',
-          system: 'Systems & Custom Infrastructure',
-          api: 'Systems & Custom Infrastructure'
-        }
-        const normalized = requestedType.trim().toLowerCase()
-        const matched = validOptions.find(o => o.toLowerCase() === normalized) || paramAliases[normalized] || ''
-        const requestedSummary = (params.get('summary') || '').trim().slice(0, 1200)
-        setFormData(prev => ({
-          ...prev,
-          type: matched || prev.type,
-          description: requestedSummary || prev.description
-        }))
-      }
+      const requestedType = (params.get('type') || '').trim()
+      const requestedSummary = (params.get('summary') || '').trim().slice(0, 1200)
+      setFormData(prev => ({
+        ...prev,
+        type: requestedType || prev.type,
+        description: requestedSummary || prev.description
+      }))
     }
   }, [])
 
@@ -2635,385 +2066,119 @@ function Contact() {
     if (error) setError('')
   }
 
-  function handleNext(e) {
-    if (e) e.preventDefault()
-    if (step === 1) {
-      if (!formData.name.trim()) {
-        setError('Please enter your full name to continue.')
-        return
-      }
-      if (!formData.country.trim()) {
-        setError('Please select a country.')
-        return
-      }
-      setError('')
-      setStep(2)
-    } else if (step === 2) {
-      if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-        setError('Please enter a valid work email address.')
-        return
-      }
-      if (!formData.type) {
-        setError('Please select a project type.')
-        return
-      }
-      if (!formData.budget) {
-        setError('Please select a budget range.')
-        return
-      }
-      if (!formData.timeline) {
-        setError('Please select your preferred launch timeline.')
-        return
-      }
-      setError('')
-      setStep(3)
-    }
-  }
-
-  function handleBack() {
-    setError('')
-    setStep(prev => Math.max(1, prev - 1))
-  }
-
-  async function handleSlideConfirm() {
+  async function handleSubmit(event) {
+    event.preventDefault()
     if (formData.website) return
-    if (!formData.description.trim()) {
-      const msg = 'Please provide a brief project description.'
-      setError(msg)
-      throw new Error(msg)
+    if (!formData.name.trim()) {
+      setError('Please enter your name.')
+      return
     }
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setError('Please enter a valid email address.')
+      return
+    }
+    if (!formData.description.trim()) {
+      setError('Please tell us briefly what you are building.')
+      return
+    }
+
     setError('')
     setSending(true)
-
     try {
-      const result = await dispatchLead({ ...formData })
+      const result = await dispatchLead({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        type: formData.type || 'Custom Project',
+        description: formData.description.trim(),
+        website: formData.website
+      })
       if (result && result.ok) {
-        return result
+        setSent(true)
       } else {
-        const errMsg = result?.error || "We couldn't submit your booking. Please email projects@yorven.in directly or try again."
-        setError(errMsg)
-        throw new Error(errMsg)
+        setError(result?.error || 'Could not send message. Please email projects@yorven.in directly.')
       }
     } catch (submissionError) {
-      console.error('[Contact] Submission error:', submissionError)
-      const errMsg = submissionError.message || "We couldn't submit your booking. Please email projects@yorven.in directly or try again."
-      setError(errMsg)
-      throw submissionError
+      setError(submissionError.message || 'Could not send message. Please email projects@yorven.in directly.')
     } finally {
       setSending(false)
     }
   }
 
-  async function handleSubmit(event) {
-    if (event && event.preventDefault) event.preventDefault()
-    try {
-      await handleSlideConfirm()
-      setSent(true)
-    } catch (e) {
-      // Handled in handleSlideConfirm
-    }
-  }
-
   return (
-    <PageShell eyebrow="Start a conversation" title={<>Let's build{' '}<br /><span>what's next</span></>}>
-      <div className="contact-layout uiverse-3d-form">
-        <div>
-          <p className="page-intro">Tell us the shape of the idea and we’ll take it from there.</p>
-          <div className="contact-detail">
-            <p className="eyebrow">Email</p>
-            <a href="mailto:projects@yorven.in">projects@yorven.in <ArrowUpRight size={15} /></a>
+    <PageShell eyebrow="Contact" title="Start a project">
+      <div className="contact-simple-wrap">
+        {sent ? (
+          <div className="form-success-card" tabIndex="-1" ref={successRef} aria-live="polite">
+            <h2>Message received, {formData.name}.</h2>
+            <p className="body-copy">
+              Anshuman will review your note and reply at <strong>{formData.email}</strong> within 24 hours.
+            </p>
           </div>
-        </div>
-
-        <div className="form-card uiverse-3d-card">
-          {sent ? (
-            <div className="form-success-card" tabIndex="-1" ref={successRef} aria-live="polite">
-              <span className="success-pill">✓ Call Request Confirmed</span>
-              <h2>We’re looking forward to speaking, {formData.name}.</h2>
-              <p className="body-copy">
-                We’ve received your project brief for <strong>{formData.business || 'your venture'}</strong>. 
-                Our team will review your scope and follow up at <strong>{formData.email}</strong> within 24 hours with calendar invite options and a preliminary roadmap.
+        ) : (
+          <form className="contact-simple-form" onSubmit={handleSubmit} noValidate>
+            <input
+              type="text"
+              name="website"
+              value={formData.website}
+              onChange={(e) => updateField('website', e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              style={{ display: 'none' }}
+              aria-hidden="true"
+            />
+            <label htmlFor="contact-name">
+              Name
+              <input
+                id="contact-name"
+                required
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Your name"
+                value={formData.name}
+                onChange={(e) => updateField('name', e.target.value)}
+              />
+            </label>
+            <label htmlFor="contact-email">
+              Email
+              <input
+                id="contact-email"
+                required
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@company.com"
+                value={formData.email}
+                onChange={(e) => updateField('email', e.target.value)}
+              />
+            </label>
+            <label htmlFor="contact-description">
+              What are you building?
+              <textarea
+                id="contact-description"
+                required
+                name="description"
+                rows={5}
+                placeholder="A short note on what you need, your timeline, and any links."
+                value={formData.description}
+                onChange={(e) => updateField('description', e.target.value)}
+              />
+            </label>
+            {error && (
+              <p id="contact-form-error" className="form-error" role="alert">
+                {error}
               </p>
-              <div className="success-summary-box">
-                <div>
-                  <small>PROJECT FOCUS</small>
-                  <strong>{formData.type || 'Custom Software'}</strong>
-                </div>
-                <div>
-                  <small>BUDGET BRACKET</small>
-                  <strong>{formData.budget}</strong>
-                </div>
-                <div>
-                  <small>TIMELINE</small>
-                  <strong>{formData.timeline}</strong>
-                </div>
-                {formData.country && (
-                  <div>
-                    <small>LOCATION</small>
-                    <strong>{formData.country}</strong>
-                  </div>
-                )}
-              </div>
+            )}
+            <div>
+              <button type="submit" className="button button-lime" disabled={sending}>
+                {sending ? 'Sending...' : 'Send message'}
+              </button>
             </div>
-          ) : (
-            <form onSubmit={step === 3 ? handleSubmit : handleNext} noValidate>
-              {/* Multi-Stage Progress Bar & Header */}
-              <div className="form-progress-wrap">
-                <div className="form-progress-meta">
-                  <span className="form-stage-badge">Stage {step} of 3</span>
-                  <span className="form-stage-title">
-                    {step === 1 && '01 / About you'}
-                    {step === 2 && '02 / Scope & Parameters'}
-                    {step === 3 && '03 / Project Vision'}
-                  </span>
-                  <span className="form-progress-pct">{step === 1 ? '33%' : step === 2 ? '66%' : '100%'}</span>
-                </div>
-                <div
-                  className="form-progress-track"
-                  role="progressbar"
-                  aria-valuenow={step === 1 ? 33 : step === 2 ? 66 : 100}
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                >
-                  <div
-                    className="form-progress-fill"
-                    style={{ width: step === 1 ? '33.3%' : step === 2 ? '66.6%' : '100%' }}
-                  />
-                </div>
-              </div>
-
-              {/* STAGE 1: About You */}
-              {step === 1 && (
-                <div className="form-stage-body">
-                  <div className="form-stage-intro">
-                    <h3>Let's start with who you are</h3>
-                    <p>Tell us your name and business so we know who we're speaking with.</p>
-                  </div>
-                  <div className="form-grid">
-                    <label htmlFor="contact-name">
-                      Full name *
-                      <input
-                        id="contact-name"
-                        required
-                        name="name"
-                        type="text"
-                        inputMode="text"
-                        autoComplete="name"
-                        placeholder="e.g. Sarah Jenkins"
-                        value={formData.name}
-                        onChange={(e) => updateField('name', e.target.value)}
-                        aria-invalid={error ? 'true' : undefined}
-                        aria-describedby={error ? 'contact-form-error' : undefined}
-                        autoFocus
-                      />
-                    </label>
-                    <label htmlFor="contact-business">
-                      Business name
-                      <input
-                        id="contact-business"
-                        name="business"
-                        type="text"
-                        inputMode="text"
-                        autoComplete="organization"
-                        placeholder="e.g. Acme Labs or stealth venture"
-                        value={formData.business}
-                        onChange={(e) => updateField('business', e.target.value)}
-                      />
-                    </label>
-                    <div className="full">
-                      <CountryCombobox
-                        value={formData.country}
-                        onChange={(val) => updateField('country', val)}
-                        error={error === 'Please select a country.' ? error : ''}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* STAGE 2: Scope & Budget */}
-              {step === 2 && (
-                <div className="form-stage-body">
-                  <div className="form-stage-intro">
-                    <h3>What are you looking to build?</h3>
-                    <p>Help us understand your scope, target budget, and desired launch window.</p>
-                  </div>
-                  <div className="form-grid">
-                    <label htmlFor="contact-email">
-                      Work email address *
-                      <input
-                        id="contact-email"
-                        required
-                        name="email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        placeholder="sarah@acmelabs.com"
-                        value={formData.email}
-                        onChange={(e) => updateField('email', e.target.value)}
-                        aria-invalid={error ? 'true' : undefined}
-                        aria-describedby={error ? 'contact-form-error' : undefined}
-                        autoFocus
-                      />
-                    </label>
-                    <label htmlFor="contact-type">
-                      Project type *
-                      <FormSelect
-                        id="contact-type"
-                        required
-                        name="type"
-                        value={formData.type}
-                        onChange={(val) => updateField('type', val)}
-                        placeholder="Select project type"
-                        options={[
-                          'Website / Marketing Platform',
-                          'Web Application / SaaS MVP',
-                          'Mobile Application (iOS & Android)',
-                          'Systems & Custom Infrastructure',
-                          'Something else'
-                        ]}
-                        error={error && !formData.type ? error : ''}
-                      />
-                    </label>
-                    <label htmlFor="contact-budget">
-                      Budget range (USD) *
-                      <FormSelect
-                        id="contact-budget"
-                        required
-                        name="budget"
-                        value={formData.budget}
-                        onChange={(val) => updateField('budget', val)}
-                        placeholder="Select USD budget range"
-                        options={[
-                          'Under $5,000',
-                          '$5,000 – $15,000',
-                          '$15,000 – $30,000',
-                          '$30,000 – $50,000+',
-                          'Prefer to discuss'
-                        ]}
-                        error={error && !formData.budget ? error : ''}
-                      />
-                    </label>
-                    <label htmlFor="contact-timeline">
-                      Target launch timeline *
-                      <FormSelect
-                        id="contact-timeline"
-                        required
-                        name="timeline"
-                        value={formData.timeline}
-                        onChange={(val) => updateField('timeline', val)}
-                        placeholder="Select launch window"
-                        options={[
-                          'Exploring / Early planning',
-                          'Within 1–2 months',
-                          'Within 3–6 months',
-                          'Flexible'
-                        ]}
-                        error={error && !formData.timeline ? error : ''}
-                      />
-                    </label>
-                  </div>
-                </div>
-              )}
-
-              {/* STAGE 3: Project Vision & Booking */}
-              {step === 3 && (
-                <div className="form-stage-body">
-                  <div className="form-stage-intro">
-                    <h3>Tell us about your project</h3>
-                    <p>Share a brief summary of what you want to achieve on our free discovery call.</p>
-                  </div>
-                  <div className="form-grid">
-                    <label htmlFor="contact-description" className="full">
-                      Project description *
-                      <textarea
-                        id="contact-description"
-                        required
-                        name="description"
-                        rows="5"
-                        placeholder="Tell us what you're looking to build, any technical preferences, key features, or benchmark products you admire..."
-                        value={formData.description}
-                        onChange={(e) => updateField('description', e.target.value)}
-                        aria-invalid={error ? 'true' : undefined}
-                        aria-describedby={error ? 'contact-form-error' : undefined}
-                        autoFocus
-                      />
-                    </label>
-                    <label className="honeypot" aria-hidden="true">
-                      Website
-                      <input
-                        tabIndex="-1"
-                        autoComplete="off"
-                        name="website"
-                        value={formData.website}
-                        onChange={(e) => updateField('website', e.target.value)}
-                      />
-                    </label>
-                  </div>
-                </div>
-              )}
-
-              {error && <div id="contact-form-error" className="form-error" role="alert" aria-live="assertive">{error}</div>}
-
-              {/* Form Actions: Back & Next / Book Call with generous spacing */}
-              <div className="form-actions-row">
-                {step > 1 ? (
-                  <ButtonRounded
-                    type="button"
-                    variant="secondary"
-                    arrow="left"
-                    onClick={handleBack}
-                    className="form-back-btn"
-                  >
-                    Back
-                  </ButtonRounded>
-                ) : <div />}
-
-                {step < 3 ? (
-                  <ButtonRounded
-                    type="button"
-                    variant="accent"
-                    arrow="right"
-                    onClick={handleNext}
-                    className="form-next-btn"
-                  >
-                    Continue
-                  </ButtonRounded>
-                ) : (
-                  <SlideCommit
-                    label="Slide to book a free call"
-                    doneLabel="Call Booked"
-                    errorLabel="Booking failed"
-                    onConfirm={handleSlideConfirm}
-                    onDone={() => setSent(true)}
-                    onError={(err) => setError(err?.message || "We couldn't submit your booking. Please try again.")}
-                    trackColor="#051C1A"
-                    handleColor="#D7ED83"
-                    successColor="#0AD2A0"
-                    dangerColor="#E5484D"
-                    width={280}
-                    height={54}
-                    radius={27}
-                    disabled={sending}
-                    className="contact-slide-commit"
-                  />
-                )}
-              </div>
-
-              {step === 3 && (
-                <p className="form-privacy-notice">
-                  Information provided is used solely to evaluate your project and respond to your enquiry. Deliveries are routed via Web3Forms and relevant project alerts are forwarded to our private studio Discord channel. See our <Link to="/privacy">Privacy Policy</Link> for details.
-                </p>
-              )}
-
-              <p className="form-footnote">
-                {step === 3
-                  ? 'No pressure, no hard sell. Just a candid technical conversation and written roadmap.'
-                  : 'Stage ' + step + ' of 3 · Your details are saved automatically.'}
-              </p>
-            </form>
-          )}
-        </div>
+          </form>
+        )}
+        <p className="contact-simple-note">
+          Prefer direct email? Reach Anshuman at <a href="mailto:projects@yorven.in">projects@yorven.in</a>
+        </p>
       </div>
     </PageShell>
   )
@@ -3030,32 +2195,12 @@ function DashboardRouteWrapper() {
 }
 
 export function AppRoutes() {
-  const location = useLocation()
-  const prevNavRef = useRef(null)
-
-  useEffect(() => {
-    // Basic Consent Mode: initGA will only run if user has already granted consent
-    initGA()
-  }, [])
-
-  useEffect(() => {
-    const currentPath = `${location.pathname}${location.search}`
-    if (prevNavRef.current !== currentPath) {
-      prevNavRef.current = currentPath
-      trackPageView({
-        pathname: location.pathname,
-        search: location.search,
-        title: typeof document !== 'undefined' ? document.title : 'Yorven'
-      })
-    }
-  }, [location.pathname, location.search])
-
   return (
     <>
       <div className="grain-overlay" aria-hidden="true" />
       <ScrollToTop />
       <SEOHead />
-      <CookieBanner />
+      {typeof window !== 'undefined' && <Analytics />}
       <Routes>
         {/* Private Studio Dashboard Control Room */}
         <Route element={<DashboardRouteWrapper />}>
@@ -3097,7 +2242,7 @@ export function AppRoutes() {
                 title={<>That page went{' '}<br /><span>somewhere else</span></>}
               >
                 <Link className="button button-lime" to="/">
-                  Back home <ArrowUpRight size={17} />
+                  Back home
                 </Link>
               </PageShell>
             }
@@ -3109,48 +2254,6 @@ export function AppRoutes() {
 }
 
 export function App() {
-  useEffect(() => {
-    // On mobile screens or coarse pointers, disable Lenis so native hardware-accelerated touch momentum scrolling runs directly on the compositor
-    const isMobile = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 768px), (pointer: coarse)').matches : false
-    if (isMobile) {
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.add('is-mobile-touch')
-      }
-      return undefined
-    }
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    })
-
-    window.__lenis = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-
-    const tickerCallback = (time) => {
-      lenis.raf(time * 1000)
-    }
-
-    gsap.ticker.add(tickerCallback)
-    gsap.ticker.lagSmoothing(500, 33)
-
-    if (window.location.hash) {
-      setTimeout(() => {
-        const hashId = window.location.hash.replace(/^#/, '')
-        const target = (hashId ? document.getElementById(hashId) : null) || (window.location.hash === '#work' ? document.getElementById('featured-products') : null)
-        if (target) lenis.scrollTo(target, { offset: -96, immediate: true })
-      }, 50)
-    }
-
-    return () => {
-      window.__lenis = null
-      gsap.ticker.remove(tickerCallback)
-      lenis.destroy()
-    }
-  }, [])
-
   return (
     <BrowserRouter>
       <AppRoutes />

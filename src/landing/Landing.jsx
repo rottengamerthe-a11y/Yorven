@@ -27,7 +27,6 @@ import SlidingNumber from '../components/ui/SlidingNumber'
 import ProcessRibbon from '../components/ProcessRibbon'
 export { ProcessRibbon }
 import HowItWorksPath from '../components/HowItWorksPath'
-import PainWall from '../components/PainWall'
 import './landing.css'
 
 /* ---------- helpers ---------- */
@@ -216,7 +215,7 @@ export function ModernClassesProofCard() {
             </div>
 
             <h3 className="mc-hero-h1 mc-proof-h1">
-              Modern Classes — <span className="mc-lime-accent">a learning app for board &amp; competitive exams</span>
+              Modern Classes, <span>a learning app for board &amp; competitive exams</span>
             </h3>
 
             <p className="mc-hero-intro">
@@ -731,56 +730,48 @@ export function Problem() {
 /* ---------- 4. SOLUTION (Process Ribbon + Services) ---------- */
 
 export function Solution({ servicesSlot }) {
-  const headingText = Array.isArray(SOLUTION.title) ? SOLUTION.title.join(' ') : SOLUTION.title
+  if (!servicesSlot) return null
 
   return (
-    <>
-      <ProcessRibbon
-        id="solution"
-        eyebrow={SOLUTION.eyebrow}
-        title={headingText}
-      />
-      {servicesSlot && (
-        <section id="services" className="section lp-section lp-dark scroll-reveal" data-theme="teal">
-          <div className="container">
-            <div className="lp-services" style={{ marginTop: 0 }}>
-              <p className="eyebrow">{SOLUTION.servicesEyebrow}</p>
-              <p className="body-copy" style={{ maxWidth: '58ch', marginBottom: '28px' }}>
-                We engineer{' '}
-                <Link to="/services/websites">custom websites</Link>,{' '}
-                <Link to="/services/digital-products">SaaS &amp; mobile apps</Link>, and{' '}
-                <Link to="/services/systems">AI backend systems</Link>.
-              </p>
-              {servicesSlot}
-              <div className="lp-section-cta" style={{ marginTop: '32px', display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center', alignItems: 'center' }}>
-                <ButtonRounded variant="accent" size="md" to="/services" arrow="up-right">
-                  Explore all services &amp; capabilities
-                </ButtonRounded>
-                <Link to="/services" className="sr-only" tabIndex="-1" aria-hidden="true">
-                  Explore all services &amp; capabilities
-                </Link>
-                <Link to="/insights" className="text-link">
-                  Read engineering insights <ArrowUpRight size={15} />
-                </Link>
-              </div>
-            </div>
+    <section id="services" className="section lp-section lp-dark scroll-reveal" data-theme="teal">
+      <div className="container">
+        <div className="lp-services" style={{ marginTop: 0 }}>
+          <p className="eyebrow">{SOLUTION.servicesEyebrow}</p>
+          {servicesSlot}
+          <div className="lp-section-cta" style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '20px', justifyContent: 'center', alignItems: 'center' }}>
+            <Link to="/services" className="svc-inline-link">
+              <span>Explore all services</span> <ArrowUpRight size={15} />
+            </Link>
+            <Link to="/insights" className="svc-inline-link">
+              <span>Read engineering notes</span> <ArrowUpRight size={15} />
+            </Link>
           </div>
-        </section>
-      )}
-    </>
+        </div>
+      </div>
+    </section>
   )
 }
 
-/* ---------- 5. HOW IT WORKS ---------- */
+/* ---------- 5. HOW WORKING TOGETHER WORKS (Clean 4-Row Hairline List) ---------- */
 
 export function HowItWorks() {
   return (
-    <HowItWorksPath
-      eyebrow={HOW.eyebrow}
-      title={HOW.title}
-      steps={HOW.steps}
-      reassure={HOW.reassure}
-    />
+    <section id="how-it-works" className="section lp-section lp-dark scroll-reveal" data-theme="teal">
+      <div className="container">
+        <p className="eyebrow">{HOW.eyebrow}</p>
+        <div className="lp-how-rows">
+          {HOW.steps.map((st) => (
+            <div key={st.n} className="lp-how-row">
+              <div className="lp-how-left">
+                <span className="lp-how-num">{st.n}</span>
+                <h3>{st.title}</h3>
+              </div>
+              <p>{st.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -807,23 +798,18 @@ export function Faq() {
 /* ---------- 7. FINAL CTA (the footer is rendered by your Layout) ---------- */
 
 export function FinalCta() {
-  const whatsapp = import.meta.env.VITE_WHATSAPP_URL
-  return <section className="final-cta-wrap lp-light surface-light" data-theme="light">
-    <div className="final-cta lp-cta container scroll-reveal">
-      <div className="cta-grid">
-        <p className="eyebrow">Ready when you are</p>
-        <div>
-          <h2 className="masked-heading cta-heading"><span>{CTA.title[0]}</span><span className="serif-line">{CTA.title[1]}<ArrowUpRight className="cta-heading-arrow" aria-hidden="true" /></span></h2>
-          <p className="body-copy">{CTA.text}</p>
-          <div className="lp-cta-actions">
-            <ButtonRounded variant="accent" size="lg" to={CTA.button.to} arrow="up-right">
-              {CTA.button.label}
-            </ButtonRounded>
-            {whatsapp && <a className="text-link" href={whatsapp}>Or message us on WhatsApp <ArrowUpRight size={16} /></a>}
+  return (
+    <section className="section lp-section lp-dark" data-theme="teal">
+      <div className="container">
+        <div className="cs-contact-banner">
+          <div>
+            <h2>Have a project in mind?</h2>
           </div>
-          <p className="lp-cta-note">{CTA.note}</p>
+          <Link to="/contact" className="button button-green cs-cta-btn">
+            Start a project <ArrowUpRight size={16} />
+          </Link>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )
 }

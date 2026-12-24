@@ -9,7 +9,7 @@ export const SAAS_MVP_CALCULATOR_FAQS = [
   },
   {
     q: 'How does fixed-scope studio delivery differ from hourly agency billing?',
-    a: 'Fixed-scope milestones define exact deliverables, weekly staging demos, and total price before coding starts—so estimation errors do not turn into surprise invoices. Traditional hourly agencies bill for time spent regardless of rework or handoff delays.'
+    a: 'Fixed-scope milestones define exact deliverables, weekly staging demos, and total price before coding starts, so estimation errors do not turn into surprise invoices. Traditional hourly agencies bill for time spent regardless of rework or handoff delays.'
   },
   {
     q: 'When should founders choose custom code over no-code tools?',
@@ -17,6 +17,6 @@ export const SAAS_MVP_CALCULATOR_FAQS = [
   },
   {
     q: 'Who owns the source code and cloud infrastructure once the MVP launches?',
-    a: 'With Yorven, the client retains 100% ownership of the Git repository, Figma design system, database schemas, and cloud accounts upon delivery—with zero ongoing agency licensing or vendor lock-in.'
+    a: 'With Yorven, the client retains 100% ownership of the Git repository, Figma design system, database schemas, and cloud accounts upon delivery, with zero ongoing agency licensing or vendor lock-in.'
   }
 ]

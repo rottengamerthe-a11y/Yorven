@@ -55,7 +55,7 @@ export const PROBLEM = {
     title: 'What a delay really costs',
     valueLabel: 'What would this product earn or save you each month once it’s live?',
     monthsLabel: 'How many months late have your past projects run?',
-    resultLabel: 'left on the table',
+    resultLabel: 'delayed',
     footnote: 'That’s before the budget overrun, and before the hours you spend chasing updates.'
   }
 }
@@ -78,15 +78,15 @@ export const SOLUTION = {
 
 /* 5. HOW IT WORKS -------------------------------------------------------------------------- */
 export const HOW = {
-  eyebrow: 'How it works',
-  title: ['Four steps.', 'No commitment until you’re ready.'],
+  eyebrow: 'How working together works',
+  title: ['Four steps.', 'No commitment until you are ready.'],
   steps: [
-    { n: '01', title: 'Tell us what you need', text: 'Send a short enquiry or message us on WhatsApp. No documents, no jargon.', tag: 'Commitment: none' },
-    { n: '02', title: 'Get a clear plan', text: 'We reply with a written plan: scope, timeline and a fixed price. Not convinced? Walk away, nothing owed.', tag: 'Commitment: none' }, // CONFIRM
-    { n: '03', title: 'Approve, then we build', text: 'We work in weekly steps. You see it working and approve each milestone before the next begins.', tag: 'One milestone at a time' }, // CONFIRM
-    { n: '04', title: 'Launch and keep everything', text: 'We hand over the code, designs and accounts. What happens next is your call.', tag: 'You own it' } // CONFIRM
+    { n: '01', title: 'Fixed price upfront', text: 'You get the exact price and timeline in writing before we start.' },
+    { n: '02', title: 'Direct communication', text: 'You talk straight to Anshuman, the founder building your project. No account managers.' },
+    { n: '03', title: 'Weekly working links', text: 'You test real progress in your browser every week instead of reading status updates.' },
+    { n: '04', title: 'Full ownership', text: 'You keep 100% of the code, domain, and hosting accounts when we launch.' }
   ],
-  reassure: ['No lock-in contracts', 'Pay per milestone', 'Steer or pause between milestones'] // CONFIRM
+  reassure: []
 }
 
 /* 6. FAQ ----------------------------------------------------------------------------------- */
@@ -96,47 +96,47 @@ export const FAQ = {
   items: [
     {
       q: 'How much does a project cost?',
-      a: 'Every project receives a clear, fixed-price USD proposal broken down by milestone deliverables before any work begins. Smaller engagements like a page redesign or UI revamp start at $500, while custom web applications, full-scale SaaS platforms, and complex multi-feature products scale based on specific feature scope, architecture, and timeline requirements. You always know the exact number upfront—no hidden fees or surprise hourly billing.'
+      a: 'Simple websites start at $500 and take 10 to 15 days. Larger custom sites run $1,300 to $1,700 over 2 to 4 weeks, and apps or CRMs start at $1,600 over 3 to 9 weeks. You always get the exact fixed price in writing before we start.'
     },
     {
       q: 'How do international payments and contracts work?',
-      a: 'We partner with founders and product teams globally across the US, UK, Europe, Australia, and worldwide. Contracts and invoices are issued in USD, and payments are settled securely via Payoneer (supporting credit/debit cards, bank debits, and local receiving accounts) or international wire transfer (SWIFT / ACH). You review and approve each weekly milestone build before releasing payment for the next stage.'
+      a: 'Contracts and invoices are issued in USD, and payments are settled via Payoneer or international bank transfer. You review and approve each weekly milestone build before paying for the next stage.'
     },
     {
       q: 'How do you handle time zones and communication?',
-      a: 'We adapt to whatever communication channel fits your team best—whether that is a dedicated WhatsApp chat for fast day-to-day messaging, a private Slack or Discord channel, or email. We support global clients across time zones with continuous async updates, regular video walkthroughs (Loom), and scheduled working demos during overlapping hours.'
+      a: 'We use whatever channel works best for you, including WhatsApp, Slack, or email. You get regular screen-recorded walkthroughs and live weekly demos during overlapping hours.'
     },
     {
       q: 'How long does an engagement typically take?',
-      a: 'A focused website, interactive landing page, or redesign typically takes 2 to 3 weeks. A full custom MVP, SaaS platform, or mobile application launches in 4 to 8 weeks, shipped in verified weekly milestone builds.'
+      a: 'Simple websites take 10 to 15 days, and full custom sites take 2 to 4 weeks. SaaS apps, CRMs, and mobile apps typically take 3 to 9 weeks, shipped in weekly milestones.'
     },
     {
-      q: 'I don’t have a complete specification. Can we still start?',
-      a: 'Yes—most founders come to us with a vision and business goals rather than a technical spec. We run a rapid scoping process to define user journeys, system architecture, and core features, turning them into a concrete, fixed-price launch plan.'
+      q: 'I do not have a complete specification. Can we still start?',
+      a: 'Yes. Most founders start with a rough goal rather than a technical spec. We map out the core workflow together and turn it into a clear, fixed-price plan.'
     },
     {
       q: 'Who owns the intellectual property, code, and designs?',
-      a: 'You do, 100%. All source code (GitHub/GitLab repositories), Figma design files, cloud infrastructure accounts, and production assets are transferred to your company upon launch. We never hold back code or lock you in.'
+      a: 'You do, 100%. All source code, design files, and hosting accounts belong to your company when we launch, with zero vendor lock-in.'
     },
     {
       q: 'What if I want to adjust scope or pause part-way through?',
-      a: 'Because we work in weekly milestones and you approve each one before the next begins, you can easily steer priorities, refine features, or pause the engagement between milestones without penalty.'
+      a: 'Because we work in weekly milestones and you approve each stage before the next begins, you can adjust priorities or pause between milestones without penalty.'
     },
     {
       q: 'What happens after launch?',
-      a: 'Every build includes a 30-day post-launch warranty for bug fixes and performance tuning. Afterwards, we offer flexible monthly engineering retainer support or a clean handoff to your internal team.'
+      a: 'Every build includes 30 days of post-launch support for bug fixes and tuning. After that, you can run it with your own team or keep us on for ongoing updates.'
     },
     {
       q: 'Who will I actually be working with?',
-      a: 'Senior product designers and full-stack software engineers actively writing your code. You communicate directly with the builders—no junior account managers or sales middlemen in between.'
+      a: 'You work directly with Anshuman Sharma, the founder of Yorven. There are no sales reps or account managers sitting between you and the build.'
     }
   ]
 }
 
 /* 7. FINAL CTA ----------------------------------------------------------------------------- */
 export const CTA = {
-  title: ['Get your product live,', 'without the guesswork.'],
-  text: 'Tell us what you’re building and get a clear plan, timeline and fixed price.', // CONFIRM
+  title: ['Have a project in mind?'],
+  text: '',
   button: { label: 'Start a project', to: '/contact' },
-  note: 'No commitment until you approve the plan.' // CONFIRM
+  note: ''
 }

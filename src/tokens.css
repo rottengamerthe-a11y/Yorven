@@ -12,7 +12,7 @@
   --text-strong: #F7FAF9;                  /* Titles, headings (18:1 on #0A1210) */
   --text-body: rgba(244, 247, 246, 0.90); /* Subtitles, values, paragraphs (15:1) */
   --text-muted: #C4D6D1;                  /* Labels, captions, metadata tags (10.5:1) */
-  --accent-text: #7FE3C6;                 /* Small highlights, links, status dots only (12.2:1) */
+  --accent-text: #7CC9B1;                 /* Small highlights, links, status dots only */
   --divider: rgba(255, 255, 255, 0.12);
 
   /* Legacy remappings: guarantee no rogue dark-teal (#082D2C, #315B55) text renders on dark surfaces */
@@ -21,11 +21,14 @@
   --line: rgba(255, 255, 255, 0.10);
   --line-dark: rgba(255, 255, 255, 0.08);
 
-  /* Primary Brand Accents */
-  --lime: #d7ed83;
-  --green: #0ad2a0;
-  --mint: #c9ebaa;
+  /* Primary Brand Accents (Restrained Sage & Off-White) */
+  --lime: #F2F6F4;
+  --green: #2FA885;
+  --mint: #7CC9B1;
   --bg-dark: #0A1210;
+  --radius-card: 18px;
+  --radius-row: 12px;
+  --section-space: clamp(4.5rem, 8vw, 7rem);
 
   /* ==========================================================================
      B. Liquid Glass System Tokens (Dark Surface)
@@ -356,7 +359,7 @@
   left: 8%;
   width: 520px;
   height: 520px;
-  background: radial-gradient(circle, var(--accent-glow, #0ad2a0) 0%, rgba(10, 210, 160, 0) 70%);
+  background: radial-gradient(circle, rgba(47, 168, 133, 0.25) 0%, rgba(47, 168, 133, 0) 70%);
 }
 
 .section-glow-2 {

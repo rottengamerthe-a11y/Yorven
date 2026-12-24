@@ -35,7 +35,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/yorven-logo.png`,
   email: 'projects@yorven.in',
-  description: 'Yorven (Yorven Technologies) is an independent software engineering studio and digital product agency serving startups and B2B businesses globally. We specialize in SaaS MVP development, custom web and mobile app development, custom CRM and internal operations portals, AI automation systems, API integrations, and high-performance product websites—delivered with fixed scope, weekly working demos, and 100% client code ownership.',
+  description: 'Yorven (Yorven Technologies) is an independent software engineering studio and digital product agency serving startups and B2B businesses globally. We specialize in SaaS MVP development, custom web and mobile app development, custom CRM and internal operations portals, AI automation systems, API integrations, and high-performance product websites, delivered with fixed scope, weekly working demos, and 100% client code ownership.',
   sameAs: [
     'https://x.com/YORVENin',
     'https://www.instagram.com/yorven.in/',
@@ -55,7 +55,7 @@ export const websiteSchema = {
 
 export const seoRoutes = {
   '/': {
-    title: 'Yorven — Custom Software, Web & SaaS Product Engineering Studio',
+    title: 'Yorven - Custom Software, Web & SaaS Product Engineering Studio',
     description: 'Yorven designs and engineers custom websites, SaaS MVPs, mobile apps, and backend systems with fixed scopes, weekly working demos, and full client code ownership.',
     canonical: `${SITE_URL}/`,
     ogType: 'website',
@@ -67,7 +67,7 @@ export const seoRoutes = {
     ]
   },
   '/services': {
-    title: 'Engineering Services & Digital Product Capabilities — Yorven',
+    title: 'Engineering Services & Digital Product Capabilities - Yorven',
     description: 'Explore Yorven’s core engineering disciplines: high-performance websites, web and mobile digital products, and resilient cloud systems built with weekly demos.',
     canonical: `${SITE_URL}/services`,
     ogType: 'website',
@@ -77,7 +77,7 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: 'Engineering Services & Capabilities — Yorven',
+        name: 'Engineering Services & Capabilities - Yorven',
         description: 'Explore Yorven’s core engineering disciplines: high-performance websites, web and mobile digital products, and resilient cloud systems.',
         url: `${SITE_URL}/services`,
         isPartOf: websiteSchema
@@ -94,7 +94,7 @@ export const seoRoutes = {
   },
   '/services/websites': {
     title: 'Product Website Design & Development Agency | Yorven',
-    description: 'Custom React and Vite product websites with prerendered technical SEO, sub-second UX, and 100% code ownership—built without slow DIY builders.',
+    description: 'Custom React and Vite product websites with prerendered technical SEO, sub-second UX, and 100% code ownership, built without slow DIY builders.',
     canonical: `${SITE_URL}/services/websites`,
     ogType: 'article',
     ogImage: DEFAULT_OG_IMAGE,
@@ -248,7 +248,7 @@ export const seoRoutes = {
     ].filter(Boolean)
   },
   '/services/digital-products': {
-    title: 'SaaS MVP, Web App & Mobile Application Development — Yorven',
+    title: 'SaaS MVP, Web App & Mobile Application Development - Yorven',
     description: 'Full-stack SaaS MVP development, custom web apps, and Flutter mobile apps with weekly milestones. Backed by PayperAI, Modern Classes & Racer’s Vault.',
     canonical: `${SITE_URL}/services/digital-products`,
     ogType: 'article',
@@ -278,7 +278,7 @@ export const seoRoutes = {
     ].filter(Boolean)
   },
   '/services/systems': {
-    title: 'Custom Backend, API Engineering & Systems Architecture — Yorven',
+    title: 'Custom Backend, API Engineering & Systems Architecture - Yorven',
     description: 'Custom backend engineering, API integrations, Redis state layers, and event-driven systems architecture built for reliability. Proven by Aurix and PayperAI.',
     canonical: `${SITE_URL}/services/systems`,
     ogType: 'article',
@@ -308,7 +308,7 @@ export const seoRoutes = {
     ].filter(Boolean)
   },
   '/work': {
-    title: 'Selected Work & Engineering Case Studies — Yorven',
+    title: 'Selected Work & Engineering Case Studies - Yorven',
     description: 'Explore production digital products, mobile experiences, and software systems designed and engineered end-to-end by Yorven.',
     canonical: `${SITE_URL}/work`,
     ogType: 'website',
@@ -326,7 +326,7 @@ export const seoRoutes = {
     ]
   },
   '/work/payper-ai': {
-    title: 'PayperAI — Receivables Intelligence Platform | Yorven',
+    title: 'PayperAI - Receivables Intelligence Platform | Yorven',
     description: 'How Yorven architected a full-stack receivables intelligence platform and automated invoicing ledger to eliminate overdue cash flow delays.',
     canonical: `${SITE_URL}/work/payper-ai`,
     ogType: 'article',
@@ -337,7 +337,7 @@ export const seoRoutes = {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         name: 'PayperAI Receivables Intelligence Platform',
-        headline: 'PayperAI — Receivables Intelligence & Automated Cash Flow',
+        headline: 'PayperAI - Receivables Intelligence & Automated Cash Flow',
         description: 'Receivables intelligence and automated invoice tracking that helps businesses eliminate overdue payments and optimize cash flow.',
         url: `${SITE_URL}/work/payper-ai`,
         image: `${SITE_URL}/projects/proofpay-ai.webp`,
@@ -350,7 +350,7 @@ export const seoRoutes = {
     ]
   },
   '/work/racers-vault': {
-    title: "Racer's Vault — AI Supercar Radar & Digital Garage | Yorven",
+    title: "Racer's Vault - AI Supercar Radar & Digital Garage | Yorven",
     description: "How Yorven engineered a camera-first mobile experience with multimodal computer vision and GPS-locked supercar spotting telemetry.",
     canonical: `${SITE_URL}/work/racers-vault`,
     ogType: 'article',
@@ -361,7 +361,7 @@ export const seoRoutes = {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         name: "Racer's Vault Mobile Experience",
-        headline: "Racer's Vault — Supercar Spotting Platform & Collectible Garage",
+        headline: "Racer's Vault - Supercar Spotting Platform & Collectible Garage",
         description: 'A camera-first mobile app that identifies exotic supercars on the street in real time using multimodal AI, giving automotive enthusiasts a collectible digital garage.',
         url: `${SITE_URL}/work/racers-vault`,
         image: `${SITE_URL}/projects/racers-vault/porsche-gt3r-grello.jpg`,
@@ -374,7 +374,7 @@ export const seoRoutes = {
     ]
   },
   '/work/aurix': {
-    title: 'Aurix — Discord Bot & Real-Time Economy | Yorven',
+    title: 'Aurix - Discord Bot & Real-Time Economy | Yorven',
     description: 'How Yorven engineered an event-driven Discord gaming platform with 16-shard clustering, dynamic economy curves, and sub-85ms latency.',
     canonical: `${SITE_URL}/work/aurix`,
     ogType: 'article',
@@ -385,7 +385,7 @@ export const seoRoutes = {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
         name: 'Aurix Discord Platform',
-        headline: 'Aurix — High-Throughput Discord Gaming & Economy Platform',
+        headline: 'Aurix - High-Throughput Discord Gaming & Economy Platform',
         description: 'An event-driven Discord gaming and server economy platform featuring dynamic wealth balancing, cooperative raids, and interactive embeds.',
         url: `${SITE_URL}/work/aurix`,
         image: `${SITE_URL}/projects/aurix/aurix-spin-complete.png`,
@@ -398,7 +398,7 @@ export const seoRoutes = {
     ]
   },
   '/work/modern-classes': {
-    title: 'Modern Classes — Board Exam Learning App | Yorven',
+    title: 'Modern Classes - Board Exam Learning App | Yorven',
     description: 'How Yorven built an Android learning app on Google Play for Modern Classes, featuring live classes and automated mock tests.',
     canonical: `${SITE_URL}/work/modern-classes`,
     ogType: 'article',
@@ -408,8 +408,8 @@ export const seoRoutes = {
       {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
-        name: 'Modern Classes — a learning app for board & competitive exams',
-        headline: 'Modern Classes — a learning app for board & competitive exams',
+        name: 'Modern Classes - a learning app for board & competitive exams',
+        headline: 'Modern Classes - a learning app for board & competitive exams',
         description: 'A comprehensive Android learning platform for Modern Classes coaching institute, delivering live classroom broadcasts, automated mock test evaluation, bilingual notes, and a student doubts desk.',
         url: `${SITE_URL}/work/modern-classes`,
         image: `${SITE_URL}/modern-classes-logo.jpg`,
@@ -447,7 +447,7 @@ export const seoRoutes = {
   },
   '/tools/saas-mvp-calculator': {
     title: 'SaaS, App & Website Cost Calculator (2026) | Yorven',
-    description: 'Estimate your website, SaaS MVP, mobile app, custom CRM, or AI automation budget and timeline instantly. Zero login—2026 fixed-scope benchmarks.',
+    description: 'Estimate your website, SaaS MVP, mobile app, custom CRM, or AI automation budget and timeline instantly. Zero login, 2026 fixed-scope benchmarks.',
     canonical: `${SITE_URL}/tools/saas-mvp-calculator`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
@@ -492,7 +492,7 @@ export const seoRoutes = {
     ]
   },
   '/about': {
-    title: 'About — Engineering-Led Digital Product Studio | Yorven',
+    title: 'About - Custom Software & Web Studio | Yorven',
     description: 'Yorven builds software products with fixed scopes, weekly working demos, and client code ownership. Discover our philosophy and team standards.',
     canonical: `${SITE_URL}/about`,
     ogType: 'website',
@@ -510,7 +510,7 @@ export const seoRoutes = {
     ]
   },
   '/contact': {
-    title: 'Start a Project — Book a Free Discovery Call | Yorven',
+    title: 'Start a Project - Book a Free Discovery Call | Yorven',
     description: 'Schedule a free technical discovery consultation to discuss your web application, mobile product, or system architecture with Yorven.',
     canonical: `${SITE_URL}/contact`,
     ogType: 'website',
@@ -528,7 +528,7 @@ export const seoRoutes = {
     ]
   },
   '/privacy': {
-    title: 'Privacy Policy — Yorven',
+    title: 'Privacy Policy - Yorven',
     description: 'Privacy policy and data governance practices for Yorven digital product studio.',
     canonical: `${SITE_URL}/privacy`,
     ogType: 'website',
@@ -544,7 +544,7 @@ export const seoRoutes = {
     ]
   },
   '/terms': {
-    title: 'Terms of Service — Yorven',
+    title: 'Terms of Service - Yorven',
     description: 'Terms and conditions governing the use of Yorven website and development services.',
     canonical: `${SITE_URL}/terms`,
     ogType: 'website',
@@ -560,7 +560,7 @@ export const seoRoutes = {
     ]
   },
   '/cookies': {
-    title: 'Cookie Policy — Yorven',
+    title: 'Cookie Policy - Yorven',
     description: 'Information on functional cookies, browser web storage, and zero-tracking practices on yorven.in.',
     canonical: `${SITE_URL}/cookies`,
     ogType: 'website',
@@ -576,7 +576,7 @@ export const seoRoutes = {
     ]
   },
   '/insights': {
-    title: 'Engineering Insights & Architectural Perspectives — Yorven',
+    title: 'Engineering Insights & Architectural Perspectives - Yorven',
     description: 'Perspectives, architecture teardowns, and engineering notes on building resilient web applications, mobile platforms, and high-scale systems.',
     canonical: `${SITE_URL}/insights`,
     ogType: 'website',
@@ -607,7 +607,7 @@ export const seoRoutes = {
 try {
   getPublishedInsights().forEach(article => {
     seoRoutes[`/insights/${article.slug}`] = {
-      title: article.seoTitle || `${article.title} — Yorven Insights`,
+      title: article.seoTitle || `${article.title} - Yorven Insights`,
       description: article.excerpt,
       canonical: `${SITE_URL}/insights/${article.slug}`,
       ogType: 'article',
@@ -650,8 +650,8 @@ export function getRouteMeta(pathname) {
   // Normalize trailing slashes for lookup (except root '/')
   const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
   return seoRoutes[cleanPath] || {
-    title: 'Yorven — Built for what’s next.',
-    description: 'Thoughtful digital products that turn ambitious ideas into useful momentum.',
+    title: 'Yorven - Built for what’s next.',
+    description: 'Custom digital products that turn ambitious ideas into useful momentum.',
     canonical: `${SITE_URL}${cleanPath}`,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,

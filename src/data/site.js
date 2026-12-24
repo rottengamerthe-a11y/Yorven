@@ -43,7 +43,7 @@ export const services = [
       columns: ['Dimension', 'Custom Engineered Website (Yorven)', 'DIY Website Makers (Wix / Webflow / WordPress Templates)'],
       rows: [
         ['Performance & Payload', 'Lean React + Vite bundle with prerendered HTML and zero unused plugins', 'Heavy theme scripts, plugin bloat, and recurring layout-shift risks'],
-        ['Code & Platform Ownership', '100% yours in Git—host anywhere with zero per-site builder lock-in', 'Tied to proprietary SaaS hosting, export limits, or fragile template updates'],
+        ['Code & Platform Ownership', '100% yours in Git, host anywhere with zero per-site builder lock-in', 'Tied to proprietary SaaS hosting, export limits, or fragile template updates'],
         ['Technical SEO & Schema', 'Full control over canonicals, JSON-LD, sitemap.xml, and clean URLs', 'Constrained by template rules, plugin conflicts, or rigid URL routing'],
         ['Custom Product Showcases', 'Tailored interactive calculators, live UI previews, and custom motion', 'Limited to generic embed widgets or brittle third-party scripts']
       ]
@@ -67,7 +67,7 @@ export const services = [
       },
       {
         q: 'Who owns the source code, designs, and hosting accounts?',
-        a: 'You own 100% of the Git repository, Figma design assets, and cloud hosting accounts upon delivery—with zero ongoing licensing fees or vendor lock-in.'
+        a: 'You own 100% of the Git repository, Figma design assets, and cloud hosting accounts upon delivery, with zero ongoing licensing fees or vendor lock-in.'
       }
     ],
     caseStudySlugs: [],
@@ -112,7 +112,7 @@ export const services = [
     faqs: [
       {
         q: 'What should be included in a first SaaS MVP release?',
-        a: 'Focus on the single end-to-end workflow that delivers core value for your primary user—backed by clean authentication, workspace isolation, and billing if needed—while deferring secondary admin tools until real users validate demand.'
+        a: 'Focus on the single end-to-end workflow that delivers core value for your primary user, backed by clean authentication, workspace isolation, and billing if needed, while deferring secondary admin tools until real users validate demand.'
       },
       {
         q: 'Do you build both web applications and mobile apps?',
@@ -204,7 +204,7 @@ export const specialistServices = [
     title: 'SaaS Development',
     contactType: 'Web Application / SaaS MVP',
     heroTitle: 'SaaS MVP & Custom Web Application Development',
-    heroSub: 'We partner with founders and B2B teams to architect and ship production SaaS MVPs and custom web applications—with multi-tenant data isolation, weekly working demos, fixed scope, and 100% client code ownership.',
+    heroSub: 'We partner with founders and B2B teams to architect and ship production SaaS MVPs and custom web applications, with multi-tenant data isolation, weekly working demos, fixed scope, and 100% client code ownership.',
     text: 'Production-grade SaaS MVPs and multi-tenant web applications engineered for speed to market and clean scaling.',
     deliverables: 'MVP scoping, multi-tenant architecture, full-stack React + PostgreSQL build',
     timeline: '4–8 weeks',
@@ -212,7 +212,7 @@ export const specialistServices = [
     tags: ['SaaS development agency', 'SaaS MVP', 'Web application engineering'],
     whoItsFor: 'SaaS founders launching a first commercial release and B2B teams replacing spreadsheets with a multi-tenant web application.',
     challenge: 'Founders often get trapped between fragile no-code prototypes that break when real customers arrive and traditional retainer agencies that bill monthly without shipping usable software.',
-    approach: 'We scope one core end-to-end workflow first and engineer it on a clean modular monolith—React, Node.js, and PostgreSQL/Supabase with row-level tenant isolation, idempotent billing webhooks, and weekly staging demos.',
+    approach: 'We scope one core end-to-end workflow first and engineer it on a clean modular monolith, React, Node.js, and PostgreSQL/Supabase with row-level tenant isolation, idempotent billing webhooks, and weekly staging demos.',
     problemsSolved: [
       'Over-scoped MVP roadmaps that burn budget before real users test the core workflow',
       'Multi-tenant security gaps where workspace boundaries and role-based access are bolted on late',
@@ -255,7 +255,7 @@ export const specialistServices = [
       },
       {
         q: 'Which tech stack do you use for SaaS applications?',
-        a: 'We build primarily with React, Node.js, and PostgreSQL/Supabase—proven technologies that ship quickly, enforce strict relational tenant isolation, and are straightforward for any future engineering hire to maintain.'
+        a: 'We build primarily with React, Node.js, and PostgreSQL/Supabase, proven technologies that ship quickly, enforce strict relational tenant isolation, and are straightforward for any future engineering hire to maintain.'
       },
       {
         q: 'Do we own 100% of the SaaS codebase and intellectual property?',
@@ -263,7 +263,7 @@ export const specialistServices = [
       },
       {
         q: 'Can our SaaS scale beyond the initial MVP without a rewrite?',
-        a: 'Yes. Because we design clean tenant boundaries, relational schemas, and idempotent webhooks from week one—as demonstrated in PayperAI—you iterate on the same foundation rather than throwing the v1 build away.'
+        a: 'Yes. Because we design clean tenant boundaries, relational schemas, and idempotent webhooks from week one, as demonstrated in PayperAI, you iterate on the same foundation rather than throwing the v1 build away.'
       }
     ],
     caseStudySlugs: ['payper-ai', 'modern-classes'],
@@ -279,7 +279,7 @@ export const specialistServices = [
     title: 'Mobile App Development',
     contactType: 'Mobile Application (iOS & Android)',
     heroTitle: 'Cross-Platform Mobile App Development (Android & iOS)',
-    heroSub: 'We design and engineer cross-platform Flutter mobile applications for Android and iOS—delivering responsive native-feel UI, camera and vision workflows, offline-first sync, and Google Play & App Store release support.',
+    heroSub: 'We design and engineer cross-platform Flutter mobile applications for Android and iOS, delivering responsive native-feel UI, camera and vision workflows, offline-first sync, and Google Play & App Store release support.',
     text: 'Single-codebase Flutter mobile apps built for smooth frame rates, real-world hardware workflows, and store readiness.',
     deliverables: 'Mobile UX/UI, Flutter engineering, API backend, store release pipeline',
     timeline: '4–10 weeks',
@@ -287,7 +287,7 @@ export const specialistServices = [
     tags: ['Mobile app development agency', 'Flutter app agency', 'Android & iOS'],
     whoItsFor: 'Startups, consumer brands, and education or field teams launching a production Android and iOS application without funding two separate native codebases.',
     challenge: 'Maintaining separate Swift and Kotlin teams doubles engineering overhead, while wrapped webviews feel sluggish on mid-range phones and struggle with camera, GPS, and offline workflows.',
-    approach: 'We engineer cross-platform mobile apps in Flutter from a single clean Dart codebase—pairing responsive layouts and real device hardware access (camera, GPS, notifications) with dependable cloud backends and store submission.',
+    approach: 'We engineer cross-platform mobile apps in Flutter from a single clean Dart codebase, pairing responsive layouts and real device hardware access (camera, GPS, notifications) with dependable cloud backends and store submission.',
     problemsSolved: [
       'Double cost and feature drift from maintaining separate iOS and Android codebases',
       'Lagging scroll performance and broken navigation in wrapped HTML/webview shells',
@@ -322,11 +322,11 @@ export const specialistServices = [
     faqs: [
       {
         q: 'Why does Yorven build mobile apps with Flutter?',
-        a: 'Flutter lets us ship compiled, smooth interfaces for both Android and iOS from one codebase—cutting engineering duplication while still supporting native camera, GPS, and offline storage features, as shipped in Modern Classes and Racer’s Vault.'
+        a: 'Flutter lets us ship compiled, smooth interfaces for both Android and iOS from one codebase, cutting engineering duplication while still supporting native camera, GPS, and offline storage features, as shipped in Modern Classes and Racer’s Vault.'
       },
       {
         q: 'Have you shipped production mobile apps to app stores?',
-        a: 'Yes. Modern Classes Patna is live on Google Play—built end to end with live classes, automated mock tests, bilingual notes, and a doubts desk—and Racer’s Vault pairs Flutter with Gemini multimodal vision and Mapbox.'
+        a: 'Yes. Modern Classes Patna is live on Google Play, built end to end with live classes, automated mock tests, bilingual notes, and a doubts desk, and Racer’s Vault pairs Flutter with Gemini multimodal vision and Mapbox.'
       },
       {
         q: 'Can our mobile app work offline or on unstable mobile connections?',
@@ -354,14 +354,14 @@ export const specialistServices = [
     title: 'Custom CRM Development',
     contactType: 'Web Application / SaaS MVP',
     heroTitle: 'Custom CRM & Internal Operations Portal Development',
-    heroSub: 'We engineer bespoke CRM systems, receivables dashboards, and internal operations portals tailored to your exact business workflows—with role-based permissions, ERP/WhatsApp/webhook sync, and zero per-seat SaaS fees.',
+    heroSub: 'We engineer bespoke CRM systems, receivables dashboards, and internal operations portals tailored to your exact business workflows, with role-based permissions, ERP/WhatsApp/webhook sync, and zero per-seat SaaS fees.',
     text: 'Internal operations portals and custom CRMs designed around how your team actually sells, bills, and delivers.',
     deliverables: 'Workflow mapping, role-based dashboards, invoicing/CRM engine, API sync',
     timeline: '4–10 weeks',
     tech: 'React, Node.js, PostgreSQL, Supabase, REST & Webhook APIs',
     tags: ['Custom CRM development', 'Operations portals', 'Internal tools'],
     whoItsFor: 'Growing B2B, service, and finance-heavy teams stuck reconciling spreadsheets alongside rigid commercial CRMs that charge per user seat.',
-    challenge: 'Off-the-shelf CRMs force your team into generic deal stages while your real operations—custom approvals, receivables tracking, client portals, and multi-channel follow-ups—spill back into disconnected spreadsheets.',
+    challenge: 'Off-the-shelf CRMs force your team into generic deal stages while your real operations, custom approvals, receivables tracking, client portals, and multi-channel follow-ups, spill back into disconnected spreadsheets.',
     approach: 'We model your exact operational pipeline in a relational database and build a fast React + Node.js cockpit with role-based dashboards, automated escalations, and direct API/webhook sync to your existing tools.',
     problemsSolved: [
       'Rising per-seat SaaS bills as operations, finance, and support staff need portal access',
@@ -388,7 +388,7 @@ export const specialistServices = [
       heading: 'Custom CRM Built Around Your Workflow vs. Off-the-Shelf HubSpot / Salesforce',
       columns: ['Dimension', 'Custom CRM Built Around Your Workflow (Yorven)', 'Off-the-Shelf HubSpot / Salesforce'],
       rows: [
-        ['Seat & Tier Costs', 'Zero per-seat SaaS tax—add operators and client portals freely', 'Escalating per-seat fees and gated workflow add-ons'],
+        ['Seat & Tier Costs', 'Zero per-seat SaaS tax, add operators and client portals freely', 'Escalating per-seat fees and gated workflow add-ons'],
         ['Workflow Fit', 'Built around your exact approvals, receivables, and fulfilment rules', 'Forces team into generic objects or costly admin consultants'],
         ['Data & Integrations', 'Direct PostgreSQL queries and custom ERP/WhatsApp/webhook sync', 'Connector limits, API rate caps, and sync workarounds'],
         ['Long-Term Control', '100% code and schema ownership with zero vendor lock-in', 'Subject to vendor pricing hikes and UI/plan changes']
@@ -413,7 +413,7 @@ export const specialistServices = [
       },
       {
         q: 'Do we pay recurring user-seat fees for the custom CRM?',
-        a: 'No. Once built and handed over, you own the software outright and only pay standard cloud hosting costs—no per-user licensing fees.'
+        a: 'No. Once built and handed over, you own the software outright and only pay standard cloud hosting costs, no per-user licensing fees.'
       }
     ],
     caseStudySlugs: ['payper-ai'],
@@ -429,7 +429,7 @@ export const specialistServices = [
     title: 'AI Automation Systems',
     contactType: 'Systems & Custom Infrastructure',
     heroTitle: 'AI Automation Systems & Custom Backend Engineering',
-    heroSub: 'We engineer production AI workflows, multimodal computer-vision pipelines, structured extraction engines, and event-driven Redis backends—built with deterministic guardrails, idempotent webhooks, and predictable latency.',
+    heroSub: 'We engineer production AI workflows, multimodal computer-vision pipelines, structured extraction engines, and event-driven Redis backends, built with deterministic guardrails, idempotent webhooks, and predictable latency.',
     text: 'Production AI workflows and resilient event-driven backends engineered with deterministic fallbacks and clean observability.',
     deliverables: 'AI & vision pipelines, Redis event loops, API orchestration, guardrails',
     timeline: '4–10 weeks',
@@ -618,7 +618,7 @@ export const work = [
     demoType: 'discord-bot',
     metrics: [
       { label: 'Command Latency', val: '<85ms', note: 'Interactive component response' },
-      { label: 'Shard Cluster', val: '16 Shards', note: 'Distributed Redis event loop' },
+      { label: 'Shard Cluster', val: '16 worker processes', note: 'Distributed Redis event loop' },
       { label: 'Daily Interactions', val: '240,000+', note: 'Player transactions & battles' },
       { label: 'Uptime SLA', val: '99.98%', note: 'Zero game state desynchronization' }
     ],
@@ -706,7 +706,7 @@ export const work = [
 export const modernClasses = {
   slug: 'modern-classes',
   label: 'Mobile Application',
-  title: 'Modern Classes — a learning app for board & competitive exams',
+  title: 'Modern Classes - a learning app for board & competitive exams',
   displayTitle: 'Modern Classes',
   headlineAccent: 'a learning app for board & competitive exams',
   subtitle: 'A unified mobile learning platform built for Modern Classes coaching institute, delivering live classroom streaming, interactive weekly mock tests, academic doubts desk, and enrolled batch management for 10th/12th boards and state competitive exams.',
@@ -812,16 +812,16 @@ export const allProjects = [...work, modernClasses]
 export const heroWords = ['Your', 'next', 'big', 'idea', 'deserves', 'better', 'engineering']
 
 export const pageMeta = {
-  '/': ['Yorven — Built for what’s next.', 'Yorven is a digital product studio for ambitious ideas.'],
-  '/services': ['Engineering Services & Capabilities — Yorven', 'Core engineering disciplines: websites, digital products, and systems.'],
-  '/services/websites': ['Website Design & Front-End Engineering — Yorven', 'Fast, expressive sites and design systems with React and Vite.'],
-  '/services/digital-products': ['Web & Mobile Application Engineering — Yorven', 'Full-stack engineering for web applications, SaaS platforms, and mobile apps.'],
-  '/services/systems': ['Systems Architecture & Infrastructure — Yorven', 'Quiet, dependable infrastructure, event engines, and automated workflows.'],
-  '/work': ['Featured Products & Platforms — Yorven', 'Featured products and platforms engineered by Yorven.'],
-  '/work/modern-classes': ['Modern Classes Patna Case Study — Yorven', 'A learning app for Modern Classes Patna: live classes, mock tests, and bilingual notes.'],
-  '/about': ['About — Yorven', 'Yorven is an independent digital product studio.'],
-  '/contact': ['Contact — Yorven', 'Start a thoughtful conversation about your next digital product.'],
-  '/privacy': ['Privacy Policy — Yorven', 'Privacy practices and data governance for Yorven digital product studio.'],
-  '/terms': ['Terms of Service — Yorven', 'Terms and conditions governing the use of Yorven website and development services.'],
-  '/cookies': ['Cookie Policy — Yorven', 'Information on cookies and storage technologies used on yorven.in.']
+  '/': ['Yorven - Built for what’s next.', 'Yorven is a digital product studio for ambitious ideas.'],
+  '/services': ['Engineering Services & Capabilities - Yorven', 'Core engineering disciplines: websites, digital products, and systems.'],
+  '/services/websites': ['Website Design & Front-End Engineering - Yorven', 'Fast, expressive sites and design systems with React and Vite.'],
+  '/services/digital-products': ['Web & Mobile Application Engineering - Yorven', 'Full-stack engineering for web applications, SaaS platforms, and mobile apps.'],
+  '/services/systems': ['Systems Architecture & Infrastructure - Yorven', 'Quiet, dependable infrastructure, event engines, and automated workflows.'],
+  '/work': ['Featured Products & Platforms - Yorven', 'Featured products and platforms engineered by Yorven.'],
+  '/work/modern-classes': ['Modern Classes Patna Case Study - Yorven', 'A learning app for Modern Classes Patna: live classes, mock tests, and bilingual notes.'],
+  '/about': ['About - Yorven', 'Yorven is an independent digital product studio.'],
+  '/contact': ['Contact - Yorven', 'Start a thoughtful conversation about your next digital product.'],
+  '/privacy': ['Privacy Policy - Yorven', 'Privacy practices and data governance for Yorven digital product studio.'],
+  '/terms': ['Terms of Service - Yorven', 'Terms and conditions governing the use of Yorven website and development services.'],
+  '/cookies': ['Cookie Policy - Yorven', 'Information on cookies and storage technologies used on yorven.in.']
 }

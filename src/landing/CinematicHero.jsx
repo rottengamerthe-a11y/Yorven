@@ -33,11 +33,7 @@ export function CinematicHero() {
     if (e && e.preventDefault) e.preventDefault()
     const target = document.getElementById('work')
     if (target) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(target, { offset: -32, duration: 1.2 })
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' })
-      }
+      target.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
@@ -112,26 +108,26 @@ export function CinematicHero() {
       <div className="cinematic-stage">
         <div className="cinematic-title-box">
           <h1 className="hero-headline-real" data-no-split="true">
-            Websites, SaaS Apps, Custom CRMs &amp; AI Tools
+            Websites, SaaS apps, and custom tools built for a fixed price.
           </h1>
         </div>
 
         {/* Subline */}
         <p ref={sublineRef} className="cinematic-subline hero-sub">
-          Fixed scope, weekly working demos, and 100% code ownership—no hourly surprises or agency delays.
+          Clear scope, weekly working links, and full code ownership. No hourly billing.
         </p>
 
         {/* Dual CTA Buttons */}
         <div ref={ctaGroupRef} className="cinematic-cta-group hero-actions">
           <Link to="/tools/saas-mvp-calculator" className="cinematic-btn-primary">
-            <span>Calculate Your Project Cost</span>
+            <span>Estimate project cost</span>
             <span className="cinematic-btn-arrow" aria-hidden="true">
               <ArrowUpRight size={18} strokeWidth={2.4} />
             </span>
           </Link>
 
           <Link to="/work" className="cinematic-btn-secondary">
-            <span>See Our Work</span>
+            <span>See recent work</span>
             <span className="cinematic-btn-arrow" aria-hidden="true">
               <ArrowUpRight size={16} strokeWidth={2.4} />
             </span>

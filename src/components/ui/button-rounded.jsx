@@ -37,7 +37,7 @@ export function ButtonRounded({
     primary:
       'btn-rounded-primary glass-btn text-[#F4F7F6] border border-white/10 shadow-sm',
     accent:
-      'btn-rounded-accent bg-[#D7ED83] text-[#0a1210] font-bold hover:bg-[#dff294] border border-[#D7ED83] shadow-md shadow-[#d7ed83]/20',
+      'btn-rounded-accent bg-[#F2F6F4] text-[#0A1411] font-semibold hover:bg-white border border-[#F2F6F4]',
     secondary:
       'btn-rounded-secondary glass-btn text-[#F4F7F6] border border-white/10 hover:border-white/20',
     ghost:

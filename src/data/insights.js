@@ -255,7 +255,7 @@ export const insights = [
     published: true,
     publishedAt: '2026-12-22',
     featured: true,
-    author: { name: 'Yorven Engineering' },
+    author: { name: 'Anshuman Sharma' },
     relatedServiceSlugs: ['digital-products', 'systems'],
     relatedCaseStudySlugs: ['payper-ai'],
     sections: [
@@ -366,14 +366,14 @@ export const insights = [
   {
     slug: 'custom-software-vs-off-the-shelf',
     title: 'Custom Software vs. Off-the-Shelf: When Does Building Make Sense?',
-    seoTitle: 'Custom Software vs. Off-the-Shelf Guide — Yorven Insights',
+    seoTitle: 'Custom Software vs. Off-the-Shelf Guide - Yorven Insights',
     excerpt: 'A practical five-dimension framework for deciding when to buy commercial SaaS, when to commission custom software, and when a hybrid API approach wins.',
     category: 'Architecture',
     tags: ['Build vs Buy', 'Custom Software', 'Systems Architecture', 'TCO'],
     published: true,
     publishedAt: '2026-12-22',
     featured: false,
-    author: { name: 'Yorven Engineering' },
+    author: { name: 'Anshuman Sharma' },
     relatedServiceSlugs: ['systems', 'digital-products'],
     relatedCaseStudySlugs: ['aurix', 'payper-ai'],
     sections: [
@@ -394,7 +394,7 @@ export const insights = [
             id: 'strategic-differentiation',
             text: '1. Strategic Differentiation'
           },
-          'If a capability is standard back-office operations—such as payroll, general email marketing, or basic accounting—buying commercial software is almost always the right move. Building makes sense when the workflow itself is how your business delivers its product, prices risk, or serves customers better than alternatives.',
+          'If a capability is standard back-office operations, such as payroll, general email marketing, or basic accounting, buying commercial software is almost always the right move. Building makes sense when the workflow itself is how your business delivers its product, prices risk, or serves customers better than alternatives.',
           {
             type: 'h3',
             id: 'workflow-fit-and-workarounds',
@@ -421,9 +421,9 @@ export const insights = [
           {
             type: 'paragraph',
             tokens: [
-              'When systems must coordinate real-time events, custom state machines, or strict latency budgets—like the sharded event loops and Redis state layers we built for ',
+              'When systems must coordinate real-time events, custom state machines, or strict latency budgets, like the sharded event loops and Redis state layers we built for ',
               { type: 'link', text: 'Aurix', href: '/work/aurix', internal: true },
-              '—generic no-code connectors break under load. Custom ',
+              ', generic no-code connectors break under load. Custom ',
               { type: 'link', text: 'systems and API engineering', href: '/services/systems', internal: true },
               ' becomes essential once reliability and throughput matter.'
             ]
@@ -458,14 +458,14 @@ export const insights = [
   {
     slug: 'what-to-consider-before-commissioning-a-web-application',
     title: 'What Businesses Should Consider Before Commissioning a Web Application',
-    seoTitle: 'Commissioning a Web Application Checklist — Yorven Insights',
+    seoTitle: 'Commissioning a Web Application Checklist - Yorven Insights',
     excerpt: 'A pre-build checklist covering user roles, data ownership, integrations, non-functional requirements, and delivery governance before hiring an engineering partner.',
     category: 'Engineering',
     tags: ['Web Applications', 'Requirements', 'Technical Scoping', 'IP Ownership'],
     published: true,
     publishedAt: '2026-12-22',
     featured: false,
-    author: { name: 'Yorven Engineering' },
+    author: { name: 'Anshuman Sharma' },
     relatedServiceSlugs: ['digital-products', 'websites'],
     relatedCaseStudySlugs: ['payper-ai', 'racers-vault'],
     sections: [
@@ -525,7 +525,7 @@ export const insights = [
             title: 'Verify repository and cloud ownership early',
             text: 'Before work starts, confirm that source repositories, design files, domains, and cloud accounts sit under your company’s ownership rather than an agency-controlled account.'
           },
-          'Ask how progress will be verified during the build. Weekly working demos in a real staging environment let you catch UX mismatches early—when changes are inexpensive—instead of discovering them during a final handover week.',
+          'Ask how progress will be verified during the build. Weekly working demos in a real staging environment let you catch UX mismatches early, when changes are inexpensive, instead of discovering them during a final handover week.',
           {
             type: 'paragraph',
             tokens: [

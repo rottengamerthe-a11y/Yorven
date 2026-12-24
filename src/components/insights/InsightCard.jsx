@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { calculateReadingTime } from '../../data/insights.js'
 
 function formatShortMonth(isoDate) {
@@ -24,8 +23,7 @@ export function InsightCard({ article, featured = false, headingLevel = 'h2' }) 
       <HeadingTag className="ic-title">{article.title}</HeadingTag>
 
       <span className="ic-read-indicator">
-        <span>Read</span>
-        <ArrowUpRight size={15} aria-hidden="true" />
+        <span>Read article</span>
       </span>
     </Link>
   )

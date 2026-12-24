@@ -117,10 +117,9 @@ export function PrivacyPolicy() {
       <ul>
         <li><strong>Web3Forms:</strong> Form intake and email delivery service forwarding submissions to our studio inbox.</li>
         <li><strong>Discord Inc.:</strong> Private notification webhook channel for incoming team alerts.</li>
-        <li><strong>Vercel Inc.:</strong> Static edge hosting, CDN delivery, SSL termination, and serverless compute infrastructure.</li>
+        <li><strong>Vercel Inc.:</strong> Static edge hosting, CDN delivery, SSL termination, serverless compute infrastructure, and cookieless Vercel Web Analytics (measuring aggregated page views without cookies or personal identifiers).</li>
         <li><strong>Supabase Inc.:</strong> Relational database and GoTrue identity infrastructure, utilized exclusively for the private studio management dashboard.</li>
-        <li><strong>Google LLC (Google Fonts):</strong> Typography stylesheets for DM Serif, Manrope, and DM Mono. Requests transmit standard HTTP headers to Google CDN nodes.</li>
-        <li><strong>Google LLC (Google Analytics 4):</strong> Under our strict Basic Consent policy, Google Analytics client scripts (<code className="prose-inline-code">gtag.js</code>) and analytics cookies do not load unless you explicitly accept analytics cookies. When granted, GA4 measures aggregated traffic and website interactions under Measurement ID <code className="prose-inline-code">G-91QDYYW484</code> with advertising signals disabled. Private dashboard and authentication areas are strictly excluded. You can withdraw consent at any time via the Cookie Choices link in the footer.</li>
+        <li><strong>Google LLC (Google Fonts):</strong> Typography stylesheets for Inter and DM Mono. Requests transmit standard HTTP headers to Google CDN nodes.</li>
       </ul>
 
       <h2>5. Data Retention & Deletion</h2>
@@ -368,41 +367,12 @@ export function CookiePolicy() {
           </thead>
           <tbody>
             <tr>
-              <td><code className="prose-inline-code">yorven-motion</code></td>
-              <td>Functional Preference</td>
-              <td>Browser localStorage</td>
-              <td>Persistent (until cleared)</td>
-              <td>
-                Stores your accessibility animation choice when using the Motion toggle in the site footer (<code className="prose-inline-code">reduced</code> or <code className="prose-inline-code">full</code>).
-                Contains no personal data.
-              </td>
-            </tr>
-            <tr>
               <td><code className="prose-inline-code">yorven_lead_sub_*</code></td>
               <td>Functional (Anti-Duplicate)</td>
               <td>Browser sessionStorage</td>
               <td>Tab session only</td>
               <td>
                 May store a temporary pseudonymous submission identifier and delivery-status flags in sessionStorage to help reduce duplicate notifications. The identifier is derived using available browser cryptographic APIs. This storage is temporary and normally ends with the browser tab session. It does not store cleartext names or email addresses.
-              </td>
-            </tr>
-            <tr>
-              <td><code className="prose-inline-code">_ga, _ga_*</code></td>
-              <td>Analytics (Consent-Gated)</td>
-              <td>HTTP Cookie (Google Analytics 4)</td>
-              <td>Up to 2 years</td>
-              <td>
-                When analytics consent is granted, Google Analytics 4 sets pseudonymous cookies (<code className="prose-inline-code">_ga</code>) to calculate visitor, session, and campaign data for aggregated studio analytics under Measurement ID <code className="prose-inline-code">G-91QDYYW484</code>.
-                Disabled by default until explicit consent is given.
-              </td>
-            </tr>
-            <tr>
-              <td><code className="prose-inline-code">yorven_cookie_consent</code></td>
-              <td>Functional Preference</td>
-              <td>Browser localStorage</td>
-              <td>Persistent (until cleared)</td>
-              <td>
-                Stores your analytics consent preference (<code className="prose-inline-code">granted</code> or <code className="prose-inline-code">denied</code>).
               </td>
             </tr>
             <tr>
@@ -429,36 +399,26 @@ export function CookiePolicy() {
         </table>
       </div>
 
-      <h2>3. Advertising and Analytics Policy</h2>
+      <h2>3. Cookieless Analytics &amp; Advertising Policy</h2>
       <p>
-        Our technical compliance architecture ensures:
+        Our technical privacy architecture ensures:
       </p>
       <ul>
-        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Zero advertising trackers:</strong> No Facebook / Meta Pixels, remarketing tags, or third-party behavioral ad network scripts are deployed.</li>
-        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Basic Consent Enforcement:</strong> Google Analytics 4 is strictly gated behind Basic Consent Mode. No scripts are fetched, no cookies are written, and no network pings occur unless you actively click "Accept Analytics".</li>
-        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Protected Private Areas:</strong> Private dashboard routes (<code className="prose-inline-code">/dashboard/*</code>), authentication flows, and MFA verification endpoints are strictly excluded from client telemetry even after consent.</li>
+        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Zero advertising trackers:</strong> No Facebook / Meta Pixels, Google Analytics tracking cookies, remarketing tags, or third-party behavioral ad network scripts are deployed.</li>
+        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Cookieless Vercel Web Analytics:</strong> We use Vercel Web Analytics to understand aggregate page traffic without setting cookies, storing personal identifiers, or tracking visitors across sites.</li>
+        <li><CheckCircle2 size={16} className="inline-check" /> <strong>Protected Private Areas:</strong> Private dashboard routes (<code className="prose-inline-code">/dashboard/*</code>), authentication flows, and MFA verification endpoints are strictly excluded from public analytics.</li>
       </ul>
 
-      <h2>4. Cookie Consent Management & Withdrawal</h2>
+      <h2>4. How You Can Control Browser Storage</h2>
       <p>
-        Yorven provides a clear cookie choice banner for all visitors. Analytics scripts and storage are completely blocked until you actively choose to accept cookies.
-        You can change or withdraw your consent choices at any time by clicking the <strong>“Cookie Choices”</strong> link in the footer of any public page, which reopens your preference controls and allows you to immediately revoke analytics permissions and purge analytics cookies.
-      </p>
-
-      <h2>5. How You Can Control Browser Storage</h2>
-      <p>
-        You have full control over all storage technologies through your browser settings:
+        Because we do not set advertising or analytics cookies on public visitors, no cookie consent banner is required. You still have full control over browser storage through your browser settings:
       </p>
       <ul>
         <li>You can configure your browser to block or alert you about cookies.</li>
-        <li>You can delete your browsing history and localStorage at any time.</li>
-        <li>
-          If you clear <code className="prose-inline-code">yorven-motion</code> from localStorage, all website pages remain 100% functional;
-          animations simply follow your operating system’s default reduced-motion preference.
-        </li>
+        <li>You can delete your browsing history, sessionStorage, and localStorage at any time.</li>
       </ul>
 
-      <h2>6. Contact Us</h2>
+      <h2>5. Contact Us</h2>
       <p>
         If you have any questions regarding our storage practices or Cookie Policy, please write to us at:
       </p>

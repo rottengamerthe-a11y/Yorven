@@ -366,7 +366,7 @@ export function ProcessRibbon({
       }
       const prevPs = ps;
       // Responsive lerp: crisp and immediate to user scroll, eliminating sluggish double-smoothed lag
-      const rate = reduce ? 100 : (window.__lenis ? 20 : 14);
+      const rate = reduce ? 100 : 14;
       ps = reduce ? target : ps + (target - ps) * (1 - Math.exp(-dt * rate));
       if (Math.abs(target - ps) < 0.0004) {
         ps = target;
@@ -548,11 +548,7 @@ export function ProcessRibbon({
     const top = rect.top + (window.scrollY || window.pageYOffset || 0);
     const targetTop = top + (i / (N - 1)) * (sectionRef.current.offsetHeight - window.innerHeight);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (window.__lenis) {
-      window.__lenis.scrollTo(targetTop, { duration: 0.85, immediate: reduce });
-    } else {
-      window.scrollTo({ top: targetTop, behavior: reduce ? 'auto' : 'smooth' });
-    }
+    window.scrollTo({ top: targetTop, behavior: reduce ? 'auto' : 'smooth' });
   };
 
   return (
