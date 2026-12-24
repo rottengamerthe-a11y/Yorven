@@ -112,7 +112,7 @@ export function CinematicHero() {
       <div className="cinematic-stage">
         <div className="cinematic-title-box">
           <h1 className="hero-headline-real" data-no-split="true">
-            Websites, SaaS Apps, Custom CRMs &amp; AI Tools — Fixed Price
+            Websites, SaaS Apps, Custom CRMs &amp; AI Tools
           </h1>
         </div>
 
